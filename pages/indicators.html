@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Bank &amp; IFC &mdash; Results Framework &amp; Indicator Intelligence</title>
+  <meta name="description" content="Interactive results framework: 42 indicators across 24 subprogramme and 18 corporate measures with configurable measurement methodologies." />
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    .indicators-grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: var(--space-5);
+    }
+
+    .class-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .class-badge.corporate {
+      background: rgba(107, 0, 123, 0.08);
+      color: var(--ifc-purple);
+      border-color: rgba(107, 0, 123, 0.3);
+    }
+    .class-badge.subprogramme {
+      background: rgba(17, 141, 255, 0.10);
+      color: #005a9e;
+      border-color: rgba(17, 141, 255, 0.35);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--clr-border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: none;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      color: var(--clr-ink-secondary);
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+    .view-toggle button.active {
+      background: var(--clr-info);
+      color: #ffffff;
+    }
+
+    .method-panel {
+      background: linear-gradient(135deg, #faf5fd 0%, #f3f9fd 100%);
+      border: 1px dashed #c8c6c4;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .rf-table th {
+      padding: 10px 12px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--clr-ink-muted);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      background: var(--clr-surface-subtle);
+      z-index: 2;
+    }
+    .rf-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--clr-border);
+      font-size: 0.84rem;
+      vertical-align: middle;
+    }
+    .rf-table tbody tr {
+      transition: background 0.12s ease;
+      cursor: pointer;
+    }
+    .rf-table tbody tr:hover {
+      background: var(--clr-info-bg);
+    }
+
+    .mini-bar {
+      width: 90px;
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-pill);
+    }
+
+    .domain-select {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-xs);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      background: #ffffff;
+      color: var(--clr-ink-secondary);
+      cursor: pointer;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: var(--space-10) var(--space-6);
+      color: var(--clr-ink-muted);
+    }
+  </style>
+</head>
+
+<body>
+<div class="toast-container" id="toast-root" aria-live="polite"></div>
+
+<!-- Focus Drill-Down Modal -->
+<div class="pbi-focus-modal" id="pbi-focus-modal">
+  <div class="pbi-focus-dialog">
+    <div class="pbi-focus-header">
+      <div style="display:flex; align-items:center; gap:8px">
+        <span class="material-symbols-outlined" style="color:var(--wb-cyan)">query_stats</span>
+        <span style="font-family:var(--font-display); font-weight:800; font-size:1.1rem" id="focus-modal-title">Indicator Drill-Down</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="closeFocusModal()" style="color:#ffffff; background:rgba(255,255,255,0.15); border-color:transparent">
+        <span class="material-symbols-outlined icon-sm">close</span>
+      </button>
+    </div>
+    <div class="pbi-focus-body" id="focus-modal-body"></div>
+  </div>
+</div>
+
+<div class="app-shell" id="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon" aria-hidden="true">
+        <span class="material-symbols-outlined" style="font-size:24px">public</span>
+      </div>
+      <div>
+        <div class="sidebar-brand-name">World Bank Group</div>
+        <div class="sidebar-brand-sub">IFC Blended Finance</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Analytics &amp; Intelligence</div>
+      <a href="../index.html" class="nav-link" id="nav-dashboard">
+        <span class="nav-link-icon material-symbols-outlined">dashboard</span>
+        <span class="nav-link-label">Executive Command</span>
+      </a>
+      <a href="map.html" class="nav-link" id="nav-map">
+        <span class="nav-link-icon material-symbols-outlined">map</span>
+        <span class="nav-link-label">Geospatial Telemetry</span>
+      </a>
+      <a href="programmes.html" class="nav-link" id="nav-programmes">
+        <span class="nav-link-icon material-symbols-outlined">view_kanban</span>
+        <span class="nav-link-label">Investment Portfolio (47)</span>
+      </a>
+      <a href="indicators.html" class="nav-link active" id="nav-indicators" aria-current="page">
+        <span class="nav-link-icon material-symbols-outlined">analytics</span>
+        <span class="nav-link-label">Results Framework (42)</span>
+      </a>
+      <a href="performance.html" class="nav-link" id="nav-performance">
+        <span class="nav-link-icon material-symbols-outlined">tune</span>
+        <span class="nav-link-label">Impact Simulator &amp; ESG</span>
+      </a>
+
+      <div class="sidebar-expedition-banner" style="margin-top:var(--space-4)">
+        <div class="section-label" style="color:var(--wb-blue)">
+          <span class="material-symbols-outlined icon-sm">explore</span> 3D Experience
+        </div>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--wb-navy); margin:2px 0 6px">Field Expedition Tour</div>
+        <p style="font-size:11px; color:var(--clr-ink-secondary); margin-bottom:10px; line-height:1.4">Fly through key clean energy &amp; water corridors in 3D perspective.</p>
+        <a href="map.html?expedition=start" class="btn btn-cyan btn-sm" style="width:100%">
+          <span class="material-symbols-outlined icon-sm">play_arrow</span> Start 3D Tour
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user-avatar">RA</div>
+      <div class="sidebar-user-meta">
+        <div style="font-weight:800; font-size:0.85rem; color:var(--wb-navy)">Ricky Ayiera</div>
+        <div style="font-size:0.7rem; color:var(--wb-cyan); font-weight:700">Chief Investment Officer &bull; Africa</div>
+      </div>
+    </div>
+
+    <div class="sidebar-toggle">
+      <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+        <span class="material-symbols-outlined icon-sm">chevron_left</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-breadcrumb">
+      <span>World Bank Group / IFC</span>
+      <span>/</span>
+      <span class="current">Results Framework &amp; Indicator Intelligence</span>
+    </div>
+
+    <div class="topbar-search">
+      <span class="topbar-search-icon material-symbols-outlined">search</span>
+      <input type="search" class="topbar-search-input" id="indicator-search" placeholder="Search indicators, domains, measurement methods..." aria-label="Search indicators" />
+    </div>
+
+    <div class="topbar-actions">
+      <span class="badge badge-on-track">
+        <span class="material-symbols-outlined icon-sm" style="font-size:14px">monitoring</span> 42 Indicators Live
+      </span>
+      <button class="btn btn-secondary btn-sm" onclick="window.print()">
+        <span class="material-symbols-outlined icon-sm">download</span> Export Framework
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main" id="main-content" role="main">
+    <div class="page-content">
+
+      <!-- Hero Banner -->
+      <div class="wb-hero-banner" style="padding:var(--space-6) var(--space-8)">
+        <div style="position:relative; z-index:2; max-width:900px">
+          <div class="section-label" style="color:var(--wb-cyan)">
+            <span class="material-symbols-outlined icon-sm">analytics</span> Corporate Scorecard &bull; Subprogramme Results &bull; Measurement Methods
+          </div>
+          <h1 class="hero-title" style="margin:8px 0 10px; color:#ffffff; font-size:2rem">
+            Results Framework &amp; Indicator Intelligence
+          </h1>
+          <p class="hero-subtitle" style="color:#e2e8f0">
+            A unified framework of <strong style="color:#ffffff">42 indicators</strong> &mdash; <strong style="color:#ffffff">24 subprogramme</strong> results measures and <strong style="color:#ffffff">18 corporate</strong> scorecard measures. Each indicator carries its own measurement methodology, collection frequency and verification channel, ready for per-indicator customization.
+          </p>
+        </div>
+      </div>
+
+      <!-- Framework KPI Tiles -->
+      <div class="dashboard-grid" id="framework-kpis"></div>
+
+      <!-- Slicer Bar 1: Class + Sort + View -->
+      <div class="pbi-slicer-bar">
+        <div style="display:flex; align-items:center; gap:6px; color:var(--wb-blue); font-size:12px; font-weight:700">
+          <span class="material-symbols-outlined icon-sm">category</span>
+          <span>INDICATOR CLASS:</span>
+        </div>
+        <button class="pbi-slicer-item active" data-class="all">All Indicators <span class="pbi-slicer-count" id="count-all">42</span></button>
+        <button class="pbi-slicer-item" data-class="corporate">Corporate Scorecard <span class="pbi-slicer-count" id="count-corporate">18</span></button>
+        <button class="pbi-slicer-item" data-class="subprogramme">Subprogramme Results <span class="pbi-slicer-count" id="count-subprogramme">24</span></button>
+
+        <div style="margin-left:auto; display:flex; gap:8px; align-items:center">
+          <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--clr-ink-muted)">
+            <span class="material-symbols-outlined icon-sm">sort</span> SORT
+          </label>
+          <select class="domain-select" id="sort-select">
+            <option value="id">ID Order</option>
+            <option value="progress-desc">Attainment (High&rarr;Low)</option>
+            <option value="name">Name (A&ndash;Z)</option>
+            <option value="severity">Status Severity</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button id="view-cards-btn" class="active" title="Card view"><span class="material-symbols-outlined icon-md">grid_view</span></button>
+            <button id="view-table-btn" title="Table view"><span class="material-symbols-outlined icon-md">table_rows</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slicer Bar 2: Status + Domain + Reset -->
+      <div class="pbi-slicer-bar" style="margin-bottom:var(--space-6)">
+        <div style="display:flex; align-items:center; gap:6px; color:var(--wb-blue); font-size:12px; font-weight:700">
+          <span class="material-symbols-outlined icon-sm">filter_alt</span>
+          <span>STATUS:</span>
+        </div>
+        <button class="chip active" data-status="all">All Status</button>
+        <button class="chip" data-status="on-track">On Track</button>
+        <button class="chip" data-status="at-risk">At Risk</button>
+        <button class="chip" data-status="behind">Behind</button>
+        <button class="chip" data-status="completed">Completed</button>
+
+        <select class="domain-select" id="domain-select" style="margin-left:auto">
+          <option value="all">All Domains</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" id="reset-filters" style="font-size:11px">
+          <span class="material-symbols-outlined icon-sm">restart_alt</span> Reset
+        </button>
+      </div>
+
+      <!-- Cards View -->
+      <div class="indicators-grid-layout" id="indicators-grid"></div>
+
+      <!-- Table View -->
+      <div class="pbi-card" id="table-wrap" style="display:none; padding:var(--space-4)">
+        <div style="overflow:auto; max-height:70vh">
+          <table class="rf-table" style="width:100%; border-collapse:collapse">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Indicator</th>
+                <th>Class</th>
+                <th>Domain</th>
+                <th>Unit</th>
+                <th>Baseline</th>
+                <th>Target</th>
+                <th>Current</th>
+                <th>Attainment</th>
+                <th>Status</th>
+                <th>Frequency</th>
+                <th>Measurement Method</th>
+              </tr>
+            </thead>
+            <tbody id="indicators-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Scripts -->
+<script src="../assets/js/indicators-data.js"></script>
+
+<script>
+  const STATUS_META = {
+    'on-track':  { label: 'On Track',  badge: 'badge-on-track',  fill: 'success', severity: 2 },
+    'at-risk':   { label: 'At Risk',   badge: 'badge-at-risk',   fill: 'warning', severity: 1 },
+    'behind':    { label: 'Behind',    badge: 'badge-behind',    fill: 'danger',  severity: 0 },
+    'completed': { label: 'Completed', badge: 'badge-completed', fill: 'success', severity: 3 }
+  };
+
+  const DOMAIN_ICONS = {
+    'Capital Mobilization': 'account_balance',
+    'Portfolio Quality': 'fact_check',
+    'Development Impact': 'diversity_3',
+    'Climate & Sustainability': 'eco',
+    'Inclusion': 'diversity_1',
+    'Operations Efficiency': 'speed',
+    'Governance & Safeguards': 'verified_user',
+    'Knowledge & Capability': 'school',
+    'Financial Sustainability': 'savings',
+    'Water & Sanitation': 'water_drop',
+    'Energy Access': 'bolt',
+    'Jobs & Enterprise': 'work',
+    'Agriculture & Food': 'agriculture',
+    'Health & Education': 'health_and_safety',
+    'Infrastructure': 'construction'
+  };
+
+  const state = {
+    cls: 'all',
+    status: 'all',
+    domain: 'all',
+    sort: 'id',
+    view: 'cards',
+    q: ''
+  };
+  const cardTabState = {};
+
+  const allIndicators = () => window.IndicatorData.indicators;
+
+  function sparklineSvg(trend, color) {
+    const max = Math.max(...trend), min = Math.min(...trend);
+    const range = (max - min) || 1;
+    const pts = trend.map((v, i) => [i * (200 / (trend.length - 1)), 30 - ((v - min) / range) * 26]);
+    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+    const areaD = `${pathD} L 200 34 L 0 34 Z`;
+    return `
+      <svg class="pbi-sparkline-svg" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <path class="pbi-sparkline-area" d="${areaD}" />
+        <path class="pbi-sparkline-path" stroke="${color}" d="${pathD}" />
+        <circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="3.5" fill="${color}" stroke="#ffffff" stroke-width="1.5" />
+      </svg>`;
+  }
+
+  function progressFillClass(status) {
+    return STATUS_META[status] ? STATUS_META[status].fill : '';
+  }
+
+  function renderKpis() {
+    const list = allIndicators();
+    const subs = list.filter(i => i.cls === 'subprogramme').length;
+    const corps = list.filter(i => i.cls === 'corporate').length;
+    const onTrack = list.filter(i => i.status === 'on-track' || i.status === 'completed').length;
+    const attention = list.filter(i => i.status === 'at-risk' || i.status === 'behind').length;
+    const pct = Math.round((onTrack / list.length) * 100);
+
+    document.getElementById('framework-kpis').innerHTML = `
+      <div class="kpi-card accent-navy">
+        <div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">monitoring</span> Total Indicators</div>
+          <div class="metric-hero">${list.length}</div>
+        </div>
+        <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+          <span style="font-size:0.75rem; color:var(--clr-ink-muted); font-weight:700">Unified Results Framework</span>
+          <span class="badge badge-completed">FY26 Cycle</span>
+        </div>
+      </div>
+      <div class="kpi-card accent-cyan">
+        <div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">layers</span> Subprogramme Measures</div>
+          <div class="metric-hero">${subs}</div>
+        </div>
+        <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+          <span style="font-size:0.75rem; color:var(--wb-blue); font-weight:700">Field-Level Delivery Results</span>
+          <span class="badge badge-on-track">${Math.round((subs / list.length) * 100)}% of Framework</span>
+        </div>
+      </div>
+      <div class="kpi-card accent-purple">
+        <div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">account_balance</span> Corporate Measures</div>
+          <div class="metric-hero">${corps}</div>
+        </div>
+        <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+          <span style="font-size:0.75rem; color:var(--ifc-purple); font-weight:700">Institutional Scorecard</span>
+          <span class="badge badge-completed">${Math.round((corps / list.length) * 100)}% of Framework</span>
+        </div>
+      </div>
+      <div class="kpi-card accent-green">
+        <div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">task_alt</span> On Track or Achieved</div>
+          <div class="metric-hero">${pct}<span style="font-size:1.4rem; font-weight:600">%</span></div>
+        </div>
+        <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+          <span style="font-size:0.75rem; color:var(--clr-success); font-weight:700">${onTrack} of ${list.length} Indicators</span>
+          <span class="badge badge-on-track">Healthy</span>
+        </div>
+      </div>
+      <div class="kpi-card accent-amber">
+        <div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">warning</span> Needs Attention</div>
+          <div class="metric-hero">${attention}</div>
+        </div>
+        <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+          <span style="font-size:0.75rem; color:var(--ifc-amber); font-weight:700">At-Risk or Behind Schedule</span>
+          <span class="badge badge-at-risk">Escalate</span>
+        </div>
+      </div>`;
+  }
+
+  function populateDomains() {
+    const domains = [...new Set(allIndicators().map(i => i.domain))].sort();
+    const select = document.getElementById('domain-select');
+    domains.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d;
+      opt.textContent = d;
+      select.appendChild(opt);
+    });
+  }
+
+  function filteredIndicators() {
+    const q = state.q.toLowerCase().trim();
+    let list = allIndicators().filter(i => {
+      const matchClass = state.cls === 'all' || i.cls === state.cls;
+      const matchStatus = state.status === 'all' || i.status === state.status;
+      const matchDomain = state.domain === 'all' || i.domain === state.domain;
+      const matchQ = !q || [i.name, i.id, i.domain, i.method, i.owner, i.unit].join(' ').toLowerCase().includes(q);
+      return matchClass && matchStatus && matchDomain && matchQ;
+    });
+
+    if (state.sort === 'id') list.sort((a, b) => a.id.localeCompare(b.id));
+    if (state.sort === 'progress-desc') list.sort((a, b) => b.progress - a.progress);
+    if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+    if (state.sort === 'severity') list.sort((a, b) => STATUS_META[a.status].severity - STATUS_META[b.status].severity || a.id.localeCompare(b.id));
+    return list;
+  }
+
+  function overviewTabHtml(ind) {
+    const fill = progressFillClass(ind.status);
+    return `
+      <div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px">
+          <div>
+            <span style="font-family:var(--font-display); font-size:1.9rem; font-weight:800; color:var(--wb-navy); letter-spacing:-0.02em">${ind.current}</span>
+            <span style="font-size:0.78rem; color:var(--clr-ink-muted); font-weight:600; margin-left:4px">${ind.unit}</span>
+          </div>
+          <span class="badge ${STATUS_META[ind.status].badge}">
+            <span class="material-symbols-outlined" style="font-size:12px">${ind.status === 'completed' ? 'check_circle' : (ind.status === 'on-track' ? 'trending_up' : (ind.status === 'behind' ? 'trending_down' : 'error'))}</span>
+            ${STATUS_META[ind.status].label}
+          </span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:11px; margin-bottom:2px">
+          <span style="color:var(--clr-ink-muted)">Attainment vs Target</span>
+          <span style="font-family:var(--font-mono); color:var(--wb-navy)">${ind.progress}%</span>
+        </div>
+        <div class="pbi-bullet-bar">
+          <div class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin:10px 0">
+          <div class="pbi-kpi-block" style="text-align:center">
+            <div class="pbi-kpi-label" style="justify-content:center">Baseline</div>
+            <div style="font-family:var(--font-mono); font-weight:700; font-size:12px; color:var(--clr-ink-secondary)">${ind.baseline}</div>
+          </div>
+          <div class="pbi-kpi-block" style="text-align:center; border-color:rgba(0,163,224,0.4)">
+            <div class="pbi-kpi-label" style="justify-content:center">Target</div>
+            <div style="font-family:var(--font-mono); font-weight:800; font-size:12px; color:var(--wb-blue)">${ind.target}</div>
+          </div>
+          <div class="pbi-kpi-block" style="text-align:center; background:var(--clr-success-bg)">
+            <div class="pbi-kpi-label" style="justify-content:center">Current</div>
+            <div style="font-family:var(--font-mono); font-weight:800; font-size:12px; color:var(--clr-success)">${ind.current}</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--clr-ink-muted); font-weight:700; text-transform:uppercase; margin-bottom:2px">
+          <span>Performance Trajectory</span>
+          <span style="color:${ind.direction === 'higher' ? 'var(--clr-success)' : 'var(--wb-cyan)'}">
+            ${ind.direction === 'higher' ? '&#8593; Higher is better' : '&#8595; Lower is better'}
+          </span>
+        </div>
+        ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#d13438' : (ind.status === 'at-risk' ? '#ca5010' : '#118dff'))}
+      </div>`;
+  }
+
+  function measurementTabHtml(ind) {
+    return `
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <div class="method-panel">
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
+            <span class="material-symbols-outlined icon-md" style="color:var(--ifc-purple)">science</span>
+            <span style="font-family:var(--font-display); font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ifc-purple)">Measurement Method</span>
+          </div>
+          <div style="font-family:var(--font-display); font-weight:800; font-size:14px; color:var(--wb-navy)">${ind.method}</div>
+        </div>
+
+        <div style="background:var(--clr-warning-bg); border:1px solid rgba(217,119,6,0.25); border-radius:var(--radius-xs); padding:8px 10px; display:flex; gap:6px; align-items:flex-start">
+          <span class="material-symbols-outlined icon-sm" style="color:var(--clr-warning)">edit_note</span>
+          <span style="font-size:11px; color:var(--clr-warning); font-weight:600; line-height:1.45">${ind.methodNote}</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px">
+          <div class="pbi-kpi-block">
+            <div class="pbi-kpi-label"><span class="material-symbols-outlined icon-sm" style="color:var(--wb-blue)">event_repeat</span> Collection Frequency</div>
+            <div style="font-weight:800; font-size:13px; color:var(--wb-navy); margin-top:2px">${ind.frequency}</div>
+          </div>
+          <div class="pbi-kpi-block">
+            <div class="pbi-kpi-label"><span class="material-symbols-outlined icon-sm" style="color:var(--clr-success)">verified</span> Verification Owner</div>
+            <div style="font-weight:700; font-size:11.5px; color:var(--wb-navy); margin-top:2px; line-height:1.35">${ind.owner}</div>
+          </div>
+        </div>
+
+        <div class="pbi-kpi-block">
+          <div class="pbi-kpi-label"><span class="material-symbols-outlined icon-sm" style="color:var(--wb-cyan)">menu_book</span> Definition</div>
+          <div style="font-size:11.5px; color:var(--clr-ink-secondary); line-height:1.5; margin-top:3px">${ind.definition}</div>
+        </div>
+      </div>`;
+  }
+
+  function renderCards() {
+    const grid = document.getElementById('indicators-grid');
+    const list = filteredIndicators();
+
+    if (!list.length) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <span class="material-symbols-outlined" style="font-size:44px; color:var(--clr-border-strong)">filter_alt_off</span>
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1.05rem; margin-top:8px; color:var(--clr-ink-secondary)">No indicators match the current slicers</div>
+          <div style="font-size:0.85rem; margin-top:4px">Adjust the class, status or domain filters to widen the lens.</div>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(ind => {
+      const activeTab = cardTabState[ind.id] || 'overview';
+      const tabBody = activeTab === 'overview' ? overviewTabHtml(ind) : measurementTabHtml(ind);
+      const sdgPills = (ind.sdgs || []).map(s => `<span class="sdg-pill sdg-${s}" style="font-size:9.5px; padding:2px 6px">SDG ${s}</span>`).join(' ');
+      const domainIcon = DOMAIN_ICONS[ind.domain] || 'tag';
+
+      return `
+        <div class="pbi-card" id="card-${ind.id}">
+          <div class="pbi-card-header">
+            <div>
+              <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
+                <span style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--wb-blue)">${ind.id}</span>
+                <span class="class-badge ${ind.cls}">${ind.cls === 'corporate' ? 'Corporate' : 'Subprogramme'}</span>
+              </div>
+              <h3 style="font-family:var(--font-display); font-size:1.08rem; font-weight:800; color:var(--wb-navy); line-height:1.25; margin:2px 0">${ind.name}</h3>
+              <div style="font-size:11px; color:var(--clr-ink-muted); display:flex; align-items:center; gap:4px">
+                <span class="material-symbols-outlined icon-sm">${domainIcon}</span> ${ind.domain}
+              </div>
+            </div>
+            <div class="pbi-card-toolbar">
+              <button class="pbi-tool-btn" title="Focus / Drill-Down Mode" onclick="openFocusModal('${ind.id}')">
+                <span class="material-symbols-outlined icon-sm">open_in_full</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pbi-card-tabs">
+            <button class="pbi-tab-btn ${activeTab === 'overview' ? 'active' : ''}" onclick="switchCardTab('${ind.id}', 'overview')">
+              <span class="material-symbols-outlined icon-sm">query_stats</span> Overview
+            </button>
+            <button class="pbi-tab-btn ${activeTab === 'measurement' ? 'active' : ''}" onclick="switchCardTab('${ind.id}', 'measurement')">
+              <span class="material-symbols-outlined icon-sm">science</span> Measurement
+            </button>
+          </div>
+
+          <div class="pbi-card-body">
+            <div style="display:flex; gap:4px; margin-bottom:10px; flex-wrap:wrap">${sdgPills}</div>
+            <div style="flex:1; margin-bottom:12px">${tabBody}</div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--clr-border); margin-top:auto">
+              <div style="font-size:11px; color:var(--clr-ink-muted); display:flex; align-items:center; gap:4px">
+                <span class="material-symbols-outlined icon-sm">event_repeat</span> ${ind.frequency}
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openFocusModal('${ind.id}')">
+                <span class="material-symbols-outlined icon-sm">visibility</span> Drill-Through &rarr;
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('indicators-tbody');
+    const list = filteredIndicators();
+
+    tbody.innerHTML = list.map(ind => {
+      const fill = progressFillClass(ind.status);
+      return `
+        <tr onclick="openFocusModal('${ind.id}')">
+          <td style="font-family:var(--font-mono); font-weight:800; color:var(--wb-blue); white-space:nowrap">${ind.id}</td>
+          <td style="font-weight:700; color:var(--wb-navy)">${ind.name}</td>
+          <td><span class="class-badge ${ind.cls}">${ind.cls === 'corporate' ? 'Corporate' : 'Subprog.'}</span></td>
+          <td style="color:var(--clr-ink-secondary)">${ind.domain}</td>
+          <td style="color:var(--clr-ink-muted); font-size:0.78rem">${ind.unit}</td>
+          <td style="font-family:var(--font-mono)">${ind.baseline}</td>
+          <td style="font-family:var(--font-mono); color:var(--wb-blue); font-weight:700">${ind.target}</td>
+          <td style="font-family:var(--font-mono); font-weight:800; color:var(--wb-navy)">${ind.current}</td>
+          <td>
+            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; margin-right:6px">${ind.progress}%</span>
+            <span class="mini-bar"><span class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></span></span>
+          </td>
+          <td><span class="badge ${STATUS_META[ind.status].badge}" style="font-size:9.5px">${STATUS_META[ind.status].label}</span></td>
+          <td style="color:var(--clr-ink-muted); font-size:0.78rem; white-space:nowrap">${ind.frequency}</td>
+          <td style="color:var(--clr-ink-secondary); font-size:0.78rem">${ind.method}</td>
+        </tr>`;
+    }).join('');
+  }
+
+  function render() {
+    renderCards();
+    renderTable();
+  }
+
+  function switchCardTab(indId, tabKey) {
+    cardTabState[indId] = tabKey;
+    renderCards();
+  }
+
+  function openFocusModal(indId) {
+    const ind = allIndicators().find(i => i.id === indId);
+    if (!ind) return;
+
+    document.getElementById('focus-modal-title').textContent = `${ind.name} (${ind.id})`;
+
+    const sdgPills = (ind.sdgs || []).map(s => `<span class="sdg-pill sdg-${s}" style="font-size:11px; padding:3px 8px">SDG ${s}</span>`).join(' ');
+    const fill = progressFillClass(ind.status);
+
+    document.getElementById('focus-modal-body').innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6)">
+        <div>
+          <div style="display:flex; gap:6px; margin-bottom:8px">
+            <span class="class-badge ${ind.cls}" style="font-size:11px; padding:4px 10px">${ind.cls === 'corporate' ? 'Corporate Scorecard' : 'Subprogramme Result'}</span>
+            <span class="badge ${STATUS_META[ind.status].badge}">${STATUS_META[ind.status].label}</span>
+          </div>
+          <div class="section-label">${ind.domain}</div>
+          <h2 style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; color:var(--wb-navy); margin:4px 0 8px">${ind.name}</h2>
+          <p style="font-size:13px; color:var(--clr-ink-secondary); line-height:1.6; margin-bottom:16px">${ind.definition}</p>
+
+          <div style="background:var(--clr-surface-subtle); padding:14px; border-radius:var(--radius-sm); margin-bottom:14px">
+            <div class="section-label">Performance vs Target</div>
+            <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:var(--wb-navy); margin:4px 0 2px">${ind.current} <span style="font-size:0.9rem; font-weight:600; color:var(--clr-ink-muted)">${ind.unit}</span></div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--wb-blue); font-weight:700; margin-bottom:8px">${ind.progress}% of target (${ind.target}) &bull; baseline ${ind.baseline}</div>
+            <div class="pbi-bullet-bar"><div class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></div></div>
+            ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#d13438' : (ind.status === 'at-risk' ? '#ca5010' : '#118dff'))}
+          </div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap">${sdgPills}</div>
+        </div>
+
+        <div>
+          <div class="method-panel" style="margin-bottom:14px">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
+              <span class="material-symbols-outlined icon-md" style="color:var(--ifc-purple)">science</span>
+              <span style="font-family:var(--font-display); font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ifc-purple)">Measurement Methodology</span>
+            </div>
+            <div style="font-family:var(--font-display); font-weight:800; font-size:15px; color:var(--wb-navy); margin-bottom:6px">${ind.method}</div>
+            <div style="background:rgba(217,119,6,0.08); border:1px solid rgba(217,119,6,0.25); border-radius:var(--radius-xs); padding:8px 10px; font-size:11px; color:var(--clr-warning); font-weight:600; line-height:1.45">
+              ${ind.methodNote}
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px">
+            <div class="pbi-kpi-block">
+              <div class="pbi-kpi-label"><span class="material-symbols-outlined icon-sm" style="color:var(--wb-blue)">event_repeat</span> Frequency</div>
+              <div style="font-weight:800; font-size:13px; color:var(--wb-navy)">${ind.frequency}</div>
+            </div>
+            <div class="pbi-kpi-block">
+              <div class="pbi-kpi-label"><span class="material-symbols-outlined icon-sm" style="color:var(--clr-success)">verified</span> Direction</div>
+              <div style="font-weight:800; font-size:13px; color:var(--wb-navy)">${ind.direction === 'higher' ? 'Higher is better' : 'Lower is better'}</div>
+            </div>
+            <div class="pbi-kpi-block" style="grid-column:1 / -1">
+              <div class="pbi-kpi-label"><span class="material-symbols-outlined icon-sm" style="color:var(--wb-cyan)">badge</span> Verification Owner</div>
+              <div style="font-weight:700; font-size:12.5px; color:var(--wb-navy)">${ind.owner}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px">
+            <button class="btn btn-primary btn-sm" style="flex:1" onclick="window.print()">
+              <span class="material-symbols-outlined icon-sm">download</span> Export Dossier
+            </button>
+            <button class="btn btn-secondary btn-sm" style="flex:1" onclick="showToast('Methodology editor for ${ind.id} arrives with the customization phase.'); closeFocusModal();">
+              <span class="material-symbols-outlined icon-sm">edit_note</span> Customize Method
+            </button>
+          </div>
+        </div>
+      </div>`;
+
+    document.getElementById('pbi-focus-modal').classList.add('active');
+  }
+
+  function closeFocusModal() {
+    document.getElementById('pbi-focus-modal').classList.remove('active');
+  }
+
+  function showToast(msg) {
+    const container = document.getElementById('toast-root') || document.body;
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<span>${msg}</span>`;
+    container.appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const data = window.IndicatorData;
+    document.getElementById('count-all').textContent = data.meta.total;
+    document.getElementById('count-corporate').textContent = data.meta.corporate;
+    document.getElementById('count-subprogramme').textContent = data.meta.subprogramme;
+
+    renderKpis();
+    populateDomains();
+    render();
+
+    document.querySelectorAll('[data-class]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-class]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.cls = btn.getAttribute('data-class');
+        render();
+      });
+    });
+
+    document.querySelectorAll('.chip[data-status]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip[data-status]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state.status = chip.getAttribute('data-status');
+        render();
+      });
+    });
+
+    document.getElementById('domain-select').addEventListener('change', e => {
+      state.domain = e.target.value;
+      render();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', e => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    document.getElementById('indicator-search').addEventListener('input', e => {
+      state.q = e.target.value;
+      render();
+    });
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      state.cls = 'all';
+      state.status = 'all';
+      state.domain = 'all';
+      state.q = '';
+      document.getElementById('indicator-search').value = '';
+      document.getElementById('domain-select').value = 'all';
+      document.querySelectorAll('[data-class]').forEach(b => b.classList.toggle('active', b.getAttribute('data-class') === 'all'));
+      document.querySelectorAll('.chip[data-status]').forEach(c => c.classList.toggle('active', c.getAttribute('data-status') === 'all'));
+      render();
+      showToast('All indicator slicers reset.');
+    });
+
+    document.getElementById('view-cards-btn').addEventListener('click', () => setView('cards'));
+    document.getElementById('view-table-btn').addEventListener('click', () => setView('table'));
+
+    document.getElementById('pbi-focus-modal').addEventListener('click', e => {
+      if (e.target.id === 'pbi-focus-modal') closeFocusModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeFocusModal();
+    });
+  });
+
+  function setView(view) {
+    state.view = view;
+    document.getElementById('view-cards-btn').classList.toggle('active', view === 'cards');
+    document.getElementById('view-table-btn').classList.toggle('active', view === 'table');
+    document.getElementById('indicators-grid').style.display = view === 'cards' ? 'grid' : 'none';
+    document.getElementById('table-wrap').style.display = view === 'table' ? 'block' : 'none';
+  }
+
+  const shell = document.getElementById('app-shell');
+  const toggle = document.getElementById('sidebar-toggle-btn');
+  let collapsed = false;
+  toggle.addEventListener('click', () => {
+    collapsed = !collapsed;
+    shell.classList.toggle('sidebar-collapsed', collapsed);
+  });
+</script>
+</body>
+</html>

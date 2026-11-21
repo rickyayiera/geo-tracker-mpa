@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Bank &amp; IFC &mdash; Power BI Interactive Investment Portfolio</title>
+  <meta name="description" content="Power BI-inspired interactive investment cards, blended capital stack slicers, and real-time telemetry drill-downs." />
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    .programmes-grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+      gap: var(--space-5);
+    }
+  </style>
+</head>
+
+<body>
+<div class="toast-container" id="toast-root" aria-live="polite"></div>
+
+<!-- Power BI Focus Drill-Down Modal -->
+<div class="pbi-focus-modal" id="pbi-focus-modal">
+  <div class="pbi-focus-dialog">
+    <div class="pbi-focus-header">
+      <div style="display:flex; align-items:center; gap:8px">
+        <span class="material-symbols-outlined" style="color:var(--wb-cyan)">analytics</span>
+        <span style="font-family:var(--font-display); font-weight:800; font-size:1.1rem" id="focus-modal-title">Operation Drill-Down</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="closeFocusModal()" style="color:#ffffff; background:rgba(255,255,255,0.15); border-color:transparent">
+        <span class="material-symbols-outlined icon-sm">close</span>
+      </button>
+    </div>
+    <div class="pbi-focus-body" id="focus-modal-body"></div>
+  </div>
+</div>
+
+<div class="app-shell" id="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon" aria-hidden="true">
+        <span class="material-symbols-outlined" style="font-size:24px">public</span>
+      </div>
+      <div>
+        <div class="sidebar-brand-name">World Bank Group</div>
+        <div class="sidebar-brand-sub">IFC Blended Finance</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Analytics &amp; Intelligence</div>
+      <a href="../index.html" class="nav-link" id="nav-dashboard">
+        <span class="nav-link-icon material-symbols-outlined">dashboard</span>
+        <span class="nav-link-label">Executive Command</span>
+      </a>
+      <a href="map.html" class="nav-link" id="nav-map">
+        <span class="nav-link-icon material-symbols-outlined">map</span>
+        <span class="nav-link-label">Geospatial Telemetry</span>
+      </a>
+      <a href="indicators.html" class="nav-link" id="nav-indicators">
+        <span class="nav-link-icon material-symbols-outlined">analytics</span>
+        <span class="nav-link-label">Results Framework (42)</span>
+      </a>
+      <a href="programmes.html" class="nav-link active" id="nav-programmes" aria-current="page">
+        <span class="nav-link-icon material-symbols-outlined">view_kanban</span>
+        <span class="nav-link-label">Investment Portfolio (47)</span>
+      </a>
+      <a href="performance.html" class="nav-link" id="nav-performance">
+        <span class="nav-link-icon material-symbols-outlined">tune</span>
+        <span class="nav-link-label">Impact Simulator &amp; ESG</span>
+      </a>
+
+      <!-- Expedition Mini-Widget -->
+      <div class="sidebar-expedition-banner" style="margin-top:var(--space-4)">
+        <div class="section-label" style="color:var(--wb-blue)">
+          <span class="material-symbols-outlined icon-sm">explore</span> 3D Experience
+        </div>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--wb-navy); margin:2px 0 6px">Field Expedition Tour</div>
+        <p style="font-size:11px; color:var(--clr-ink-secondary); margin-bottom:10px; line-height:1.4">Fly through key clean energy &amp; water corridors in 3D perspective.</p>
+        <a href="map.html?expedition=start" class="btn btn-cyan btn-sm" style="width:100%">
+          <span class="material-symbols-outlined icon-sm">play_arrow</span> Start 3D Tour
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user-avatar">RA</div>
+      <div class="sidebar-user-meta">
+        <div style="font-weight:800; font-size:0.85rem; color:var(--wb-navy)">Ricky Ayiera</div>
+        <div style="font-size:0.7rem; color:var(--wb-cyan); font-weight:700">Chief Investment Officer &bull; Africa</div>
+      </div>
+    </div>
+
+    <div class="sidebar-toggle">
+      <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+        <span class="material-symbols-outlined icon-sm">chevron_left</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-breadcrumb">
+      <span>World Bank Group / IFC</span>
+      <span>/</span>
+      <span class="current">Power BI Interactive Investment Portfolio</span>
+    </div>
+
+    <div class="topbar-search">
+      <span class="topbar-search-icon material-symbols-outlined">search</span>
+      <input type="search" class="topbar-search-input" id="directory-search" placeholder="Search operations, country, lead officer, SDG..." aria-label="Search" />
+    </div>
+
+    <div class="topbar-actions">
+      <a href="map.html" class="btn btn-secondary btn-sm">
+        <span class="material-symbols-outlined icon-sm">pin_drop</span> Geospatial View &rarr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main" id="main-content" role="main">
+    <div class="page-content">
+
+      <!-- Power BI Slicer Bar 1: Jurisdictions & Status -->
+      <div class="pbi-slicer-bar">
+        <div style="display:flex; align-items:center; gap:6px; color:var(--wb-blue); font-size:12px; font-weight:700">
+          <span class="material-symbols-outlined icon-sm">filter_alt</span>
+          <span>CORRIDOR SLICER:</span>
+        </div>
+        <button class="pbi-slicer-item active" data-slicer-type="region" data-slicer-val="all">
+          Pan-Africa <span class="pbi-slicer-count">47</span>
+        </button>
+        <button class="pbi-slicer-item" data-slicer-type="region" data-slicer-val="east-africa">
+          East Africa (EAC) <span class="pbi-slicer-count">18</span>
+        </button>
+        <button class="pbi-slicer-item" data-slicer-type="region" data-slicer-val="west-africa">
+          West Africa (ECOWAS) <span class="pbi-slicer-count">14</span>
+        </button>
+        <button class="pbi-slicer-item" data-slicer-type="region" data-slicer-val="southern-africa">
+          Southern Africa (SADC) <span class="pbi-slicer-count">9</span>
+        </button>
+        <button class="pbi-slicer-item" data-slicer-type="region" data-slicer-val="horn-of-africa">
+          Horn of Africa (HOA) <span class="pbi-slicer-count">6</span>
+        </button>
+
+        <div style="margin-left:auto; display:flex; gap:6px; align-items:center">
+          <button class="chip active" data-status="all">All Status</button>
+          <button class="chip" data-status="on-track">On Track (36)</button>
+          <button class="chip" data-status="at-risk">At Risk (8)</button>
+          <button class="chip" data-status="behind">Behind (3)</button>
+        </div>
+      </div>
+
+      <!-- Power BI Slicer Bar 2: SDG Goals -->
+      <div class="pbi-slicer-bar" style="margin-bottom:var(--space-6)">
+        <div style="display:flex; align-items:center; gap:6px; color:var(--wb-blue); font-size:12px; font-weight:700">
+          <span class="material-symbols-outlined icon-sm">grid_view</span>
+          <span>SDG GOAL SLICER:</span>
+        </div>
+        <div class="sdg-strip" id="pbi-sdg-strip" style="padding:0">
+          <button class="sdg-pill sdg-1" data-sdg="1">SDG 1 No Poverty</button>
+          <button class="sdg-pill sdg-2" data-sdg="2">SDG 2 Zero Hunger</button>
+          <button class="sdg-pill sdg-3" data-sdg="3">SDG 3 Health</button>
+          <button class="sdg-pill sdg-6" data-sdg="6">SDG 6 Clean Water</button>
+          <button class="sdg-pill sdg-7" data-sdg="7">SDG 7 Clean Energy</button>
+          <button class="sdg-pill sdg-8" data-sdg="8">SDG 8 Decent Work</button>
+          <button class="sdg-pill sdg-9" data-sdg="9">SDG 9 Innovation &amp; Infra</button>
+          <button class="sdg-pill sdg-11" data-sdg="11">SDG 11 Sustainable Cities</button>
+          <button class="sdg-pill sdg-13" data-sdg="13">SDG 13 Climate Action</button>
+          <button class="sdg-pill sdg-14" data-sdg="14">SDG 14 Marine</button>
+          <button class="sdg-pill sdg-15" data-sdg="15">SDG 15 Land</button>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="reset-all-slicers" style="margin-left:auto; font-size:11px">
+          <span class="material-symbols-outlined icon-sm">restart_alt</span> Reset Filters
+        </button>
+      </div>
+
+      <!-- Power BI Cards Interactive Grid -->
+      <div class="programmes-grid-layout" id="programmes-grid"></div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Scripts -->
+<script src="../assets/js/geo-data.js"></script>
+<script src="../assets/js/map-manager.js"></script>
+
+<script>
+  let currentStatus = 'all';
+  let currentRegion = 'all';
+  let currentSdg = 'all';
+  let pinnedDeals = new Set();
+  let cardTabState = {}; // maps prog.id -> 'kpi' | 'stack' | 'milestones' | 'telemetry'
+
+  // Sparkline generator helper
+  function generateSparklineSvg(color = '#118dff') {
+    const points = [
+      [0, 24], [25, 20], [50, 22], [75, 14], [100, 18], [125, 10], [150, 12], [175, 6], [200, 8]
+    ];
+    const pathD = points.map((p, i) => (i === 0 ? `M ${p[0]} ${p[1]}` : `L ${p[0]} ${p[1]}`)).join(' ');
+    const areaD = `${pathD} L 200 34 L 0 34 Z`;
+
+    return `
+      <svg class="pbi-sparkline-svg" viewBox="0 0 200 34" preserveAspectRatio="none">
+        <path class="pbi-sparkline-area" d="${areaD}" />
+        <path class="pbi-sparkline-path" stroke="${color}" d="${pathD}" />
+        <circle cx="200" cy="8" r="3.5" fill="${color}" stroke="#ffffff" stroke-width="1.5" />
+      </svg>
+    `;
+  }
+
+  function renderCards() {
+    const grid = document.getElementById('programmes-grid');
+    if (!grid || !window.GeoData || !window.GeoData.programmes) return;
+
+    const q = (document.getElementById('directory-search').value || '').toLowerCase().trim();
+
+    const filtered = window.GeoData.programmes.filter(p => {
+      const matchStatus = currentStatus === 'all' || p.status === currentStatus;
+      const matchRegion = currentRegion === 'all' || p.region === currentRegion;
+      const matchSdg = currentSdg === 'all' || (p.sdgs && p.sdgs.includes(parseInt(currentSdg)));
+      const matchQuery = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.city.toLowerCase().includes(q) || p.country.toLowerCase().includes(q) || p.institution.toLowerCase().includes(q);
+      return matchStatus && matchRegion && matchSdg && matchQuery;
+    });
+
+    grid.innerHTML = filtered.map(prog => {
+      const activeTab = cardTabState[prog.id] || 'kpi';
+      const isPinned = pinnedDeals.has(prog.id);
+
+      const sdgBadges = (prog.sdgs || []).map(s => `
+        <span class="sdg-pill sdg-${s}" style="font-size:9.5px; padding:2px 6px">SDG ${s}</span>
+      `).join(' ');
+
+      // Tab Content View Rendering
+      let tabContentHtml = '';
+
+      if (activeTab === 'kpi') {
+        tabContentHtml = `
+          <div>
+            <div class="pbi-kpi-row">
+              <div class="pbi-kpi-block">
+                <div class="pbi-kpi-label">
+                  <span class="material-symbols-outlined icon-sm" style="color:var(--wb-blue)">payments</span> Total Financing
+                </div>
+                <div class="pbi-kpi-val">${prog.capitalTotal}</div>
+              </div>
+              <div class="pbi-kpi-block">
+                <div class="pbi-kpi-label">
+                  <span class="material-symbols-outlined icon-sm" style="color:var(--clr-success)">group</span> Beneficiaries
+                </div>
+                <div class="pbi-kpi-val" style="color:var(--clr-success)">${(prog.beneficiariesReached/1000000).toFixed(2)}M</div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:11px; margin-bottom:2px">
+              <span style="color:var(--clr-ink-muted)">Disbursement vs Target</span>
+              <span style="font-family:var(--font-mono); color:var(--wb-navy)">${prog.budgetUsed}% (${prog.completion}% completed)</span>
+            </div>
+            <div class="pbi-bullet-bar">
+              <div class="pbi-bullet-fill ${prog.status === 'at-risk' ? 'warning' : (prog.status === 'behind' ? 'danger' : 'success')}" style="width:${prog.budgetUsed}%"></div>
+            </div>
+
+            <div style="margin-top:8px">
+              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--clr-ink-muted); font-weight:700; text-transform:uppercase; margin-bottom:2px">
+                <span>Output Trajectory (30-Day Trend)</span>
+                <span style="color:var(--wb-cyan)">+4.8% MoM</span>
+              </div>
+              ${generateSparklineSvg(prog.status === 'behind' ? '#d13438' : '#118dff')}
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'stack') {
+        tabContentHtml = `
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:11.5px">
+            <div style="background:var(--clr-surface-subtle); padding:8px 10px; border-radius:var(--radius-xs); border-left:3px solid var(--wb-blue)">
+              <div style="display:flex; justify-content:space-between; color:var(--clr-ink-muted); font-size:10px; font-weight:700">IDA CONCESSIONAL CREDIT</div>
+              <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--wb-navy)">${prog.idaConcessional}</div>
+            </div>
+            <div style="background:var(--clr-surface-subtle); padding:8px 10px; border-radius:var(--radius-xs); border-left:3px solid var(--wb-cyan)">
+              <div style="display:flex; justify-content:space-between; color:var(--clr-ink-muted); font-size:10px; font-weight:700">IFC EQUITY &amp; BLENDED DEBT</div>
+              <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--wb-navy)">${prog.ifcEquity}</div>
+            </div>
+            <div style="background:var(--clr-surface-subtle); padding:8px 10px; border-radius:var(--radius-xs); border-left:3px solid var(--clr-success)">
+              <div style="display:flex; justify-content:space-between; color:var(--clr-ink-muted); font-size:10px; font-weight:700">PRIVATE COMMERCIAL CO-INVESTMENT</div>
+              <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--clr-success)">${prog.privateCommercial}</div>
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'milestones') {
+        tabContentHtml = `
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:11.5px">
+            ${prog.milestones.map((m, idx) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; background:var(--clr-surface-subtle); border-radius:var(--radius-xs)">
+                <div style="display:flex; align-items:center; gap:6px">
+                  <span class="material-symbols-outlined icon-sm" style="color:${m.status === 'completed' ? 'var(--clr-success)' : (m.status === 'behind' ? 'var(--clr-danger)' : 'var(--wb-blue)')}">
+                    ${m.status === 'completed' ? 'check_circle' : (m.status === 'behind' ? 'error' : 'pending')}
+                  </span>
+                  <span style="font-weight:600; color:var(--clr-ink-primary)">${m.name}</span>
+                </div>
+                <span class="badge badge-${m.status === 'in-progress' ? 'at-risk' : m.status}" style="font-size:9px">${m.status}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeTab === 'telemetry') {
+        tabContentHtml = `
+          <div style="background:linear-gradient(135deg, #1b1a19 0%, #323130 100%); color:#ffffff; padding:12px; border-radius:var(--radius-xs)">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+              <span style="font-size:10px; font-weight:700; color:var(--wb-cyan); text-transform:uppercase">IoT Edge Telemetry</span>
+              <span class="badge badge-on-track" style="font-size:9px; background:rgba(16,185,129,0.2); color:#10b981">&#9679; Streaming</span>
+            </div>
+            <div style="font-size:10px; color:#94a3b8">${prog.iotTelemetry.metricLabel}</div>
+            <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:#38bdf8; margin-bottom:6px">${prog.iotTelemetry.liveValue}</div>
+            <div style="font-size:11px; color:#4ade80; font-weight:600">${prog.iotTelemetry.co2Saved}</div>
+            <div style="font-size:10px; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.1); padding-top:4px; margin-top:6px">
+              Sensor: ${prog.iotTelemetry.sensorStatus}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="pbi-card" id="card-${prog.id}">
+          <!-- Power BI Card Header -->
+          <div class="pbi-card-header">
+            <div>
+              <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
+                <span style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--wb-blue)">${prog.id}</span>
+                <span class="badge badge-${prog.status}">${prog.status.replace('-', ' ')}</span>
+              </div>
+              <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:var(--wb-navy); line-height:1.25; margin:2px 0">${prog.name}</h3>
+              <div style="font-size:11px; color:var(--clr-ink-muted); display:flex; align-items:center; gap:4px">
+                <span class="material-symbols-outlined icon-sm">location_on</span> ${prog.city}, ${prog.country} &bull; <strong style="color:var(--wb-cyan)">${prog.institution}</strong>
+              </div>
+            </div>
+
+            <!-- Quick Action Toolbar -->
+            <div class="pbi-card-toolbar">
+              <button class="pbi-tool-btn" title="${isPinned ? 'Unpin' : 'Pin to Executive Dashboard'}" onclick="togglePin('${prog.id}')" style="color:${isPinned ? 'var(--ifc-amber)' : 'var(--clr-ink-muted)'}">
+                <span class="material-symbols-outlined icon-sm">${isPinned ? 'star' : 'star_border'}</span>
+              </button>
+              <button class="pbi-tool-btn" title="Focus / Drill-Down Mode" onclick="openFocusModal('${prog.id}')">
+                <span class="material-symbols-outlined icon-sm">open_in_full</span>
+              </button>
+              <a href="map.html" class="pbi-tool-btn" title="Locate on Geospatial Map">
+                <span class="material-symbols-outlined icon-sm">pin_drop</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Power BI Segmented View Switcher Tabs -->
+          <div class="pbi-card-tabs">
+            <button class="pbi-tab-btn ${activeTab === 'kpi' ? 'active' : ''}" onclick="switchCardTab('${prog.id}', 'kpi')">
+              <span class="material-symbols-outlined icon-sm">query_stats</span> Metrics
+            </button>
+            <button class="pbi-tab-btn ${activeTab === 'stack' ? 'active' : ''}" onclick="switchCardTab('${prog.id}', 'stack')">
+              <span class="material-symbols-outlined icon-sm">account_balance</span> Capital Stack
+            </button>
+            <button class="pbi-tab-btn ${activeTab === 'milestones' ? 'active' : ''}" onclick="switchCardTab('${prog.id}', 'milestones')">
+              <span class="material-symbols-outlined icon-sm">checklist</span> Milestones
+            </button>
+            <button class="pbi-tab-btn ${activeTab === 'telemetry' ? 'active' : ''}" onclick="switchCardTab('${prog.id}', 'telemetry')">
+              <span class="material-symbols-outlined icon-sm">sensors</span> Telemetry
+            </button>
+          </div>
+
+          <!-- Power BI Card Body -->
+          <div class="pbi-card-body">
+            <div style="display:flex; gap:4px; margin-bottom:10px; flex-wrap:wrap">${sdgBadges}</div>
+            
+            <div style="flex:1; margin-bottom:12px">
+              ${tabContentHtml}
+            </div>
+
+            <!-- Card Footer -->
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--clr-border); margin-top:auto">
+              <div style="font-size:11px; color:var(--clr-ink-muted); display:flex; align-items:center; gap:4px">
+                <span class="material-symbols-outlined icon-sm">badge</span> ${prog.leadOfficer}
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openFocusModal('${prog.id}')">
+                <span class="material-symbols-outlined icon-sm">visibility</span> Drill-Through &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Interactive Card Actions
+  function switchCardTab(progId, tabKey) {
+    cardTabState[progId] = tabKey;
+    renderCards();
+  }
+
+  function togglePin(progId) {
+    if (pinnedDeals.has(progId)) {
+      pinnedDeals.delete(progId);
+      showToast(`Unpinned ${progId} from executive board.`);
+    } else {
+      pinnedDeals.add(progId);
+      showToast(`⭐ Pinned ${progId} to your executive briefing board!`);
+    }
+    renderCards();
+  }
+
+  function openFocusModal(progId) {
+    const prog = window.GeoData.programmes.find(p => p.id === progId);
+    if (!prog) return;
+
+    document.getElementById('focus-modal-title').textContent = `${prog.name} (${prog.id})`;
+
+    const sdgBadges = (prog.sdgs || []).map(s => `
+      <span class="sdg-pill sdg-${s}" style="font-size:11px; padding:3px 8px">SDG ${s}</span>
+    `).join(' ');
+
+    document.getElementById('focus-modal-body').innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6)">
+        <div>
+          <div style="display:flex; gap:6px; margin-bottom:8px">${sdgBadges}</div>
+          <div class="section-label">${prog.institution} &bull; ${prog.country}</div>
+          <h2 style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; color:var(--wb-navy); margin:4px 0 8px">${prog.name}</h2>
+          <p style="font-size:13px; color:var(--clr-ink-secondary); line-height:1.6; margin-bottom:16px">${prog.description}</p>
+
+          <div style="background:var(--clr-surface-subtle); padding:14px; border-radius:var(--radius-sm); margin-bottom:14px">
+            <div class="section-label">Blended Capital Stack Structure</div>
+            <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:var(--wb-navy); margin:4px 0 10px">${prog.capitalTotal}</div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:12px">
+              <div style="display:flex; justify-content:space-between">
+                <span>IDA Concessional Credit:</span> <strong>${prog.idaConcessional}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between">
+                <span>IFC Equity &amp; Loans:</span> <strong>${prog.ifcEquity}</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between">
+                <span>Commercial Co-Investment:</span> <strong style="color:var(--clr-success)">${prog.privateCommercial}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="padding:14px; background:linear-gradient(135deg, #1b1a19 0%, #323130 100%); color:#ffffff; margin-bottom:14px">
+            <div class="section-label" style="color:var(--wb-cyan)">Live Edge IoT Sensor Feed</div>
+            <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:#38bdf8; margin:4px 0">${prog.iotTelemetry.liveValue}</div>
+            <div style="font-size:12px; color:#4ade80">${prog.iotTelemetry.co2Saved}</div>
+            <div style="font-size:11px; color:#94a3b8; margin-top:6px; border-top:1px solid rgba(255,255,255,0.1); padding-top:4px">
+              Status: ${prog.iotTelemetry.sensorStatus}
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px">
+            <div class="section-label">Milestone Audit Trail</div>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px">
+              ${prog.milestones.map(m => `
+                <div style="display:flex; justify-content:space-between; font-size:12px; padding:6px 8px; background:var(--clr-surface-subtle); border-radius:var(--radius-xs)">
+                  <span>${m.name}</span>
+                  <span class="badge badge-${m.status === 'in-progress' ? 'at-risk' : m.status}">${m.status}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:14px">
+            <a href="map.html" class="btn btn-primary btn-sm" style="flex:1">
+              <span class="material-symbols-outlined icon-sm">pin_drop</span> Locate on Map
+            </a>
+            <button class="btn btn-secondary btn-sm" style="flex:1" onclick="window.print()">
+              <span class="material-symbols-outlined icon-sm">download</span> Export PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('pbi-focus-modal').classList.add('active');
+  }
+
+  function closeFocusModal() {
+    document.getElementById('pbi-focus-modal').classList.remove('active');
+  }
+
+  function showToast(msg) {
+    const container = document.getElementById('toast-root') || document.body;
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<span>${msg}</span>`;
+    container.appendChild(t);
+    setTimeout(() => { t.remove(); }, 3500);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderCards();
+
+    // Slicers: Region
+    const regionSlicers = document.querySelectorAll('[data-slicer-type="region"]');
+    regionSlicers.forEach(btn => {
+      btn.addEventListener('click', () => {
+        regionSlicers.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentRegion = btn.getAttribute('data-slicer-val');
+        renderCards();
+      });
+    });
+
+    // Slicers: Status
+    const statusChips = document.querySelectorAll('.chip');
+    statusChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        statusChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentStatus = chip.getAttribute('data-status');
+        renderCards();
+      });
+    });
+
+    // Slicers: SDG
+    const sdgPills = document.querySelectorAll('#pbi-sdg-strip .sdg-pill');
+    sdgPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const isCurrentActive = pill.classList.contains('active');
+        sdgPills.forEach(p => p.classList.remove('active'));
+        if (!isCurrentActive) {
+          pill.classList.add('active');
+          currentSdg = pill.getAttribute('data-sdg');
+        } else {
+          currentSdg = 'all';
+        }
+        renderCards();
+      });
+    });
+
+    // Reset All Slicers
+    document.getElementById('reset-all-slicers').addEventListener('click', () => {
+      currentStatus = 'all';
+      currentRegion = 'all';
+      currentSdg = 'all';
+      document.getElementById('directory-search').value = '';
+      regionSlicers.forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-slicer-type="region"][data-slicer-val="all"]').classList.add('active');
+      statusChips.forEach(c => c.classList.remove('active'));
+      document.querySelector('.chip[data-status="all"]').classList.add('active');
+      sdgPills.forEach(p => p.classList.remove('active'));
+      renderCards();
+      showToast('Reset all Power BI slicers and filters.');
+    });
+
+    // Search
+    document.getElementById('directory-search').addEventListener('input', renderCards);
+  });
+
+  const shell = document.getElementById('app-shell');
+  const toggle = document.getElementById('sidebar-toggle-btn');
+  let collapsed = false;
+  toggle.addEventListener('click', () => {
+    collapsed = !collapsed;
+    shell.classList.toggle('sidebar-collapsed', collapsed);
+  });
+</script>
+</body>
+</html>

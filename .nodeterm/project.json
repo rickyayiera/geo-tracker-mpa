@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "rev": 21,
+  "savedAt": "2026-09-04T07:40:26.244Z",
+  "id": "project-i4h3xm",
+  "name": "geo-tracker-mpa",
+  "color": "#32d74b",
+  "viewport": {
+    "x": -72.89725775609105,
+    "y": -102.72217757437159,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "term-mt33ec4a-a4f02a97",
+      "kind": "terminal",
+      "position": {
+        "x": 152.89725775609105,
+        "y": 182.72217757437159
+      },
+      "size": {
+        "width": 640,
+        "height": 440
+      },
+      "title": "opencode",
+      "titleAuto": true,
+      "color": "#a78bfa",
+      "group": null,
+      "tags": [],
+      "collapsed": false,
+      "cwd": ".",
+      "agentId": "opencode"
+    }
+  ],
+  "bridges": [],
+  "ropes": []
+}

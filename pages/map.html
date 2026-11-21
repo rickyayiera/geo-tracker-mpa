@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Bank &amp; IFC &mdash; Power BI Geospatial Command &amp; Expedition</title>
+  <meta name="description" content="Power BI interactive geospatial command console, SDG telemetry layers, and 3D field expedition." />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <style>
+    .fullscreen-map-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #f1f5f9;
+    }
+
+    .map-command-header {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--clr-border);
+      border-top: 3px solid var(--wb-blue);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-xl);
+      padding: 10px var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .map-telemetry-panel {
+      position: absolute;
+      top: var(--space-4);
+      right: var(--space-4);
+      width: 340px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    @media (max-width: 768px) {
+      .map-telemetry-panel { display: none; }
+      .map-command-header { left: 8px; right: 8px; top: 8px; padding: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="toast-container" id="toast-root" aria-live="polite"></div>
+
+<div class="app-shell" id="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon" aria-hidden="true">
+        <span class="material-symbols-outlined" style="font-size:24px">public</span>
+      </div>
+      <div>
+        <div class="sidebar-brand-name">World Bank Group</div>
+        <div class="sidebar-brand-sub">IFC Blended Finance</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Analytics &amp; Intelligence</div>
+      <a href="../index.html" class="nav-link" id="nav-dashboard">
+        <span class="nav-link-icon material-symbols-outlined">dashboard</span>
+        <span class="nav-link-label">Executive Command</span>
+      </a>
+      <a href="map.html" class="nav-link active" id="nav-map" aria-current="page">
+        <span class="nav-link-icon material-symbols-outlined">map</span>
+        <span class="nav-link-label">Geospatial Telemetry</span>
+      </a>
+      <a href="indicators.html" class="nav-link" id="nav-indicators">
+        <span class="nav-link-icon material-symbols-outlined">analytics</span>
+        <span class="nav-link-label">Results Framework (42)</span>
+      </a>
+      <a href="programmes.html" class="nav-link" id="nav-programmes">
+        <span class="nav-link-icon material-symbols-outlined">view_kanban</span>
+        <span class="nav-link-label">Investment Portfolio (47)</span>
+      </a>
+      <a href="performance.html" class="nav-link" id="nav-performance">
+        <span class="nav-link-icon material-symbols-outlined">tune</span>
+        <span class="nav-link-label">Impact Simulator &amp; ESG</span>
+      </a>
+
+      <!-- Expedition Quick Launch Card -->
+      <div class="sidebar-expedition-banner" style="margin-top:var(--space-4)">
+        <div class="section-label" style="color:var(--wb-blue)">
+          <span class="material-symbols-outlined icon-sm">explore</span> Live Experience
+        </div>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--wb-navy); margin:2px 0 6px">Cinematic Expedition</div>
+        <p style="font-size:11px; color:var(--clr-ink-secondary); margin-bottom:10px; line-height:1.4">Auto-pilot camera flyover through key sustainable corridors.</p>
+        <button class="btn btn-amber btn-sm" style="width:100%" onclick="window.geoMap.startExpedition()">
+          <span class="material-symbols-outlined icon-sm">play_arrow</span> Launch 3D Tour
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user-avatar">RA</div>
+      <div class="sidebar-user-meta">
+        <div style="font-weight:800; font-size:0.85rem; color:var(--wb-navy)">Ricky Ayiera</div>
+        <div style="font-size:0.7rem; color:var(--wb-cyan); font-weight:700">Chief Investment Officer &bull; Africa</div>
+      </div>
+    </div>
+
+    <div class="sidebar-toggle">
+      <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+        <span class="material-symbols-outlined icon-sm">chevron_left</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-breadcrumb">
+      <span>World Bank Group / IFC</span>
+      <span>/</span>
+      <span class="current">Geospatial Telemetry &amp; Climate Corridors</span>
+    </div>
+
+    <div class="topbar-actions" style="margin-left:auto">
+      <span class="badge badge-on-track">
+        <span class="material-symbols-outlined icon-sm" style="font-size:14px">sensors</span> 47 Field Operations Active
+      </span>
+      <a href="../index.html" class="btn btn-secondary btn-sm">
+        <span class="material-symbols-outlined icon-sm">arrow_back</span> Return to Command
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Fullscreen Map Canvas -->
+  <main class="app-main" id="main-content" role="main" style="overflow:hidden; position:relative; padding:0">
+    
+    <div class="fullscreen-map-container" id="fullscreen-leaflet-map"></div>
+
+    <!-- Floating Command Header -->
+    <div class="map-command-header">
+      <div style="display:flex; align-items:center; gap:var(--space-2)">
+        <button class="btn btn-amber btn-sm" id="map-start-tour-btn" onclick="window.geoMap.startExpedition()">
+          <span class="material-symbols-outlined icon-sm">explore</span> Start Guided Tour
+        </button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:var(--space-2); border-left:1px solid var(--clr-border); padding-left:var(--space-3)">
+        <span class="section-label" style="margin:0">Status:</span>
+        <button class="chip active" data-status="all">All</button>
+        <button class="chip" data-status="on-track">On Track</button>
+        <button class="chip" data-status="at-risk">At Risk</button>
+        <button class="chip" data-status="behind">Behind</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:var(--space-2); border-left:1px solid var(--clr-border); padding-left:var(--space-3)">
+        <span class="section-label" style="margin:0">Corridor:</span>
+        <select id="map-region-select" style="padding:6px 10px; border:1px solid var(--clr-border); border-radius:var(--radius-xs); font-size:12px; font-family:var(--font-display); font-weight:700; background:#fff">
+          <option value="all">Pan-Africa (All Corridors)</option>
+          <option value="east-africa">East Africa Community (EAC)</option>
+          <option value="west-africa">West Africa Power Pool (ECOWAS)</option>
+          <option value="southern-africa">Southern Africa Just Transition (SADC)</option>
+          <option value="horn-of-africa">Horn of Africa Resilience Belt (HOA)</option>
+        </select>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; font-size:12px; color:var(--clr-ink-secondary); border-left:1px solid var(--clr-border); padding-left:var(--space-3)">
+        <label style="cursor:pointer; display:flex; align-items:center; gap:5px; font-weight:700"><input type="checkbox" id="layer-regions" checked/> Sector Polygons</label>
+        <label style="cursor:pointer; display:flex; align-items:center; gap:5px; font-weight:700"><input type="checkbox" id="layer-corridors" checked/> Flow Corridors</label>
+      </div>
+    </div>
+
+    <!-- Floating Telemetry Radar Sidebar (Power BI Slicer Cards) -->
+    <div class="map-telemetry-panel">
+      
+      <!-- Live Telemetry KPI Tile -->
+      <div class="pbi-card" style="padding:var(--space-4); background:rgba(255,255,255,0.96)">
+        <div class="section-label">
+          <span class="material-symbols-outlined icon-sm">sensors</span> Live Sensor Telemetry
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px">
+          <div style="background:var(--clr-surface-subtle); padding:10px; border-radius:var(--radius-xs)">
+            <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:var(--wb-navy)">47</div>
+            <div style="font-size:10px; color:var(--clr-ink-muted); text-transform:uppercase; font-weight:700">IoT Operations</div>
+          </div>
+          <div style="background:var(--clr-success-bg); padding:10px; border-radius:var(--radius-xs); border:1px solid rgba(5,150,105,0.2)">
+            <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:var(--clr-success)">94.2%</div>
+            <div style="font-size:10px; color:var(--clr-success); text-transform:uppercase; font-weight:700">Sensor Uptime</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Priority Deal Spotlight -->
+      <div class="pbi-card" style="padding:var(--space-4); border-left:4px solid var(--wb-cyan); background:rgba(255,255,255,0.96)">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <span class="section-label" style="color:var(--wb-cyan)">
+            <span class="material-symbols-outlined icon-sm">bolt</span> Signature Operation
+          </span>
+          <span class="sdg-pill sdg-7" style="font-size:9px">SDG 7 Energy</span>
+        </div>
+        <h4 style="font-family:var(--font-display); font-size:14px; font-weight:800; color:var(--wb-navy); margin-top:4px">WB-KE-042 Olkaria Geothermal</h4>
+        <p style="font-size:11.5px; color:var(--clr-ink-secondary); margin:4px 0 10px; line-height:1.4">
+          Generating 348.5 MW clean baseload; displaced 540k tonnes of CO2e. $420M blended capital facility.
+        </p>
+        <button class="btn btn-primary btn-sm" style="width:100%" onclick="window.geoMap.flyToProgramme('WB-KE-042'); window.geoMap.openDrawer('WB-KE-042');">
+          <span class="material-symbols-outlined icon-sm">visibility</span> Inspect Deal Dossier &rarr;
+        </button>
+      </div>
+
+      <!-- Escalated Variance Alert -->
+      <div class="pbi-card" style="padding:var(--space-4); border-left:4px solid var(--clr-danger); background:rgba(255,255,255,0.96)">
+        <div class="section-label" style="color:var(--clr-danger)">
+          <span class="material-symbols-outlined icon-sm">warning</span> Audit Risk Escalation
+        </div>
+        <h4 style="font-family:var(--font-display); font-size:13.5px; font-weight:800; color:var(--clr-danger); margin-top:4px">WB-TZ-031 Dar es Salaam WASH</h4>
+        <p style="font-size:11px; color:var(--clr-ink-muted); margin:4px 0 10px; line-height:1.35">
+          Budget utilization exceeded 89% due to coastal subsoil adjustments.
+        </p>
+        <button class="btn btn-secondary btn-sm" style="width:100%" onclick="window.geoMap.flyToProgramme('WB-TZ-031'); window.geoMap.openDrawer('WB-TZ-031');">
+          <span class="material-symbols-outlined icon-sm">assignment</span> View Audit Details
+        </button>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="../assets/js/geo-data.js"></script>
+<script src="../assets/js/map-manager.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    window.geoMap = new GeoMapManager({
+      containerId: 'fullscreen-leaflet-map',
+      center: [2.0, 32.0],
+      zoom: 5,
+      enableSimulation: true
+    });
+
+    document.getElementById('layer-regions').addEventListener('change', (e) => {
+      window.geoMap.toggleLayer('regions', e.target.checked);
+    });
+    document.getElementById('layer-corridors').addEventListener('change', (e) => {
+      window.geoMap.toggleLayer('corridors', e.target.checked);
+    });
+
+    const statusChips = document.querySelectorAll('.chip');
+    statusChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        statusChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        window.geoMap.setFilter('status', chip.getAttribute('data-status'));
+      });
+    });
+
+    document.getElementById('map-region-select').addEventListener('change', (e) => {
+      window.geoMap.setFilter('region', e.target.value);
+    });
+
+    // Check if expedition should auto-start via query param
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('expedition') === 'start') {
+      setTimeout(() => {
+        window.geoMap.startExpedition();
+      }, 800);
+    }
+  });
+
+  const shell = document.getElementById('app-shell');
+  const toggle = document.getElementById('sidebar-toggle-btn');
+  let collapsed = false;
+  toggle.addEventListener('click', () => {
+    collapsed = !collapsed;
+    shell.classList.toggle('sidebar-collapsed', collapsed);
+    setTimeout(() => { if (window.geoMap && window.geoMap.map) window.geoMap.map.invalidateSize(); }, 250);
+  });
+</script>
+</body>
+</html>

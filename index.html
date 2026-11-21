@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPD &amp; SPRIS &mdash; Power BI Executive Command &amp; Telemetry</title>
+  <meta name="description"
+    content="Interactive Power BI global executive dashboard, SDG telemetry, and blended finance analytics." />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+  <!-- World Bank & IFC Design System -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+
+<body>
+
+  <div class="toast-container" id="toast-root" aria-live="polite"></div>
+
+  <div class="app-shell" id="app-shell">
+
+    <!-- =============== SIDEBAR =============== -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true">
+          <span class="material-symbols-outlined" style="font-size:24px">public</span>
+        </div>
+        <div>
+          <div class="sidebar-brand-name">World Bank Group</div>
+          <div class="sidebar-brand-sub">IFC Blended Finance</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Analytics &amp; Intelligence</div>
+        <a href="index.html" class="nav-link active" id="nav-dashboard" aria-current="page">
+          <span class="nav-link-icon material-symbols-outlined">dashboard</span>
+          <span class="nav-link-label">Executive Command</span>
+        </a>
+        <a href="pages/map.html" class="nav-link" id="nav-map">
+          <span class="nav-link-icon material-symbols-outlined">map</span>
+          <span class="nav-link-label">Geospatial Telemetry</span>
+        </a>
+        <a href="pages/indicators.html" class="nav-link" id="nav-indicators">
+          <span class="nav-link-icon material-symbols-outlined">analytics</span>
+          <span class="nav-link-label">Results Framework (42)</span>
+        </a>
+        <a href="pages/programmes.html" class="nav-link" id="nav-programmes">
+          <span class="nav-link-icon material-symbols-outlined">view_kanban</span>
+          <span class="nav-link-label">Investment Portfolio (47)</span>
+        </a>
+        <a href="pages/performance.html" class="nav-link" id="nav-performance">
+          <span class="nav-link-icon material-symbols-outlined">tune</span>
+          <span class="nav-link-label">Impact Simulator &amp; ESG</span>
+        </a>
+
+        <!-- Expedition Mini-Widget -->
+        <div class="sidebar-expedition-banner" style="margin-top:var(--space-4)">
+          <div class="section-label" style="color:var(--wb-blue)">
+            <span class="material-symbols-outlined icon-sm">explore</span> 3D Experience
+          </div>
+          <div
+            style="font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--wb-navy); margin:2px 0 6px">
+            Field Expedition Tour</div>
+          <p style="font-size:11px; color:var(--clr-ink-secondary); margin-bottom:10px; line-height:1.4">Fly through key
+            clean energy &amp; water corridors in 3D perspective.</p>
+          <a href="pages/map.html?expedition=start" class="btn btn-cyan btn-sm" style="width:100%">
+            <span class="material-symbols-outlined icon-sm">play_arrow</span> Start 3D Tour &rarr;
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-avatar">RA</div>
+        <div class="sidebar-user-meta">
+          <div style="font-weight:800; font-size:0.85rem; color:var(--wb-navy)">Ricky Ayiera</div>
+          <div style="font-size:0.7rem; color:var(--wb-cyan); font-weight:700">Chief Investment Officer &bull; Africa
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-toggle">
+        <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+          <span class="material-symbols-outlined icon-sm">chevron_left</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =============== TOPBAR =============== -->
+    <header class="topbar" role="banner">
+      <div class="topbar-breadcrumb">
+        <span>World Bank Group / IFC</span>
+        <span>/</span>
+        <span class="current">Global Development &amp; Blended Finance Telemetry</span>
+      </div>
+
+      <div class="topbar-search">
+        <span class="topbar-search-icon material-symbols-outlined">search</span>
+        <input type="search" class="topbar-search-input" id="global-search"
+          placeholder="Search SDG initiatives, sovereign credits, IFC equity..." aria-label="Search" />
+      </div>
+
+      <div class="topbar-actions">
+        <span class="badge badge-on-track">
+          <span class="material-symbols-outlined icon-sm" style="font-size:14px">sensors</span> 47 Stations Live
+        </span>
+        <a href="pages/map.html" class="btn btn-cyan btn-sm">
+          <span class="material-symbols-outlined icon-sm">map</span> Launch GIS Console &rarr;
+        </a>
+      </div>
+    </header>
+
+    <!-- =============== MAIN CONTENT =============== -->
+    <main class="app-main" id="main-content" role="main">
+      <div class="page-content">
+
+        <!-- World Bank & IFC Experiential Hero Banner -->
+        <div class="wb-hero-banner">
+          <div style="position:relative; z-index:2; max-width:860px">
+            <div class="section-label" style="color:var(--wb-cyan)">
+              <span class="material-symbols-outlined icon-sm">verified</span> World Bank Group &bull; International
+              Finance Corporation &bull; MIGA
+            </div>
+            <h1 class="hero-title" style="margin: 8px 0 10px; color:#ffffff">
+              Continental Development Telemetry &amp; Blended Capital Deployment
+            </h1>
+            <p class="hero-subtitle" style="font-size:1.02rem; color:#e2e8f0">
+              Monitoring $38.4B in catalytic investments across 47 international initiatives through a unified <strong
+                style="color:#ffffff">42-indicator results framework</strong> &mdash; 24 subprogramme results measures
+              and 18 corporate scorecard measures, each with its own measurement methodology.
+            </p>
+
+            <div style="display:flex; gap:var(--space-3); margin-top:var(--space-5); flex-wrap:wrap">
+              <button class="btn btn-amber" id="quick-tour-btn" onclick="window.geoMap.startExpedition()">
+                <span class="material-symbols-outlined icon-sm">explore</span> Start Guided Field Expedition
+              </button>
+              <a href="pages/indicators.html" class="btn btn-glass">
+                <span class="material-symbols-outlined icon-sm">analytics</span> Results Framework (42) &rarr;
+              </a>
+              <a href="pages/performance.html" class="btn btn-glass">
+                <span class="material-symbols-outlined icon-sm">tune</span> Open Impact Scenario Lab &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live IoT Telemetry Feed Ticker -->
+        <div class="telemetry-ticker">
+          <div class="telemetry-pulse-dot"></div>
+          <div id="telemetry-ticker-text" style="flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">
+            [12:51:04] Live Telemetry from <b>Olkaria Geothermal Unit 4</b> &mdash; <i>Steam Flow: 142.8 kg/s</i> &bull;
+            <span style="color:#10b981">Optimal (+1.4%)</span>
+          </div>
+          <span class="badge" style="background:rgba(17,141,255,0.2); color:var(--wb-cyan); font-size:10px">
+            <span class="material-symbols-outlined icon-sm" style="font-size:12px">sensors</span> REAL-TIME TELEMETRY
+          </span>
+        </div>
+
+        <!-- Results Framework Health Strip -->
+        <div class="pbi-card"
+          style="padding:var(--space-4) var(--space-6); margin-bottom:var(--space-6); flex-direction:row; align-items:center; gap:var(--space-6); flex-wrap:wrap">
+          <div style="display:flex; align-items:center; gap:var(--space-3)">
+            <div
+              style="width:42px; height:42px; border-radius:var(--radius-sm); background:linear-gradient(135deg, var(--ifc-purple) 0%, var(--wb-blue) 100%); display:grid; place-items:center; color:#ffffff; box-shadow:0 4px 10px rgba(123,31,162,0.25)">
+              <span class="material-symbols-outlined">analytics</span>
+            </div>
+            <div>
+              <div class="section-label" style="margin:0">Results Framework Health</div>
+              <div style="font-family:var(--font-display); font-weight:800; font-size:0.95rem; color:var(--wb-navy)">42
+                Indicators &bull; Live Attainment</div>
+            </div>
+          </div>
+
+          <div id="rf-strip-stats" style="display:flex; gap:var(--space-5); flex-wrap:wrap; align-items:center"></div>
+
+          <a href="pages/indicators.html" class="btn btn-primary btn-sm" style="margin-left:auto">
+            <span class="material-symbols-outlined icon-sm">open_in_new</span> Explore All 42 &rarr;
+          </a>
+        </div>
+
+        <!-- Institutional Power BI KPI Grid with Sparklines -->
+        <div class="dashboard-grid">
+          <div class="kpi-card accent-navy">
+            <div>
+              <div class="section-label">
+                <span class="material-symbols-outlined icon-sm">account_balance</span> Total Capital Committed
+              </div>
+              <div class="metric-hero">$38.4<span style="font-size:1.4rem; font-weight:600">B</span></div>
+            </div>
+            <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+              <span style="font-size:0.75rem; color:var(--clr-success); font-weight:700">&uarr; 14% YoY Expansion</span>
+              <span class="badge badge-on-track">Disbursing</span>
+            </div>
+          </div>
+
+          <div class="kpi-card accent-cyan">
+            <div>
+              <div class="section-label">
+                <span class="material-symbols-outlined icon-sm">payments</span> Private Capital Crowded-In
+              </div>
+              <div class="metric-hero">$18.9<span style="font-size:1.4rem; font-weight:600">B</span></div>
+            </div>
+            <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+              <span style="font-size:0.75rem; color:var(--wb-blue); font-weight:700">3.4x Catalytic Multiplier</span>
+              <span class="badge badge-completed">Crowd-In</span>
+            </div>
+          </div>
+
+          <div class="kpi-card accent-green">
+            <div>
+              <div class="section-label">
+                <span class="material-symbols-outlined icon-sm">group</span> Verified Beneficiaries
+              </div>
+              <div class="metric-hero">14.8<span style="font-size:1.4rem; font-weight:600">M</span></div>
+            </div>
+            <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+              <span style="font-size:0.75rem; color:var(--clr-success); font-weight:700">114% of Target Baseline</span>
+              <span class="badge badge-on-track">Audited</span>
+            </div>
+          </div>
+
+          <div class="kpi-card accent-amber">
+            <div>
+              <div class="section-label">
+                <span class="material-symbols-outlined icon-sm">eco</span> CO2e Emissions Abatement
+              </div>
+              <div class="metric-hero">4.2<span style="font-size:1.4rem; font-weight:600">M</span> <span
+                  style="font-size:0.9rem; font-weight:500; color:var(--clr-ink-muted)">t/yr</span></div>
+            </div>
+            <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+              <span style="font-size:0.75rem; color:var(--ifc-amber); font-weight:700">Paris Alignment: 100%</span>
+              <span class="badge badge-on-track">Net Zero</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive SDG Matrix Filter Strip -->
+        <div class="pbi-slicer-bar" style="margin-bottom:var(--space-6)">
+          <div style="display:flex; align-items:center; gap:6px; color:var(--wb-blue); font-size:12px; font-weight:700">
+            <span class="material-symbols-outlined icon-sm">grid_view</span>
+            <span>FILTER BY UN SDG GOAL:</span>
+          </div>
+          <div class="sdg-strip" id="sdg-matrix-strip" style="padding:0">
+            <button class="sdg-pill sdg-1" data-sdg="1">SDG 1 No Poverty</button>
+            <button class="sdg-pill sdg-2" data-sdg="2">SDG 2 Zero Hunger</button>
+            <button class="sdg-pill sdg-3" data-sdg="3">SDG 3 Health</button>
+            <button class="sdg-pill sdg-6" data-sdg="6">SDG 6 Clean Water</button>
+            <button class="sdg-pill sdg-7" data-sdg="7">SDG 7 Clean Energy</button>
+            <button class="sdg-pill sdg-8" data-sdg="8">SDG 8 Decent Work</button>
+            <button class="sdg-pill sdg-9" data-sdg="9">SDG 9 Innovation &amp; Infra</button>
+            <button class="sdg-pill sdg-11" data-sdg="11">SDG 11 Sustainable Cities</button>
+            <button class="sdg-pill sdg-13" data-sdg="13">SDG 13 Climate Action</button>
+            <button class="sdg-pill sdg-14" data-sdg="14">SDG 14 Marine</button>
+            <button class="sdg-pill sdg-15" data-sdg="15">SDG 15 Land</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="reset-sdg-btn" style="margin-left:auto; font-size:11px">
+            <span class="material-symbols-outlined icon-sm">restart_alt</span> Reset Filter
+          </button>
+        </div>
+
+        <!-- Split: High-Precision Map + Regional Corridors Breakdown -->
+        <div style="display:grid; grid-template-columns:1fr 400px; gap:var(--space-6); margin-bottom:var(--space-8)">
+
+          <!-- Live GIS Map Container -->
+          <div class="map-panel" style="height:520px; min-height:520px; display:flex; flex-direction:column">
+            <div
+              style="padding:var(--space-3) var(--space-5); border-bottom:1px solid var(--clr-border); background:#ffffff; display:flex; justify-content:space-between; align-items:center">
+              <div style="display:flex; align-items:center; gap:var(--space-3)">
+                <span class="section-label" style="margin:0">
+                  <span class="material-symbols-outlined icon-sm">map</span> GIS Field Observation
+                </span>
+                <span style="font-size:0.78rem; color:var(--wb-cyan); font-weight:700">&bull; 47 Live Stations &amp;
+                  Corridors</span>
+              </div>
+              <div style="display:flex; gap:var(--space-1)">
+                <button class="chip active" data-status="all">All</button>
+                <button class="chip" data-status="on-track">On Track</button>
+                <button class="chip" data-status="at-risk">At Risk</button>
+                <button class="chip" data-status="behind">Behind</button>
+              </div>
+            </div>
+            <div id="dash-leaflet-map" style="width:100%; flex:1"></div>
+          </div>
+
+          <!-- Regional Corridors Performance Digest -->
+          <div class="pbi-card"
+            style="padding:var(--space-6); display:flex; flex-direction:column; justify-content:space-between">
+            <div>
+              <div class="section-label">
+                <span class="material-symbols-outlined icon-sm">hub</span> Geospatial Corridors
+              </div>
+              <h3 class="hero-title" style="font-size:1.35rem; margin:4px 0 16px">Regional Capital Execution</h3>
+
+              <div style="display:flex; flex-direction:column; gap:var(--space-4)">
+                <div>
+                  <div
+                    style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:6px">
+                    <span>East African Community (EAC)</span>
+                    <span style="font-family:var(--font-mono); color:var(--wb-blue)">$12.4B &bull; 88%</span>
+                  </div>
+                  <div class="pbi-bullet-bar">
+                    <div class="pbi-bullet-fill success" style="width:88%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div
+                    style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:6px">
+                    <span>Horn of Africa Resilience Belt</span>
+                    <span style="font-family:var(--font-mono); color:var(--wb-blue)">$7.6B &bull; 91%</span>
+                  </div>
+                  <div class="pbi-bullet-bar">
+                    <div class="pbi-bullet-fill success" style="width:91%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div
+                    style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:6px">
+                    <span>West Africa Power Pool (ECOWAS)</span>
+                    <span style="font-family:var(--font-mono); color:var(--ifc-amber)">$9.8B &bull; 74%</span>
+                  </div>
+                  <div class="pbi-bullet-bar">
+                    <div class="pbi-bullet-fill warning" style="width:74%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div
+                    style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:6px">
+                    <span>Southern Africa Just Transition (SADC)</span>
+                    <span style="font-family:var(--font-mono); color:var(--clr-danger)">$8.6B &bull; 68%</span>
+                  </div>
+                  <div class="pbi-bullet-bar">
+                    <div class="pbi-bullet-fill danger" style="width:68%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="border-top:1px solid var(--clr-border); padding-top:var(--space-4); margin-top:var(--space-6); background:var(--clr-surface-subtle); padding:var(--space-4); border-radius:var(--radius-xs)">
+              <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
+                <span class="badge badge-behind" style="font-size:10px">VARIANCE ESCALATION</span>
+              </div>
+              <div style="font-size:0.82rem; font-weight:700; color:var(--clr-danger)">WB-TZ-031 Dar es Salaam
+                Desalination</div>
+              <div style="font-size:0.75rem; color:var(--clr-ink-muted); margin-top:2px">Coastal subsoil instability
+                exceeded 89% budget threshold; $14M contingency unlocked.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature Blended Finance Deal Register Table -->
+        <div class="pbi-card" style="padding:var(--space-6)">
+          <div
+            style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:var(--space-4); flex-wrap:wrap; gap:var(--space-3)">
+            <div>
+              <div class="section-label">
+                <span class="material-symbols-outlined icon-sm">table_view</span> Official Register &bull; Blended
+                Finance Operations
+              </div>
+              <h3 class="hero-title" style="font-size:1.35rem; margin-top:4px">Signature World Bank &amp; IFC Operations
+              </h3>
+            </div>
+            <a href="pages/programmes.html" class="btn btn-secondary btn-sm">
+              <span class="material-symbols-outlined icon-sm">open_in_new</span> Full Investment Directory (47) &rarr;
+            </a>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table style="width:100%; border-collapse:collapse; font-size:0.86rem">
+              <thead>
+                <tr
+                  style="background:var(--clr-surface-subtle); border-bottom:2px solid var(--clr-border); text-align:left">
+                  <th
+                    style="padding:10px 14px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase; color:var(--clr-ink-muted)">
+                    Initiative &amp; Institution</th>
+                  <th
+                    style="padding:10px 14px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase; color:var(--clr-ink-muted)">
+                    SDG Alignment</th>
+                  <th
+                    style="padding:10px 14px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase; color:var(--clr-ink-muted)">
+                    Jurisdiction</th>
+                  <th
+                    style="padding:10px 14px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase; color:var(--clr-ink-muted)">
+                    Status</th>
+                  <th
+                    style="padding:10px 14px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase; color:var(--clr-ink-muted)">
+                    Financing Total</th>
+                  <th
+                    style="padding:10px 14px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase; color:var(--clr-ink-muted)">
+                    Live IoT Sensor</th>
+                  <th
+                    style="padding:10px 14px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase; color:var(--clr-ink-muted)">
+                    Action</th>
+                </tr>
+              </thead>
+              <tbody id="dash-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/js/geo-data.js"></script>
+  <script src="assets/js/indicators-data.js"></script>
+  <script src="assets/js/map-manager.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.geoMap = new GeoMapManager({
+        containerId: 'dash-leaflet-map',
+        center: [1.5, 33.0],
+        zoom: 5,
+        enableSimulation: true
+      });
+
+      const tbody = document.getElementById('dash-table-body');
+      if (tbody && window.GeoData && window.GeoData.programmes) {
+        tbody.innerHTML = window.GeoData.programmes.slice(0, 6).map(prog => `
+        <tr style="border-bottom:1px solid var(--clr-border)">
+          <td style="padding:12px 14px">
+            <div style="font-weight:800; color:var(--wb-navy)">${prog.name}</div>
+            <div style="font-size:11px; color:var(--wb-cyan); font-weight:700">${prog.institution} &bull; <span style="font-family:var(--font-mono); color:var(--clr-ink-muted)">${prog.id}</span></div>
+          </td>
+          <td style="padding:12px 14px">
+            <span class="sdg-pill sdg-${prog.sdgPrimary || 7}" style="font-size:10px">SDG ${prog.sdgPrimary || 7}</span>
+          </td>
+          <td style="padding:12px 14px; color:var(--clr-ink-secondary); font-weight:600">${prog.city}, ${prog.country}</td>
+          <td style="padding:12px 14px">
+            <span class="badge badge-${prog.status}">${prog.status.replace('-', ' ')}</span>
+          </td>
+          <td style="padding:12px 14px; font-family:var(--font-mono); font-weight:800; color:var(--wb-navy)">${prog.capitalTotal}</td>
+          <td style="padding:12px 14px">
+            <span style="color:var(--clr-success); font-weight:700; font-size:11.5px">${prog.iotTelemetry.liveValue}</span>
+          </td>
+          <td style="padding:12px 14px">
+            <button class="btn btn-primary btn-sm" onclick="window.geoMap.openDrawer('${prog.id}')">
+              Inspect Deal &rarr;
+            </button>
+          </td>
+        </tr>
+      `).join('');
+      }
+
+      // Status Chips Filter
+      const chips = document.querySelectorAll('.chip');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          window.geoMap.setFilter('status', chip.getAttribute('data-status'));
+        });
+      });
+
+      // SDG Matrix Strip Filter
+      const sdgPills = document.querySelectorAll('#sdg-matrix-strip .sdg-pill');
+      sdgPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const isCurrentActive = pill.classList.contains('active');
+          sdgPills.forEach(p => p.classList.remove('active'));
+          if (!isCurrentActive) {
+            pill.classList.add('active');
+            window.geoMap.setFilter('sdg', pill.getAttribute('data-sdg'));
+          } else {
+            window.geoMap.setFilter('sdg', 'all');
+          }
+        });
+      });
+
+      document.getElementById('reset-sdg-btn').addEventListener('click', () => {
+        sdgPills.forEach(p => p.classList.remove('active'));
+        window.geoMap.setFilter('sdg', 'all');
+      });
+
+      // Results Framework Health Strip
+      if (window.IndicatorData) {
+        const inds = window.IndicatorData.indicators;
+        const onTrack = inds.filter(i => i.status === 'on-track' || i.status === 'completed').length;
+        const attention = inds.filter(i => i.status === 'at-risk' || i.status === 'behind').length;
+        const pct = Math.round((onTrack / inds.length) * 100);
+        document.getElementById('rf-strip-stats').innerHTML = `
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--wb-navy)">${inds.length}</div>
+          <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">Total Indicators</div>
+        </div>
+        <div style="width:1px; height:34px; background:var(--clr-border)"></div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:#0077a8">${window.IndicatorData.meta.subprogramme}</div>
+          <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">Subprogramme</div>
+        </div>
+        <div style="width:1px; height:34px; background:var(--clr-border)"></div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--ifc-purple)">${window.IndicatorData.meta.corporate}</div>
+          <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">Corporate</div>
+        </div>
+        <div style="width:1px; height:34px; background:var(--clr-border)"></div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--clr-success)">${pct}%</div>
+          <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">On Track</div>
+        </div>
+        <div style="width:1px; height:34px; background:var(--clr-border)"></div>
+        <div style="text-align:center">
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--ifc-amber)">${attention}</div>
+          <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">Needs Attention</div>
+        </div>`;
+      }
+
+      // Global Search
+      document.getElementById('global-search').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const query = e.target.value.toLowerCase().trim();
+          const found = window.GeoData.programmes.find(p => p.name.toLowerCase().includes(query) || p.id.toLowerCase().includes(query) || p.city.toLowerCase().includes(query));
+          if (found) {
+            window.geoMap.flyToProgramme(found.id);
+            window.geoMap.openDrawer(found.id);
+          }
+        }
+      });
+    });
+
+    const shell = document.getElementById('app-shell');
+    const toggle = document.getElementById('sidebar-toggle-btn');
+    let collapsed = false;
+    toggle.addEventListener('click', () => {
+      collapsed = !collapsed;
+      shell.classList.toggle('sidebar-collapsed', collapsed);
+      setTimeout(() => { if (window.geoMap && window.geoMap.map) window.geoMap.map.invalidateSize(); }, 250);
+    });
+  </script>
+</body>
+
+</html>
