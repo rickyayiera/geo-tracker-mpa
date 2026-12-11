@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Bank &amp; IFC &mdash; Impact Scenario Lab &amp; ESG Analytics</title>
   <meta name="description" content="Refined blended capital scenario lab with strategy controls and graph, pie and mind-map visualizations forecasting all 42 results-framework indicators." />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+    <!-- Google Sans Flex & JetBrains Mono -->
+  <link rel=preconnect href=https://fonts.googleapis.com>
+  <link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+  <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&family=JetBrains+Mono:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
   <link rel="stylesheet" href="../assets/css/main.css" />
 </head>
 
@@ -79,6 +82,9 @@
 
   <!-- Topbar -->
   <header class="topbar" role="banner">
+    <button class="topbar-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
     <div class="topbar-breadcrumb">
       <span>World Bank Group / IFC</span>
       <span>/</span>
@@ -104,7 +110,7 @@
               <span class="material-symbols-outlined icon-sm">modeling</span> Strategic ESG Analytics &bull; Blended Capital Scenario Lab
             </div>
             <h1 class="hero-title" style="font-size:2rem; margin:4px 0 8px; color:#ffffff">Development Impact Simulator</h1>
-            <p class="hero-subtitle" style="max-width:820px; color:#e2e8f0">
+            <p class="hero-subtitle" style="max-width:820px; color:#e5e5e5">
               Allocate blended capital across seven sectors, tune the instrument mix, delivery capacity, risk appetite and time horizon &mdash;
               then explore forecasted outcomes for all <strong style="color:#ffffff">42 results-framework indicators</strong> as bar graphs, trajectory lines, composition pies and an interactive mind map.
             </p>
@@ -166,22 +172,22 @@
             </div>
             <div class="slider-container">
               <div class="slider-label-row">
-                <span class="sec-name"><span class="material-symbols-outlined icon-sm" style="color:#118dff">business_center</span> IFC Equity &amp; Quasi-Equity</span>
+                <span class="sec-name"><span class="material-symbols-outlined icon-sm" style="color:#0071bc">business_center</span> IFC Equity &amp; Quasi-Equity</span>
                 <span class="font-mono" style="color:var(--wb-blue)" id="iv-eq">20%</span>
               </div>
               <input type="range" min="0" max="100" value="20" class="custom-range-slider" id="inst-eq" aria-label="IFC equity weight" />
             </div>
             <div class="slider-container">
               <div class="slider-label-row">
-                <span class="sec-name"><span class="material-symbols-outlined icon-sm" style="color:#107c10">handshake</span> Private Commercial Co-Financing</span>
+                <span class="sec-name"><span class="material-symbols-outlined icon-sm" style="color:#059669">handshake</span> Private Commercial Co-Financing</span>
                 <span class="font-mono" style="color:var(--clr-success)" id="iv-priv">35%</span>
               </div>
               <input type="range" min="0" max="100" value="35" class="custom-range-slider" id="inst-priv" aria-label="Private commercial weight" />
             </div>
             <div class="inst-preview" aria-hidden="true">
-              <div class="inst-seg" id="ip-conc" style="background:#002244"></div>
-              <div class="inst-seg" id="ip-eq" style="background:#118dff"></div>
-              <div class="inst-seg" id="ip-priv" style="background:#107c10"></div>
+              <div class="inst-seg" id="ip-conc" style="background:#0c2340"></div>
+              <div class="inst-seg" id="ip-eq" style="background:#0071bc"></div>
+              <div class="inst-seg" id="ip-priv" style="background:#059669"></div>
             </div>
             <div class="inst-legend"><span>Effective stack weights after normalization</span><span id="inst-sum">100%</span></div>
 
@@ -222,12 +228,12 @@
 
       <!-- Live Outcome HUD -->
       <div class="hud-strip" id="hud-strip">
-        <div class="hud-card" style="--hud-accent:#ffffff">
+        <div class="hud-card" style="--hud-accent:#38bdf8">
           <div class="hud-label"><span class="material-symbols-outlined" style="font-size:14px">account_balance</span> Total Envelope</div>
           <div class="hud-value" id="hud-total">$100M</div>
           <div class="hud-foot" id="hud-total-foot">IDA concessional base deployed</div>
         </div>
-        <div class="hud-card" style="--hud-accent:#38bdf8">
+        <div class="hud-card" style="--hud-accent:#00a3e0">
           <div class="hud-label"><span class="material-symbols-outlined" style="font-size:14px">rocket_launch</span> Private Crowd-In</div>
           <div class="hud-value" id="hud-private">$345M</div>
           <div class="hud-foot">Commercial capital mobilized</div>
@@ -317,7 +323,7 @@
               <span><span class="legend-swatch" style="background:#107c10"></span>On Track (85&ndash;99%)</span>
               <span><span class="legend-swatch" style="background:#ca5010"></span>At Risk (70&ndash;84%)</span>
               <span><span class="legend-swatch" style="background:#d13438"></span>Behind (&lt;70%)</span>
-              <span style="border-left:2px solid var(--wb-navy); padding-left:6px; color:var(--wb-navy)">Target = 100%</span>
+              <span style="color:var(--wb-navy); font-weight:700">Target = 100%</span>
             </div>
           </div>
           <div class="bar-list" id="bars-list"></div>
@@ -362,7 +368,7 @@
 
         <!-- Table -->
         <div class="res-section" id="sec-table">
-          <div style="overflow:auto; max-height:560px; border:1px solid var(--clr-border); border-radius:var(--radius-sm)">
+          <div style="overflow:auto; max-height:560px; border:none; border-radius:var(--radius-sm)">
             <table class="proj-table">
               <thead>
                 <tr>
@@ -430,17 +436,17 @@
           <h3 class="hero-title" style="font-size:1.35rem; margin:4px 0 16px">Escalated Variance Items</h3>
 
           <div style="display:flex; flex-direction:column; gap:var(--space-3)">
-            <div style="padding:var(--space-3) var(--space-4); background:var(--clr-danger-bg); border-left:4px solid var(--clr-danger); border-radius:var(--radius-xs)">
+            <div style="padding:var(--space-3) var(--space-4); background:var(--clr-danger-bg); border:none; border-radius:var(--radius-xs)">
               <div style="font-weight:700; font-size:13px; color:var(--clr-danger)">WB-TZ-031 Dar es Salaam Coastal Desalination</div>
               <div style="font-size:11.5px; color:var(--clr-ink-secondary); margin-top:2px">Capital burn exceeded 89% due to maritime subsoil engineering revisions. Delivery index: 42%.</div>
             </div>
 
-            <div style="padding:var(--space-3) var(--space-4); background:var(--clr-warning-bg); border-left:4px solid var(--clr-warning); border-radius:var(--radius-xs)">
+            <div style="padding:var(--space-3) var(--space-4); background:var(--clr-warning-bg); border:none; border-radius:var(--radius-xs)">
               <div style="font-weight:700; font-size:13px; color:var(--clr-warning)">WB-NG-055 Lagos Solar Grid Interconnection</div>
               <div style="font-size:11.5px; color:var(--clr-ink-secondary); margin-top:2px">Distribution licensing sign-off currently pending state energy regulatory review.</div>
             </div>
 
-            <div style="padding:var(--space-3) var(--space-4); background:var(--clr-warning-bg); border-left:4px solid var(--clr-warning); border-radius:var(--radius-xs)">
+            <div style="padding:var(--space-3) var(--space-4); background:var(--clr-warning-bg); border:none; border-radius:var(--radius-xs)">
               <div style="font-weight:700; font-size:13px; color:var(--clr-warning)">IFC-ZA-022 South Africa Just Transition BESS</div>
               <div style="font-size:11.5px; color:var(--clr-ink-secondary); margin-top:2px">High-voltage switchgear global supply constraints caused a 6-week transformer delivery delay.</div>
             </div>
@@ -457,17 +463,10 @@
 <script src="../assets/js/indicators-data.js"></script>
 <script src="../assets/js/simulator.js"></script>
 <script>
-  const shell = document.getElementById('app-shell');
-  const toggle = document.getElementById('sidebar-toggle-btn');
-  let collapsed = false;
-  toggle.addEventListener('click', () => {
-    collapsed = !collapsed;
-    shell.classList.toggle('sidebar-collapsed', collapsed);
-  });
-
   document.getElementById('export-deck-btn').addEventListener('click', () => {
     window.print();
   });
 </script>
+<script src="../assets/js/navigation.js"></script>
 </body>
 </html>

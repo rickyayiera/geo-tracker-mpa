@@ -33,29 +33,20 @@ class GeoMapManager {
       center: this.initialCenter,
       zoom: this.initialZoom,
       zoomControl: false,
-      attributionControl: false,
       minZoom: 3,
       maxZoom: 18
     });
 
     L.control.zoom({ position: 'topright' }).addTo(this.map);
 
-    // High quality CartoDB Positron / World Bank style cartography
     this.tileLayers = {
-      light: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
-        maxZoom: 19
-      }),
-      dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
-        maxZoom: 19
-      }),
-      satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 18
+      openStreetMap: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
       })
     };
 
-    this.tileLayers.light.addTo(this.map);
+    this.tileLayers.openStreetMap.addTo(this.map);
 
     this.regionsLayer = L.layerGroup().addTo(this.map);
     this.corridorsLayer = L.layerGroup().addTo(this.map);
@@ -179,7 +170,7 @@ class GeoMapManager {
 
       const popupHtml = `
         <div style="font-family:var(--font-sans); min-width:270px">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid var(--clr-border); padding-bottom:6px">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;  padding-bottom:6px">
             <span class="badge badge-${prog.status}">${prog.status.replace('-', ' ')}</span>
             <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--wb-blue)">${prog.id}</span>
           </div>
@@ -265,10 +256,10 @@ class GeoMapManager {
       <div class="drawer-body">
         
         <!-- Live Field Telemetry Card -->
-        <div class="card" style="padding:var(--space-5); background:linear-gradient(135deg, #001833 0%, #002b5c 100%); color:#ffffff">
+        <div class="card" style="padding:var(--space-5); background:linear-gradient(135deg, #071e3d 0%, #0d3b6e 100%); color:#ffffff">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
             <span class="section-label" style="color:var(--wb-cyan)">Live Field IoT Telemetry</span>
-            <span class="badge badge-on-track" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid #10b981">&#9679; Sync Active</span>
+            <span class="badge badge-on-track" style="background:rgba(16,185,129,0.22); color:#34d399; border:none">&#9679; Sync Active</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
             <div>
@@ -280,8 +271,8 @@ class GeoMapManager {
               <div style="font-family:var(--font-display); font-size:1.1rem; font-weight:600; color:#4ade80">${prog.iotTelemetry.co2Saved}</div>
             </div>
           </div>
-          <div style="font-size:11px; color:#94a3b8; margin-top:8px; border-top:1px solid rgba(255,255,255,0.1); padding-top:6px">
-            Sensor Health: <span style="color:#ffffff">${prog.iotTelemetry.sensorStatus}</span>
+          <div style="font-size:11px; color:#94a3b8; margin-top:8px;  padding-top:6px">
+            Sensor Health: <span style="color:#e2e8f0">${prog.iotTelemetry.sensorStatus}</span>
           </div>
         </div>
 
@@ -291,15 +282,15 @@ class GeoMapManager {
           <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:var(--wb-navy); margin:4px 0 12px">${prog.capitalTotal}</div>
           
           <div style="display:flex; flex-direction:column; gap:8px; font-size:12px">
-            <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--clr-border); padding-bottom:4px">
+            <div style="display:flex; justify-content:space-between;  padding-bottom:4px">
               <span style="color:var(--clr-ink-muted)">IDA Concessional Loans / Grants:</span>
               <strong style="font-family:var(--font-mono)">${prog.idaConcessional}</strong>
             </div>
-            <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--clr-border); padding-bottom:4px">
+            <div style="display:flex; justify-content:space-between;  padding-bottom:4px">
               <span style="color:var(--clr-ink-muted)">IFC Equity & Blended Debt:</span>
               <strong style="font-family:var(--font-mono)">${prog.ifcEquity}</strong>
             </div>
-            <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--clr-border); padding-bottom:4px">
+            <div style="display:flex; justify-content:space-between;  padding-bottom:4px">
               <span style="color:var(--clr-ink-muted)">Private Commercial Co-Investment:</span>
               <strong style="font-family:var(--font-mono); color:var(--clr-success)">${prog.privateCommercial}</strong>
             </div>
@@ -348,7 +339,7 @@ class GeoMapManager {
             &#9678; Focus GIS Position
           </button>
           <button class="btn btn-primary btn-sm" style="flex:1" onclick="window.geoMap.showToast('Generating official World Bank / IFC audit summary...')">
-            &#128196; Download Dossier
+            &#333333; Download Dossier
           </button>
         </div>
 
@@ -440,7 +431,7 @@ class GeoMapManager {
     hud.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center">
         <div style="display:flex; align-items:center; gap:8px">
-          <span class="badge" style="background:var(--wb-cyan); color:#002244; font-weight:800">EXPEDITION WAYPOINT ${index + 1} OF ${total}</span>
+          <span class="badge" style="background:#00a3e0; color:#ffffff; font-weight:800">EXPEDITION WAYPOINT ${index + 1} OF ${total}</span>
           <span class="sdg-pill sdg-${step.sdg}">SDG ${step.sdg}</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px">
@@ -450,14 +441,14 @@ class GeoMapManager {
       </div>
 
       <div>
-        <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; color:#38bdf8; margin:2px 0">${step.title} &bull; ${step.country}</h3>
-        <div style="font-size:12px; color:#e2e8f0; font-weight:500; margin-bottom:8px">${step.subtitle}</div>
-        <p style="font-size:12.5px; line-height:1.5; color:#cbd5e1; background:rgba(255,255,255,0.08); padding:8px 12px; border-radius:var(--radius-sm); border-left:3px solid var(--wb-cyan)">
+        <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; color:#ffffff; margin:2px 0">${step.title} &bull; ${step.country}</h3>
+        <div style="font-size:12px; color:#bae6fd; font-weight:500; margin-bottom:8px">${step.subtitle}</div>
+        <p style="font-size:12.5px; line-height:1.5; color:#e2e8f0; background:rgba(255,255,255,0.08); padding:8px 12px; border-radius:var(--radius-sm); border:none">
           &ldquo;${step.audioTranscript}&rdquo;
         </p>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid rgba(255,255,255,0.15)">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; ">
         <div style="font-size:11px; color:#94a3b8">
           Funding: <strong style="color:#ffffff">${step.capital}</strong>
         </div>
@@ -478,7 +469,7 @@ class GeoMapManager {
         const stream = window.GeoData.telemetryStream;
         const randomItem = stream[Math.floor(Math.random() * stream.length)];
         const now = new Date().toTimeString().split(' ')[0];
-        tickerEl.innerHTML = `[${now}] Live Telemetry from <b>${randomItem.station}</b> &mdash; <i>${randomItem.metric}</i> &bull; <span style="color:#10b981">${randomItem.status}</span>`;
+        tickerEl.innerHTML = `[${now}] Live Telemetry from <b>${randomItem.station}</b> &mdash; <i>${randomItem.metric}</i> &bull; <span style="color:#000000">${randomItem.status}</span>`;
       }
     }, 4000);
   }
