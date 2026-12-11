@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Bank &amp; IFC &mdash; Results Framework &amp; Indicator Intelligence</title>
+  <title>Prototype &amp; Data  &mdash; Results Framework &amp; Indicator Intelligence</title>
   <meta name="description" content="Interactive results framework: 42 indicators across 24 subprogramme and 18 corporate measures with configurable measurement methodologies." />
-  <!-- Google Fonts & Material Symbols -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+    <!-- Google Sans Flex & JetBrains Mono -->
+  <link rel=preconnect href=https://fonts.googleapis.com>
+  <link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+  <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&family=JetBrains+Mono:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
   <link rel="stylesheet" href="../assets/css/main.css" />
   <style>
     .indicators-grid-layout {
@@ -26,23 +28,25 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      border: 1px solid transparent;
+      border: none;
     }
     .class-badge.corporate {
-      background: rgba(107, 0, 123, 0.08);
-      color: var(--ifc-purple);
-      border-color: rgba(107, 0, 123, 0.3);
+      background: rgba(107, 33, 168, 0.10);
+      color: #6b21a8;
+      border: none;
     }
     .class-badge.subprogramme {
-      background: rgba(17, 141, 255, 0.10);
+      background: rgba(0, 113, 188, 0.10);
       color: #005a9e;
-      border-color: rgba(17, 141, 255, 0.35);
+      border: none;
     }
 
     .view-toggle {
       display: inline-flex;
-      background: #ffffff;
-      border: 1px solid var(--clr-border-strong);
+      background: #e6ecf5;
+      border: none;
+      box-shadow: inset 0 1px 3px rgba(12, 35, 64, 0.06);
+      padding: 2px;
       border-radius: var(--radius-sm);
       overflow: hidden;
     }
@@ -62,8 +66,9 @@
     }
 
     .method-panel {
-      background: linear-gradient(135deg, #faf5fd 0%, #f3f9fd 100%);
-      border: 1px dashed #c8c6c4;
+      background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+      border: none;
+      box-shadow: inset 0 1px 3px rgba(12, 35, 64, 0.05);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
     }
@@ -83,7 +88,7 @@
     }
     .rf-table td {
       padding: 10px 12px;
-      border-bottom: 1px solid var(--clr-border);
+      border: none;
       font-size: 0.84rem;
       vertical-align: middle;
     }
@@ -113,7 +118,7 @@
     .domain-select {
       height: 32px;
       padding: 0 10px;
-      border: 1px solid var(--clr-border);
+      border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
       border-radius: var(--radius-xs);
       font-family: var(--font-display);
       font-weight: 700;
@@ -217,6 +222,9 @@
 
   <!-- Topbar -->
   <header class="topbar" role="banner">
+    <button class="topbar-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
     <div class="topbar-breadcrumb">
       <span>World Bank Group / IFC</span>
       <span>/</span>
@@ -225,7 +233,7 @@
 
     <div class="topbar-search">
       <span class="topbar-search-icon material-symbols-outlined">search</span>
-      <input type="search" class="topbar-search-input" id="indicator-search" placeholder="Search indicators, domains, measurement methods..." aria-label="Search indicators" />
+      <input type="search" class="topbar-search-input" id="indicator-search" placeholder="Search indicators, measurement methods..." aria-label="Search indicators" />
     </div>
 
     <div class="topbar-actions">
@@ -251,7 +259,7 @@
           <h1 class="hero-title" style="margin:8px 0 10px; color:#ffffff; font-size:2rem">
             Results Framework &amp; Indicator Intelligence
           </h1>
-          <p class="hero-subtitle" style="color:#e2e8f0">
+          <p class="hero-subtitle" style="color:#e5e5e5">
             A unified framework of <strong style="color:#ffffff">42 indicators</strong> &mdash; <strong style="color:#ffffff">24 subprogramme</strong> results measures and <strong style="color:#ffffff">18 corporate</strong> scorecard measures. Each indicator carries its own measurement methodology, collection frequency and verification channel, ready for per-indicator customization.
           </p>
         </div>
@@ -511,17 +519,17 @@
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin:10px 0">
-          <div class="pbi-kpi-block" style="text-align:center">
+          <div class="pbi-kpi-block" style="text-align:center; background:#f1f5f9">
             <div class="pbi-kpi-label" style="justify-content:center">Baseline</div>
             <div style="font-family:var(--font-mono); font-weight:700; font-size:12px; color:var(--clr-ink-secondary)">${ind.baseline}</div>
           </div>
-          <div class="pbi-kpi-block" style="text-align:center; border-color:rgba(0,163,224,0.4)">
-            <div class="pbi-kpi-label" style="justify-content:center">Target</div>
-            <div style="font-family:var(--font-mono); font-weight:800; font-size:12px; color:var(--wb-blue)">${ind.target}</div>
+          <div class="pbi-kpi-block" style="text-align:center; background:#e0f2fe; border:none">
+            <div class="pbi-kpi-label" style="justify-content:center; color:#0369a1">Target</div>
+            <div style="font-family:var(--font-mono); font-weight:800; font-size:12px; color:#0369a1">${ind.target}</div>
           </div>
-          <div class="pbi-kpi-block" style="text-align:center; background:var(--clr-success-bg)">
-            <div class="pbi-kpi-label" style="justify-content:center">Current</div>
-            <div style="font-family:var(--font-mono); font-weight:800; font-size:12px; color:var(--clr-success)">${ind.current}</div>
+          <div class="pbi-kpi-block" style="text-align:center; background:${ind.status === 'behind' ? 'var(--clr-danger-bg)' : (ind.status === 'at-risk' ? 'var(--clr-warning-bg)' : 'var(--clr-success-bg)')}">
+            <div class="pbi-kpi-label" style="justify-content:center; color:${ind.status === 'behind' ? 'var(--clr-danger)' : (ind.status === 'at-risk' ? 'var(--clr-warning)' : 'var(--clr-success)')}">Current</div>
+            <div style="font-family:var(--font-mono); font-weight:800; font-size:12px; color:${ind.status === 'behind' ? 'var(--clr-danger)' : (ind.status === 'at-risk' ? 'var(--clr-warning)' : 'var(--clr-success)')}">${ind.current}</div>
           </div>
         </div>
 
@@ -531,7 +539,7 @@
             ${ind.direction === 'higher' ? '&#8593; Higher is better' : '&#8595; Lower is better'}
           </span>
         </div>
-        ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#d13438' : (ind.status === 'at-risk' ? '#ca5010' : '#118dff'))}
+        ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#dc2626' : (ind.status === 'at-risk' ? '#d97706' : '#0071bc'))}
       </div>`;
   }
 
@@ -546,7 +554,7 @@
           <div style="font-family:var(--font-display); font-weight:800; font-size:14px; color:var(--wb-navy)">${ind.method}</div>
         </div>
 
-        <div style="background:var(--clr-warning-bg); border:1px solid rgba(217,119,6,0.25); border-radius:var(--radius-xs); padding:8px 10px; display:flex; gap:6px; align-items:flex-start">
+        <div style="background:var(--clr-warning-bg); border:none; border-radius:var(--radius-xs); padding:8px 10px; display:flex; gap:6px; align-items:flex-start">
           <span class="material-symbols-outlined icon-sm" style="color:var(--clr-warning)">edit_note</span>
           <span style="font-size:11px; color:var(--clr-warning); font-weight:600; line-height:1.45">${ind.methodNote}</span>
         </div>
@@ -576,7 +584,7 @@
     if (!list.length) {
       grid.innerHTML = `
         <div class="empty-state">
-          <span class="material-symbols-outlined" style="font-size:44px; color:var(--clr-border-strong)">filter_alt_off</span>
+          <span class="material-symbols-outlined" style="font-size:44px; color:var(--clr-ink-muted)">filter_alt_off</span>
           <div style="font-family:var(--font-display); font-weight:800; font-size:1.05rem; margin-top:8px; color:var(--clr-ink-secondary)">No indicators match the current slicers</div>
           <div style="font-size:0.85rem; margin-top:4px">Adjust the class, status or domain filters to widen the lens.</div>
         </div>`;
@@ -622,7 +630,7 @@
             <div style="display:flex; gap:4px; margin-bottom:10px; flex-wrap:wrap">${sdgPills}</div>
             <div style="flex:1; margin-bottom:12px">${tabBody}</div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--clr-border); margin-top:auto">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px;  margin-top:auto">
               <div style="font-size:11px; color:var(--clr-ink-muted); display:flex; align-items:center; gap:4px">
                 <span class="material-symbols-outlined icon-sm">event_repeat</span> ${ind.frequency}
               </div>
@@ -697,7 +705,7 @@
             <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:var(--wb-navy); margin:4px 0 2px">${ind.current} <span style="font-size:0.9rem; font-weight:600; color:var(--clr-ink-muted)">${ind.unit}</span></div>
             <div style="font-family:var(--font-mono); font-size:12px; color:var(--wb-blue); font-weight:700; margin-bottom:8px">${ind.progress}% of target (${ind.target}) &bull; baseline ${ind.baseline}</div>
             <div class="pbi-bullet-bar"><div class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></div></div>
-            ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#d13438' : (ind.status === 'at-risk' ? '#ca5010' : '#118dff'))}
+            ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#dc2626' : (ind.status === 'at-risk' ? '#d97706' : '#0071bc'))}
           </div>
 
           <div style="display:flex; gap:6px; flex-wrap:wrap">${sdgPills}</div>
@@ -710,7 +718,7 @@
               <span style="font-family:var(--font-display); font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ifc-purple)">Measurement Methodology</span>
             </div>
             <div style="font-family:var(--font-display); font-weight:800; font-size:15px; color:var(--wb-navy); margin-bottom:6px">${ind.method}</div>
-            <div style="background:rgba(217,119,6,0.08); border:1px solid rgba(217,119,6,0.25); border-radius:var(--radius-xs); padding:8px 10px; font-size:11px; color:var(--clr-warning); font-weight:600; line-height:1.45">
+            <div style="background:rgba(217,119,6,0.08); border:none; border-radius:var(--radius-xs); padding:8px 10px; font-size:11px; color:var(--clr-warning); font-weight:600; line-height:1.45">
               ${ind.methodNote}
             </div>
           </div>
@@ -832,13 +840,7 @@
     document.getElementById('table-wrap').style.display = view === 'table' ? 'block' : 'none';
   }
 
-  const shell = document.getElementById('app-shell');
-  const toggle = document.getElementById('sidebar-toggle-btn');
-  let collapsed = false;
-  toggle.addEventListener('click', () => {
-    collapsed = !collapsed;
-    shell.classList.toggle('sidebar-collapsed', collapsed);
-  });
 </script>
+<script src="../assets/js/navigation.js"></script>
 </body>
 </html>

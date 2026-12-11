@@ -9,9 +9,10 @@
     content="Interactive Power BI global executive dashboard, SDG telemetry, and blended finance analytics." />
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <!-- Google Fonts & Material Symbols -->
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+    <!-- Google Sans Flex & JetBrains Mono -->
+  <link rel=preconnect href=https://fonts.googleapis.com>
+  <link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+  <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&family=JetBrains+Mono:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
   <!-- World Bank & IFC Design System -->
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
@@ -91,6 +92,9 @@
 
     <!-- =============== TOPBAR =============== -->
     <header class="topbar" role="banner">
+      <button class="topbar-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
       <div class="topbar-breadcrumb">
         <span>World Bank Group / IFC</span>
         <span>/</span>
@@ -127,7 +131,7 @@
             <h1 class="hero-title" style="margin: 8px 0 10px; color:#ffffff">
               Continental Development Telemetry &amp; Blended Capital Deployment
             </h1>
-            <p class="hero-subtitle" style="font-size:1.02rem; color:#e2e8f0">
+            <p class="hero-subtitle" style="font-size:1.02rem; color:#e5e5e5">
               Monitoring $38.4B in catalytic investments across 47 international initiatives through a unified <strong
                 style="color:#ffffff">42-indicator results framework</strong> &mdash; 24 subprogramme results measures
               and 18 corporate scorecard measures, each with its own measurement methodology.
@@ -152,9 +156,9 @@
           <div class="telemetry-pulse-dot"></div>
           <div id="telemetry-ticker-text" style="flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">
             [12:51:04] Live Telemetry from <b>Olkaria Geothermal Unit 4</b> &mdash; <i>Steam Flow: 142.8 kg/s</i> &bull;
-            <span style="color:#10b981">Optimal (+1.4%)</span>
+            <span style="color:var(--clr-success); font-weight:700">Optimal (+1.4%)</span>
           </div>
-          <span class="badge" style="background:rgba(17,141,255,0.2); color:var(--wb-cyan); font-size:10px">
+          <span class="badge" style="background:rgba(0,163,224,0.14); color:#0369a1; font-size:10px">
             <span class="material-symbols-outlined icon-sm" style="font-size:12px">sensors</span> REAL-TIME TELEMETRY
           </span>
         </div>
@@ -164,7 +168,7 @@
           style="padding:var(--space-4) var(--space-6); margin-bottom:var(--space-6); flex-direction:row; align-items:center; gap:var(--space-6); flex-wrap:wrap">
           <div style="display:flex; align-items:center; gap:var(--space-3)">
             <div
-              style="width:42px; height:42px; border-radius:var(--radius-sm); background:linear-gradient(135deg, var(--ifc-purple) 0%, var(--wb-blue) 100%); display:grid; place-items:center; color:#ffffff; box-shadow:0 4px 10px rgba(123,31,162,0.25)">
+              style="width:42px; height:42px; border-radius:var(--radius-sm); background:linear-gradient(135deg, #6b21a8 0%, #0071bc 100%); display:grid; place-items:center; color:#ffffff; box-shadow:0 4px 14px rgba(0,113,188,0.25)">
               <span class="material-symbols-outlined">analytics</span>
             </div>
             <div>
@@ -262,12 +266,12 @@
         </div>
 
         <!-- Split: High-Precision Map + Regional Corridors Breakdown -->
-        <div style="display:grid; grid-template-columns:1fr 400px; gap:var(--space-6); margin-bottom:var(--space-8)">
+        <div class="dashboard-map-layout" style="display:grid; grid-template-columns:1fr 400px; gap:var(--space-6); margin-bottom:var(--space-8)">
 
           <!-- Live GIS Map Container -->
-          <div class="map-panel" style="height:520px; min-height:520px; display:flex; flex-direction:column">
+          <div class="map-panel dashboard-map-panel" style="height:520px; min-height:520px; display:flex; flex-direction:column">
             <div
-              style="padding:var(--space-3) var(--space-5); border-bottom:1px solid var(--clr-border); background:#ffffff; display:flex; justify-content:space-between; align-items:center">
+              style="padding:var(--space-4) var(--space-6); background:var(--clr-surface); display:flex; justify-content:space-between; align-items:center">
               <div style="display:flex; align-items:center; gap:var(--space-3)">
                 <span class="section-label" style="margin:0">
                   <span class="material-symbols-outlined icon-sm">map</span> GIS Field Observation
@@ -342,7 +346,7 @@
             </div>
 
             <div
-              style="border-top:1px solid var(--clr-border); padding-top:var(--space-4); margin-top:var(--space-6); background:var(--clr-surface-subtle); padding:var(--space-4); border-radius:var(--radius-xs)">
+              style="margin-top:var(--space-6); background:var(--clr-surface-subtle); padding:var(--space-4); border-radius:var(--radius-sm)">
               <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
                 <span class="badge badge-behind" style="font-size:10px">VARIANCE ESCALATION</span>
               </div>
@@ -375,7 +379,7 @@
             <table style="width:100%; border-collapse:collapse; font-size:0.86rem">
               <thead>
                 <tr
-                  style="background:var(--clr-surface-subtle); border-bottom:2px solid var(--clr-border); text-align:left">
+                  style="background:var(--clr-surface-subtle); text-align:left">
                   <th
                     style="padding:10px 14px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase; color:var(--clr-ink-muted)">
                     Initiative &amp; Institution</th>
@@ -426,7 +430,7 @@
       const tbody = document.getElementById('dash-table-body');
       if (tbody && window.GeoData && window.GeoData.programmes) {
         tbody.innerHTML = window.GeoData.programmes.slice(0, 6).map(prog => `
-        <tr style="border-bottom:1px solid var(--clr-border)">
+        <tr>
           <td style="padding:12px 14px">
             <div style="font-weight:800; color:var(--wb-navy)">${prog.name}</div>
             <div style="font-size:11px; color:var(--wb-cyan); font-weight:700">${prog.institution} &bull; <span style="font-family:var(--font-mono); color:var(--clr-ink-muted)">${prog.id}</span></div>
@@ -492,22 +496,22 @@
           <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--wb-navy)">${inds.length}</div>
           <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">Total Indicators</div>
         </div>
-        <div style="width:1px; height:34px; background:var(--clr-border)"></div>
+        <div style="width:1px; height:34px; background:rgba(0,0,0,0.06)"></div>
         <div style="text-align:center">
-          <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:#0077a8">${window.IndicatorData.meta.subprogramme}</div>
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:#0071bc">${window.IndicatorData.meta.subprogramme}</div>
           <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">Subprogramme</div>
         </div>
-        <div style="width:1px; height:34px; background:var(--clr-border)"></div>
+        <div style="width:1px; height:34px; background:rgba(0,0,0,0.06)"></div>
         <div style="text-align:center">
           <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--ifc-purple)">${window.IndicatorData.meta.corporate}</div>
           <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">Corporate</div>
         </div>
-        <div style="width:1px; height:34px; background:var(--clr-border)"></div>
+        <div style="width:1px; height:34px; background:rgba(0,0,0,0.06)"></div>
         <div style="text-align:center">
           <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--clr-success)">${pct}%</div>
           <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">On Track</div>
         </div>
-        <div style="width:1px; height:34px; background:var(--clr-border)"></div>
+        <div style="width:1px; height:34px; background:rgba(0,0,0,0.06)"></div>
         <div style="text-align:center">
           <div style="font-family:var(--font-display); font-weight:800; font-size:1.3rem; color:var(--ifc-amber)">${attention}</div>
           <div style="font-size:10px; text-transform:uppercase; font-weight:700; color:var(--clr-ink-muted)">Needs Attention</div>
@@ -527,15 +531,8 @@
       });
     });
 
-    const shell = document.getElementById('app-shell');
-    const toggle = document.getElementById('sidebar-toggle-btn');
-    let collapsed = false;
-    toggle.addEventListener('click', () => {
-      collapsed = !collapsed;
-      shell.classList.toggle('sidebar-collapsed', collapsed);
-      setTimeout(() => { if (window.geoMap && window.geoMap.map) window.geoMap.map.invalidateSize(); }, 250);
-    });
   </script>
+  <script src="assets/js/navigation.js"></script>
 </body>
 
 </html>

@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Bank &amp; IFC &mdash; Power BI Interactive Investment Portfolio</title>
   <meta name="description" content="Power BI-inspired interactive investment cards, blended capital stack slicers, and real-time telemetry drill-downs." />
-  <!-- Google Fonts & Material Symbols -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+    <!-- Google Sans Flex & JetBrains Mono -->
+  <link rel=preconnect href=https://fonts.googleapis.com>
+  <link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+  <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&family=JetBrains+Mono:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
   <link rel="stylesheet" href="../assets/css/main.css" />
   <style>
     .programmes-grid-layout {
@@ -103,6 +105,9 @@
 
   <!-- Topbar -->
   <header class="topbar" role="banner">
+    <button class="topbar-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
     <div class="topbar-breadcrumb">
       <span>World Bank Group / IFC</span>
       <span>/</span>
@@ -198,7 +203,7 @@
   let cardTabState = {}; // maps prog.id -> 'kpi' | 'stack' | 'milestones' | 'telemetry'
 
   // Sparkline generator helper
-  function generateSparklineSvg(color = '#118dff') {
+  function generateSparklineSvg(color = '#0071bc') {
     const points = [
       [0, 24], [25, 20], [50, 22], [75, 14], [100, 18], [125, 10], [150, 12], [175, 6], [200, 8]
     ];
@@ -243,13 +248,13 @@
         tabContentHtml = `
           <div>
             <div class="pbi-kpi-row">
-              <div class="pbi-kpi-block">
+              <div class="pbi-kpi-block" style="background:#eff6ff">
                 <div class="pbi-kpi-label">
                   <span class="material-symbols-outlined icon-sm" style="color:var(--wb-blue)">payments</span> Total Financing
                 </div>
-                <div class="pbi-kpi-val">${prog.capitalTotal}</div>
+                <div class="pbi-kpi-val" style="color:var(--wb-blue)">${prog.capitalTotal}</div>
               </div>
-              <div class="pbi-kpi-block">
+              <div class="pbi-kpi-block" style="background:#ecfdf5">
                 <div class="pbi-kpi-label">
                   <span class="material-symbols-outlined icon-sm" style="color:var(--clr-success)">group</span> Beneficiaries
                 </div>
@@ -270,23 +275,23 @@
                 <span>Output Trajectory (30-Day Trend)</span>
                 <span style="color:var(--wb-cyan)">+4.8% MoM</span>
               </div>
-              ${generateSparklineSvg(prog.status === 'behind' ? '#d13438' : '#118dff')}
+              ${generateSparklineSvg(prog.status === 'behind' ? '#dc2626' : (prog.status === 'at-risk' ? '#d97706' : '#0071bc'))}
             </div>
           </div>
         `;
       } else if (activeTab === 'stack') {
         tabContentHtml = `
           <div style="display:flex; flex-direction:column; gap:8px; font-size:11.5px">
-            <div style="background:var(--clr-surface-subtle); padding:8px 10px; border-radius:var(--radius-xs); border-left:3px solid var(--wb-blue)">
-              <div style="display:flex; justify-content:space-between; color:var(--clr-ink-muted); font-size:10px; font-weight:700">IDA CONCESSIONAL CREDIT</div>
+            <div style="background:#eff6ff; padding:8px 10px; border-radius:var(--radius-xs); border:none">
+              <div style="display:flex; justify-content:space-between; color:#1d4ed8; font-size:10px; font-weight:700">IDA CONCESSIONAL CREDIT</div>
               <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--wb-navy)">${prog.idaConcessional}</div>
             </div>
-            <div style="background:var(--clr-surface-subtle); padding:8px 10px; border-radius:var(--radius-xs); border-left:3px solid var(--wb-cyan)">
-              <div style="display:flex; justify-content:space-between; color:var(--clr-ink-muted); font-size:10px; font-weight:700">IFC EQUITY &amp; BLENDED DEBT</div>
+            <div style="background:#ecfeff; padding:8px 10px; border-radius:var(--radius-xs); border:none">
+              <div style="display:flex; justify-content:space-between; color:#0369a1; font-size:10px; font-weight:700">IFC EQUITY &amp; BLENDED DEBT</div>
               <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--wb-navy)">${prog.ifcEquity}</div>
             </div>
-            <div style="background:var(--clr-surface-subtle); padding:8px 10px; border-radius:var(--radius-xs); border-left:3px solid var(--clr-success)">
-              <div style="display:flex; justify-content:space-between; color:var(--clr-ink-muted); font-size:10px; font-weight:700">PRIVATE COMMERCIAL CO-INVESTMENT</div>
+            <div style="background:#ecfdf5; padding:8px 10px; border-radius:var(--radius-xs); border:none">
+              <div style="display:flex; justify-content:space-between; color:#047857; font-size:10px; font-weight:700">PRIVATE COMMERCIAL CO-INVESTMENT</div>
               <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--clr-success)">${prog.privateCommercial}</div>
             </div>
           </div>
@@ -309,15 +314,15 @@
         `;
       } else if (activeTab === 'telemetry') {
         tabContentHtml = `
-          <div style="background:linear-gradient(135deg, #1b1a19 0%, #323130 100%); color:#ffffff; padding:12px; border-radius:var(--radius-xs)">
+          <div style="background:linear-gradient(135deg, #071e3d 0%, #0e3a6e 100%); color:#ffffff; padding:12px; border-radius:var(--radius-xs)">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
               <span style="font-size:10px; font-weight:700; color:var(--wb-cyan); text-transform:uppercase">IoT Edge Telemetry</span>
-              <span class="badge badge-on-track" style="font-size:9px; background:rgba(16,185,129,0.2); color:#10b981">&#9679; Streaming</span>
+              <span class="badge badge-on-track" style="font-size:9px; background:rgba(16,185,129,0.2); color:#34d399">&#9679; Streaming</span>
             </div>
             <div style="font-size:10px; color:#94a3b8">${prog.iotTelemetry.metricLabel}</div>
             <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:#38bdf8; margin-bottom:6px">${prog.iotTelemetry.liveValue}</div>
             <div style="font-size:11px; color:#4ade80; font-weight:600">${prog.iotTelemetry.co2Saved}</div>
-            <div style="font-size:10px; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.1); padding-top:4px; margin-top:6px">
+            <div style="font-size:10px; color:#94a3b8;  padding-top:4px; margin-top:6px">
               Sensor: ${prog.iotTelemetry.sensorStatus}
             </div>
           </div>
@@ -378,7 +383,7 @@
             </div>
 
             <!-- Card Footer -->
-            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid var(--clr-border); margin-top:auto">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px;  margin-top:auto">
               <div style="font-size:11px; color:var(--clr-ink-muted); display:flex; align-items:center; gap:4px">
                 <span class="material-symbols-outlined icon-sm">badge</span> ${prog.leadOfficer}
               </div>
@@ -445,11 +450,11 @@
         </div>
 
         <div>
-          <div class="card" style="padding:14px; background:linear-gradient(135deg, #1b1a19 0%, #323130 100%); color:#ffffff; margin-bottom:14px">
+          <div class="card" style="padding:14px; background:linear-gradient(135deg, #071e3d 0%, #0e3a6e 100%); color:#ffffff; margin-bottom:14px">
             <div class="section-label" style="color:var(--wb-cyan)">Live Edge IoT Sensor Feed</div>
             <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:#38bdf8; margin:4px 0">${prog.iotTelemetry.liveValue}</div>
             <div style="font-size:12px; color:#4ade80">${prog.iotTelemetry.co2Saved}</div>
-            <div style="font-size:11px; color:#94a3b8; margin-top:6px; border-top:1px solid rgba(255,255,255,0.1); padding-top:4px">
+            <div style="font-size:11px; color:#94a3b8; margin-top:6px;  padding-top:4px">
               Status: ${prog.iotTelemetry.sensorStatus}
             </div>
           </div>
@@ -554,13 +559,7 @@
     document.getElementById('directory-search').addEventListener('input', renderCards);
   });
 
-  const shell = document.getElementById('app-shell');
-  const toggle = document.getElementById('sidebar-toggle-btn');
-  let collapsed = false;
-  toggle.addEventListener('click', () => {
-    collapsed = !collapsed;
-    shell.classList.toggle('sidebar-collapsed', collapsed);
-  });
 </script>
+<script src="../assets/js/navigation.js"></script>
 </body>
 </html>
