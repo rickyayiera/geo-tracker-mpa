@@ -1,6 +1,6 @@
 /**
- * World Bank Group & IFC — Geospatial Engine & Expedition Manager
- * High-precision GIS controller with pulse radar markers, dynamic corridor flows,
+ * UNEP Impact Results — Illustrative Map & Expedition Manager
+ * Map controller with sample markers, regions and demonstration corridors,
  * and cinematic guided fly-through tour capability.
  */
 
@@ -87,13 +87,13 @@ class GeoMapManager {
 
       polygon.on('click', () => {
         this.map.flyTo(region.center, region.zoom, { duration: 1.2 });
-        this.showToast(`Selected Development Corridor: ${region.name}`);
+        this.showToast(`Selected sample region: ${region.name}`);
       });
 
       polygon.bindTooltip(`
         <div style="font-family:var(--font-sans); font-size:12px; color:#0f172a; padding:4px 6px">
           <strong>${region.name}</strong><br/>
-          <span style="color:#0071bc; font-weight:700">Capital: ${region.capitalDeployed}</span> &bull; Leverage: <b>${region.privateLeverage}</b>
+          <span style="color:#0071bc; font-weight:700">Illustrative sample region</span>
         </div>
       `, { sticky: true });
 
@@ -174,25 +174,17 @@ class GeoMapManager {
             <span class="badge badge-${prog.status}">${prog.status.replace('-', ' ')}</span>
             <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--wb-blue)">${prog.id}</span>
           </div>
-          <div style="font-size:10.5px; font-weight:700; color:var(--wb-cyan); text-transform:uppercase">${prog.institution}</div>
           <h4 style="font-family:var(--font-display); font-size:15px; font-weight:700; color:var(--wb-navy); line-height:1.25; margin:3px 0">${prog.name}</h4>
           <div style="font-size:11px; color:var(--clr-ink-muted); margin-bottom:10px">${prog.city}, ${prog.country}</div>
           
           <div style="display:flex; gap:4px; margin-bottom:12px; flex-wrap:wrap">${sdgBadgesHtml}</div>
 
-          <div style="background:var(--clr-surface-subtle); padding:8px 10px; border-radius:var(--radius-sm); margin-bottom:12px; font-size:11px">
-            <div style="display:flex; justify-content:space-between; margin-bottom:4px">
-              <span style="color:var(--clr-ink-muted)">Total Financing:</span>
-              <strong style="font-family:var(--font-mono)">${prog.capitalTotal}</strong>
-            </div>
-            <div style="display:flex; justify-content:space-between">
-              <span style="color:var(--clr-ink-muted)">Live Telemetry:</span>
-              <strong style="color:var(--clr-success)">${prog.iotTelemetry.liveValue}</strong>
-            </div>
+          <div class="indicator-data-note" style="margin:0 0 12px; font-size:11px">
+            Illustrative sample record only; not a verified UNEP initiative or reported result.
           </div>
 
           <button class="btn btn-primary btn-sm" style="width:100%" onclick="window.geoMap.openDrawer('${prog.id}')">
-            Explore Full Deal Dossier &rarr;
+            View sample details &rarr;
           </button>
         </div>
       `;
@@ -226,18 +218,6 @@ class GeoMapManager {
       document.body.appendChild(drawer);
     }
 
-    const milestonesHtml = prog.milestones.map(m => `
-      <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--clr-border)">
-        <div style="display:flex; align-items:center; gap:8px">
-          <span style="color:${m.status === 'completed' ? 'var(--clr-success)' : (m.status === 'behind' ? 'var(--clr-danger)' : 'var(--wb-blue)')}; font-weight:700">
-            ${m.status === 'completed' ? '&#10003;' : '&#9679;'}
-          </span>
-          <span style="font-size:12.5px; font-weight:500; color:var(--clr-ink-primary)">${m.name}</span>
-        </div>
-        <span class="badge badge-${m.status === 'in-progress' ? 'at-risk' : m.status}">${m.status}</span>
-      </div>
-    `).join('');
-
     const sdgBadgesHtml = (prog.sdgs || []).map(s => `
       <span class="sdg-pill sdg-${s}" style="font-size:11px; padding:3px 8px">SDG ${s}</span>
     `).join(' ');
@@ -246,100 +226,24 @@ class GeoMapManager {
       <div class="drawer-header">
         <div>
           <div style="display:flex; gap:6px; margin-bottom:4px">${sdgBadgesHtml}</div>
-          <div class="section-label">${prog.institution} &bull; ${prog.country}</div>
+          <div class="section-label">Illustrative sample location &bull; ${prog.country}</div>
           <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; margin-top:4px; line-height:1.25; color:var(--wb-navy)">${prog.name}</h2>
-          <div style="font-size:11px; color:var(--clr-ink-muted); margin-top:2px">Instrument: <strong>${prog.instrument}</strong> &bull; Lead: ${prog.leadOfficer}</div>
+          <div style="font-size:11px; color:var(--clr-ink-muted); margin-top:2px">${prog.city}, ${prog.country}</div>
         </div>
         <button class="btn btn-secondary btn-sm" onclick="window.geoMap.closeDrawer()" aria-label="Close" style="font-size:1.2rem">&times;</button>
       </div>
 
       <div class="drawer-body">
-        
-        <!-- Live Field Telemetry Card -->
-        <div class="card" style="padding:var(--space-5); background:linear-gradient(135deg, #071e3d 0%, #0d3b6e 100%); color:#ffffff">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
-            <span class="section-label" style="color:var(--wb-cyan)">Live Field IoT Telemetry</span>
-            <span class="badge badge-on-track" style="background:rgba(16,185,129,0.22); color:#34d399; border:none">&#9679; Sync Active</span>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
-            <div>
-              <div style="font-size:10.5px; color:#94a3b8; text-transform:uppercase">${prog.iotTelemetry.metricLabel}</div>
-              <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:#38bdf8">${prog.iotTelemetry.liveValue}</div>
-            </div>
-            <div>
-              <div style="font-size:10.5px; color:#94a3b8; text-transform:uppercase">Environmental Impact</div>
-              <div style="font-family:var(--font-display); font-size:1.1rem; font-weight:600; color:#4ade80">${prog.iotTelemetry.co2Saved}</div>
-            </div>
-          </div>
-          <div style="font-size:11px; color:#94a3b8; margin-top:8px;  padding-top:6px">
-            Sensor Health: <span style="color:#e2e8f0">${prog.iotTelemetry.sensorStatus}</span>
-          </div>
+        <div class="indicator-data-note" role="note">
+          This demonstration record is illustrative only. It is not a verified UNEP initiative, location, or result.
         </div>
-
-        <!-- Blended Capital Structure -->
         <div class="card" style="padding:var(--space-5)">
-          <div class="section-label">Blended Capital Financing Structure</div>
-          <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:var(--wb-navy); margin:4px 0 12px">${prog.capitalTotal}</div>
-          
-          <div style="display:flex; flex-direction:column; gap:8px; font-size:12px">
-            <div style="display:flex; justify-content:space-between;  padding-bottom:4px">
-              <span style="color:var(--clr-ink-muted)">IDA Concessional Loans / Grants:</span>
-              <strong style="font-family:var(--font-mono)">${prog.idaConcessional}</strong>
-            </div>
-            <div style="display:flex; justify-content:space-between;  padding-bottom:4px">
-              <span style="color:var(--clr-ink-muted)">IFC Equity & Blended Debt:</span>
-              <strong style="font-family:var(--font-mono)">${prog.ifcEquity}</strong>
-            </div>
-            <div style="display:flex; justify-content:space-between;  padding-bottom:4px">
-              <span style="color:var(--clr-ink-muted)">Private Commercial Co-Investment:</span>
-              <strong style="font-family:var(--font-mono); color:var(--clr-success)">${prog.privateCommercial}</strong>
-            </div>
-          </div>
-
-          <div style="margin-top:14px">
-            <div style="display:flex; justify-content:space-between; font-weight:600; font-size:11.5px; margin-bottom:4px">
-              <span>Capital Disbursement</span>
-              <span style="font-family:var(--font-mono)">${prog.budgetUsed}%</span>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-bar-fill ${prog.budgetUsed > 85 ? 'at-risk' : ''}" style="width:${prog.budgetUsed}%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Beneficiaries & Milestone Progress -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4)">
-          <div class="card" style="padding:var(--space-4); text-align:center">
-            <div class="section-label">Beneficiary Reach</div>
-            <div class="metric-hero" style="font-size:1.8rem; margin-top:4px">${(prog.beneficiariesReached/1000000).toFixed(2)}M</div>
-            <div style="font-size:11px; color:var(--clr-ink-muted)">of ${(prog.beneficiariesTarget/1000000).toFixed(2)}M target</div>
-          </div>
-          <div class="card" style="padding:var(--space-4); text-align:center">
-            <div class="section-label">Deliverable Progress</div>
-            <div class="metric-hero" style="font-size:1.8rem; margin-top:4px">${prog.completion}%</div>
-            <div style="font-size:11px; color:var(--clr-success); font-weight:600">On Track vs Benchmark</div>
-          </div>
-        </div>
-
-        <!-- Executive Strategic Narrative -->
-        <div class="card" style="padding:var(--space-5)">
-          <div class="section-label">Development Abstract & Impact</div>
+          <div class="section-label">Example description (not verified)</div>
           <p style="font-size:12.5px; line-height:1.6; color:var(--clr-ink-secondary); margin-top:6px">${prog.description}</p>
         </div>
-
-        <!-- Milestones Timeline -->
-        <div class="card" style="padding:var(--space-5)">
-          <div class="section-label">Milestone Audit & Compliance</div>
-          <div style="margin-top:6px">${milestonesHtml}</div>
-        </div>
-
-        <!-- Action Footer -->
         <div style="display:flex; gap:var(--space-3); margin-top:auto">
           <button class="btn btn-secondary btn-sm" style="flex:1" onclick="window.geoMap.flyToProgramme('${prog.id}')">
-            &#9678; Focus GIS Position
-          </button>
-          <button class="btn btn-primary btn-sm" style="flex:1" onclick="window.geoMap.showToast('Generating official World Bank / IFC audit summary...')">
-            &#333333; Download Dossier
+            Focus sample location
           </button>
         </div>
 

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="refresh" content="0; url=initiatives.html" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Bank &amp; IFC &mdash; Power BI Interactive Investment Portfolio</title>
+  <title>PoW Indicators &mdash; Power BI Interactive Investment Portfolio</title>
   <meta name="description" content="Power BI-inspired interactive investment cards, blended capital stack slicers, and real-time telemetry drill-downs." />
     <!-- Google Sans Flex & JetBrains Mono -->
   <link rel=preconnect href=https://fonts.googleapis.com>
@@ -47,8 +48,8 @@
         <span class="material-symbols-outlined" style="font-size:24px">public</span>
       </div>
       <div>
-        <div class="sidebar-brand-name">World Bank Group</div>
-        <div class="sidebar-brand-sub">IFC Blended Finance</div>
+        <div class="sidebar-brand-name">PoW Indicators Group</div>
+        <div class="sidebar-brand-sub">PoW Indicators Blended Finance</div>
       </div>
     </div>
 
@@ -64,7 +65,7 @@
       </a>
       <a href="indicators.html" class="nav-link" id="nav-indicators">
         <span class="nav-link-icon material-symbols-outlined">analytics</span>
-        <span class="nav-link-label">Results Framework (42)</span>
+        <span class="nav-link-label">Results Framework (41)</span>
       </a>
       <a href="programmes.html" class="nav-link active" id="nav-programmes" aria-current="page">
         <span class="nav-link-icon material-symbols-outlined">view_kanban</span>
@@ -109,7 +110,7 @@
       <span class="material-symbols-outlined" aria-hidden="true">menu</span>
     </button>
     <div class="topbar-breadcrumb">
-      <span>World Bank Group / IFC</span>
+      <span>PoW Indicators Group</span>
       <span>/</span>
       <span class="current">Power BI Interactive Investment Portfolio</span>
     </div>
@@ -287,8 +288,8 @@
               <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--wb-navy)">${prog.idaConcessional}</div>
             </div>
             <div style="background:#ecfeff; padding:8px 10px; border-radius:var(--radius-xs); border:none">
-              <div style="display:flex; justify-content:space-between; color:#0369a1; font-size:10px; font-weight:700">IFC EQUITY &amp; BLENDED DEBT</div>
-              <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--wb-navy)">${prog.ifcEquity}</div>
+              <div style="display:flex; justify-content:space-between; color:#0369a1; font-size:10px; font-weight:700">PoW Indicators EQUITY &amp; BLENDED DEBT</div>
+              <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--wb-navy)">${prog.powEquity}</div>
             </div>
             <div style="background:#ecfdf5; padding:8px 10px; border-radius:var(--radius-xs); border:none">
               <div style="display:flex; justify-content:space-between; color:#047857; font-size:10px; font-weight:700">PRIVATE COMMERCIAL CO-INVESTMENT</div>
@@ -346,7 +347,7 @@
 
             <!-- Quick Action Toolbar -->
             <div class="pbi-card-toolbar">
-              <button class="pbi-tool-btn" title="${isPinned ? 'Unpin' : 'Pin to Executive Dashboard'}" onclick="togglePin('${prog.id}')" style="color:${isPinned ? 'var(--ifc-amber)' : 'var(--clr-ink-muted)'}">
+              <button class="pbi-tool-btn" title="${isPinned ? 'Unpin' : 'Pin to Executive Dashboard'}" onclick="togglePin('${prog.id}')" style="color:${isPinned ? 'var(--pow-amber)' : 'var(--clr-ink-muted)'}">
                 <span class="material-symbols-outlined icon-sm">${isPinned ? 'star' : 'star_border'}</span>
               </button>
               <button class="pbi-tool-btn" title="Focus / Drill-Down Mode" onclick="openFocusModal('${prog.id}')">
@@ -440,7 +441,7 @@
                 <span>IDA Concessional Credit:</span> <strong>${prog.idaConcessional}</strong>
               </div>
               <div style="display:flex; justify-content:space-between">
-                <span>IFC Equity &amp; Loans:</span> <strong>${prog.ifcEquity}</strong>
+                <span>PoW Indicators Equity &amp; Loans:</span> <strong>${prog.powEquity}</strong>
               </div>
               <div style="display:flex; justify-content:space-between">
                 <span>Commercial Co-Investment:</span> <strong style="color:var(--clr-success)">${prog.privateCommercial}</strong>

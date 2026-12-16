@@ -18,6 +18,7 @@
   const DOMAIN_SECTOR = {
     'Water & Sanitation':'water',
     'Energy Access':'energy',
+    'Climate & Sustainability':'climate',
     'Agriculture & Food':'agri',
     'Health & Education':'health',
     'Jobs & Enterprise':'jobs',
@@ -25,6 +26,11 @@
     'Climate & Environment':'climate'
   };
   const SECTOR_DOMAINS = Object.keys(DOMAIN_SECTOR);
+  const CLASS_LABELS = {
+    impact:'Impact Indicator',
+    subprogramme:'Subprogramme Indicator',
+    'non-subprogramme':'Non-Subprogramme Indicator'
+  };
 
   const DRIVER_NOTES = {
     'Capital Mobilization':'Driven by total envelope size and catalytic leverage.',
@@ -63,8 +69,8 @@
 
   const SDG_COLORS = {1:'#E5243B',2:'#DDA63A',3:'#4C9F38',4:'#C5192D',5:'#FF3A21',6:'#26BDE2',7:'#FCC30B',8:'#A21942',9:'#FD6925',10:'#DD1367',11:'#FD9D24',12:'#BF8B2E',13:'#3F7E44',14:'#0A97D9',15:'#56C02B',16:'#00689D',17:'#19486A'};
 
-  const STORE_KEY = 'wb-ifc-sim-scenario-v1';
-  const ACHV_KEY = 'wb-ifc-sim-achievements-v1';
+  const STORE_KEY = 'wb-pow-sim-scenario-v1';
+  const ACHV_KEY = 'wb-pow-sim-achievements-v1';
 
   const CODE_ADJ = {
     energy:['Solar','Geothermal','Rift','Photon','Turbine'],
@@ -156,6 +162,20 @@
     let h=0;
     for(let i=0;i<str.length;i++){ h=((h<<5)-h+str.charCodeAt(i))|0; }
     return Math.abs(h);
+  }
+
+  function compareIndicatorIds(a, b){
+    const key = id => {
+      const impact = id.match(/^I(\d+)$/);
+      if(impact) return [0, Number(impact[1]), 0];
+      const nonSubprogramme = id.match(/^NS(\d+)$/);
+      if(nonSubprogramme) return [2, Number(nonSubprogramme[1]), 0];
+      const subprogramme = id.match(/^(\d+)\.(\d+)$/);
+      if(subprogramme) return [1, Number(subprogramme[1]), Number(subprogramme[2])];
+      return [3, 0, 0];
+    };
+    const left=key(a), right=key(b);
+    return left[0]-right[0] || left[1]-right[1] || left[2]-right[2];
   }
 
   function loadUnlocked(){
@@ -289,7 +309,7 @@
       s==='proj-desc' ? b.proj-a.proj :
       s==='delta-desc'? b.gain-a.gain :
       s==='name'      ? a.ind.name.localeCompare(b.ind.name) :
-                        a.ind.id.localeCompare(b.ind.id));
+                        compareIndicatorIds(a.ind.id,b.ind.id));
     return list;
   }
 
@@ -561,7 +581,7 @@
 
     const instSlices=[
       {label:'IDA Concessional', value:model.cN*100, color:'#002244'},
-      {label:'IFC Equity', value:model.eN*100, color:'#118dff'},
+      {label:'PoW Indicators Equity', value:model.eN*100, color:'#118dff'},
       {label:'Private Commercial', value:model.pN*100, color:'#107c10'}
     ];
     const pieInst=donutCard('Blended Instrument Mix', instSlices, {centerTop:'STACK', centerSub:'NORMALIZED'}, v=>Math.round(v)+'%');
@@ -569,7 +589,7 @@
     const counts={completed:0,'on-track':0,'at-risk':0,'behind':0};
     model.projections.forEach(p=>counts[p.status]++);
     const stSlices=['completed','on-track','at-risk','behind'].map(k=>({label:STATUS_META[k].label,value:counts[k],color:STATUS_META[k].color}));
-    const pieSt=donutCard('Projected Status Mix · All 42 Indicators', stSlices, {centerTop:'42', centerSub:'INDICATORS'}, v=>v+' ind.');
+    const pieSt=donutCard('Projected Status Mix · All 41 Indicators', stSlices, {centerTop:'41', centerSub:'INDICATORS'}, v=>v+' ind.');
 
     const sdgCount={};
     model.projections.forEach(p=>(p.ind.sdgs||[]).forEach(g=>sdgCount[g]=(sdgCount[g]||0)+1));
@@ -776,14 +796,14 @@
       +'<span class="font-mono" style="font-size:11px;font-weight:800;color:var(--wb-blue)">'+i.id+'</span>'
       +'<span class="badge" style="background:'+meta.bg+';color:'+meta.color+';border:1px solid '+meta.color+'33">'+meta.label+'</span></div>'
       +'<h4 style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--wb-navy);line-height:1.25;margin:0 0 4px">'+i.name+'</h4>'
-      +'<div style="font-size:11px;color:var(--clr-ink-muted);margin-bottom:10px">'+(i.cls==='corporate'?'Corporate Scorecard':'Subprogramme Result')+' · '+i.domain+'</div>'
+      +'<div style="font-size:11px;color:var(--clr-ink-muted);margin-bottom:10px">'+CLASS_LABELS[i.cls]+' · '+i.domain+'</div>'
       +'<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px;flex-wrap:wrap">'
       +'<span style="font-family:var(--font-metric);font-size:1.6rem;font-weight:700;color:var(--clr-ink-secondary)">'+i.progress+'%</span>'
       +'<span class="material-symbols-outlined" style="color:'+meta.color+'">east</span>'
       +'<span style="font-family:var(--font-metric);font-size:2rem;font-weight:800;color:'+meta.color+'">'+p.proj+'%</span>'
       +'<span class="bar-delta '+(p.gain>=0?'delta-up':'delta-down')+'" style="font-size:13px">'+(p.gain>=0?'+':'')+p.gain+' pts</span></div>'
       +sparkSvg(i.trend.concat([p.proj]), meta.color)
-      +'<div class="pbi-kpi-block" style="margin-top:10px"><div class="pbi-kpi-label"><span class="material-symbols-outlined icon-sm" style="color:var(--ifc-purple)">bolt</span> Scenario Driver</div><div style="font-size:11.5px;line-height:1.5;margin-top:3px">'+driver+'</div></div>'
+      +'<div class="pbi-kpi-block" style="margin-top:10px"><div class="pbi-kpi-label"><span class="material-symbols-outlined icon-sm" style="color:var(--pow-purple)">bolt</span> Scenario Driver</div><div style="font-size:11.5px;line-height:1.5;margin-top:3px">'+driver+'</div></div>'
       +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'
       +'<div class="pbi-kpi-block"><div class="pbi-kpi-label">Baseline</div><div class="font-mono" style="font-size:12px;font-weight:700">'+i.baseline+'</div></div>'
       +'<div class="pbi-kpi-block"><div class="pbi-kpi-label">Target</div><div class="font-mono" style="font-size:12px;font-weight:700;color:var(--wb-blue)">'+i.target+'</div></div>'
@@ -801,7 +821,7 @@
       return '<tr>'
         +'<td class="font-mono" style="font-weight:800;color:var(--wb-blue);white-space:nowrap">'+i.id+'</td>'
         +'<td style="font-weight:700;color:var(--wb-navy)">'+i.name+'</td>'
-        +'<td style="font-size:11px;color:var(--clr-ink-muted)">'+(i.cls==='corporate'?'Corporate':'Subprog.')+'</td>'
+        +'<td style="font-size:11px;color:var(--clr-ink-muted)">'+CLASS_LABELS[i.cls]+'</td>'
         +'<td style="color:var(--clr-ink-secondary)">'+i.domain+'</td>'
         +'<td class="font-mono" style="white-space:nowrap">'+i.current+'</td>'
         +'<td><span class="font-mono" style="font-size:11px;margin-right:6px">'+i.progress+'%</span><span class="mini-bar-cell"><span style="width:'+Math.min(i.progress,100)+'%;background:#8a8886"></span></span></td>'

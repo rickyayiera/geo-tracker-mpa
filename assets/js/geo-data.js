@@ -1,5 +1,5 @@
 /**
- * World Bank Group & IFC — Global Development & Blended Finance Dataset
+ * PoW Indicators Group — Global Development & Blended Finance Dataset
  * Comprehensive geospatial, SDG impact, financial structure, and IoT telemetry data.
  */
 
@@ -106,13 +106,13 @@ window.GeoData = {
     }
   ],
 
-  // Specific World Bank & IFC Signature Operations
+  // Specific PoW Indicators Signature Operations
   programmes: [
     {
       id: 'WB-KE-042',
       name: 'Great Rift Geothermal & Clean Grid Expansion',
-      institution: 'World Bank (IDA) & IFC',
-      instrument: 'Blended Debt + IFC Equity',
+      institution: 'PoW Indicators (IDA)',
+      instrument: 'Blended Debt + Equity',
       region: 'east-africa',
       country: 'Kenya',
       city: 'Olkaria / Naivasha',
@@ -123,7 +123,7 @@ window.GeoData = {
       completion: 86,
       capitalTotal: '$420,000,000',
       idaConcessional: '$180,000,000',
-      ifcEquity: '$90,000,000',
+      powEquity: '$90,000,000',
       privateCommercial: '$150,000,000',
       budgetUsed: 78,
       beneficiariesTarget: 3200000,
@@ -148,10 +148,10 @@ window.GeoData = {
       recentNote: 'Unit 5 turbine synchronized 18 days ahead of schedule; zero environmental non-conformities reported.'
     },
     {
-      id: 'IFC-RW-019',
+      id: 'POW-RW-019',
       name: 'Kigali Agribusiness Tech & Cold-Chain Corridor',
-      institution: 'IFC Private Sector Window',
-      instrument: 'IFC Equity & Sustainability-Linked Loan',
+      institution: 'Private Sector Window',
+      instrument: 'Equity & Sustainability-Linked Loan',
       region: 'east-africa',
       country: 'Rwanda',
       city: 'Kigali',
@@ -162,7 +162,7 @@ window.GeoData = {
       completion: 92,
       capitalTotal: '$85,000,000',
       idaConcessional: '$20,000,000',
-      ifcEquity: '$35,000,000',
+      powEquity: '$35,000,000',
       privateCommercial: '$30,000,000',
       budgetUsed: 84,
       beneficiariesTarget: 480000,
@@ -189,7 +189,7 @@ window.GeoData = {
     {
       id: 'WB-TZ-031',
       name: 'Dar es Salaam Coastal WASH & Desalination Grid',
-      institution: 'World Bank (IBRD/IDA)',
+      institution: 'PoW Indicators (IBRD/IDA)',
       instrument: 'Sovereign Concessional Loan',
       region: 'east-africa',
       country: 'Tanzania',
@@ -201,7 +201,7 @@ window.GeoData = {
       completion: 42,
       capitalTotal: '$260,000,000',
       idaConcessional: '$160,000,000',
-      ifcEquity: '$0',
+      powEquity: '$0',
       privateCommercial: '$100,000,000',
       budgetUsed: 89,
       beneficiariesTarget: 1800000,
@@ -226,10 +226,10 @@ window.GeoData = {
       recentNote: 'Subsoil coastal sand instability necessitated geotechnical foundation redesign; additional $14M contingency unlocked.'
     },
     {
-      id: 'IFC-GH-012',
+      id: 'POW-GH-012',
       name: 'Accra Green Tech Industrial Park & Solar Rooftop',
-      institution: 'IFC & Green Climate Fund',
-      instrument: 'IFC Green Bond & Senior Debt',
+      institution: 'PoW Indicators & Green Climate Fund',
+      instrument: 'Green Bond & Senior Debt',
       region: 'west-africa',
       country: 'Ghana',
       city: 'Accra / Tema',
@@ -240,7 +240,7 @@ window.GeoData = {
       completion: 100,
       capitalTotal: '$115,000,000',
       idaConcessional: '$25,000,000',
-      ifcEquity: '$45,000,000',
+      powEquity: '$45,000,000',
       privateCommercial: '$45,000,000',
       budgetUsed: 96,
       beneficiariesTarget: 350000,
@@ -267,7 +267,7 @@ window.GeoData = {
     {
       id: 'WB-NG-055',
       name: 'Lagos Clean Renewable Distributed Microgrids',
-      institution: 'World Bank & IFC',
+      institution: 'PoW Indicators',
       instrument: 'Blended Concessional Facility',
       region: 'west-africa',
       country: 'Nigeria',
@@ -279,7 +279,7 @@ window.GeoData = {
       completion: 64,
       capitalTotal: '$350,000,000',
       idaConcessional: '$150,000,000',
-      ifcEquity: '$80,000,000',
+      powEquity: '$80,000,000',
       privateCommercial: '$120,000,000',
       budgetUsed: 81,
       beneficiariesTarget: 2400000,
@@ -306,7 +306,7 @@ window.GeoData = {
     {
       id: 'WB-ET-004',
       name: 'Addis Ababa Highland Agro-Forestry & Food Security',
-      institution: 'World Bank (IDA)',
+      institution: 'PoW Indicators (IDA)',
       instrument: 'IDA Concessional Credit & Grant',
       region: 'horn-of-africa',
       country: 'Ethiopia',
@@ -318,7 +318,7 @@ window.GeoData = {
       completion: 94,
       capitalTotal: '$195,000,000',
       idaConcessional: '$170,000,000',
-      ifcEquity: '$0',
+      powEquity: '$0',
       privateCommercial: '$25,000,000',
       budgetUsed: 91,
       beneficiariesTarget: 1900000,
@@ -343,10 +343,10 @@ window.GeoData = {
       recentNote: 'Over 2.05M rural farmers benefited; local reservoir sediment siltation reduced by 44%.'
     },
     {
-      id: 'IFC-ZA-022',
+      id: 'POW-ZA-022',
       name: 'South Africa Just Transition Green Hydrogen & BESS Hub',
-      institution: 'IFC & MIGA Guarantees',
-      instrument: 'IFC Subordinated Debt + MIGA Political Risk Cover',
+      institution: 'PoW Indicators & MIGA Guarantees',
+      instrument: 'Subordinated Debt + MIGA Political Risk Cover',
       region: 'southern-africa',
       country: 'South Africa',
       city: 'Johannesburg / Mpumalanga',
@@ -357,7 +357,7 @@ window.GeoData = {
       completion: 38,
       capitalTotal: '$580,000,000',
       idaConcessional: '$50,000,000',
-      ifcEquity: '$180,000,000',
+      powEquity: '$180,000,000',
       privateCommercial: '$350,000,000',
       budgetUsed: 87,
       beneficiariesTarget: 1200000,
@@ -384,7 +384,7 @@ window.GeoData = {
     {
       id: 'WB-UG-017',
       name: 'Kampala Maternal & Digital Healthcare Infrastructure',
-      institution: 'World Bank (IDA)',
+      institution: 'PoW Indicators (IDA)',
       instrument: 'Results-Based Concessional Financing',
       region: 'east-africa',
       country: 'Uganda',
@@ -396,7 +396,7 @@ window.GeoData = {
       completion: 79,
       capitalTotal: '$145,000,000',
       idaConcessional: '$120,000,000',
-      ifcEquity: '$0',
+      powEquity: '$0',
       privateCommercial: '$25,000,000',
       budgetUsed: 72,
       beneficiariesTarget: 1100000,
@@ -421,9 +421,9 @@ window.GeoData = {
       recentNote: 'Maternal mortality in target peri-urban wards dropped by 37% over 18 months.'
     },
     {
-      id: 'IFC-KE-051',
+      id: 'POW-KE-051',
       name: 'Mombasa Maritime Blue Economy & Mangrove Carbon Credit Registry',
-      institution: 'IFC & Global Environment Facility',
+      institution: 'PoW Indicators & Global Environment Facility',
       instrument: 'Blue Bond & Carbon Offsetting Facility',
       region: 'east-africa',
       country: 'Kenya',
@@ -435,7 +435,7 @@ window.GeoData = {
       completion: 82,
       capitalTotal: '$75,000,000',
       idaConcessional: '$15,000,000',
-      ifcEquity: '$30,000,000',
+      powEquity: '$30,000,000',
       privateCommercial: '$30,000,000',
       budgetUsed: 65,
       beneficiariesTarget: 320000,
@@ -514,46 +514,46 @@ window.GeoData = {
       sdg: 7,
       capital: '$420 Million Blended Financing',
       highlight: 'Supplies over 348 MW of zero-carbon baseload electricity, powering 3.2M homes and displacing diesel generation.',
-      audioTranscript: 'Welcome to the Olkaria Geothermal Field. Here along the Great Rift Valley, World Bank concessional IDA credits combined with IFC equity have mobilized $150M in private capital, creating one of the cleanest geothermal energy hubs on earth.'
+      audioTranscript: 'Welcome to the Olkaria Geothermal Field. Here along the Great Rift Valley, PoW Indicators concessional IDA credits combined with private-sector equity have mobilized $150M in private capital, creating one of the cleanest geothermal energy hubs on earth.'
     },
     {
       step: 2,
       title: 'Kigali Agribusiness Smart Cold-Chain',
       subtitle: 'Empowering 65,000 Smallholder Farmers with Solar Cold Hubs',
       country: 'Rwanda',
-      programmeId: 'IFC-RW-019',
+      programmeId: 'POW-RW-019',
       coords: [-1.9441, 30.0619],
       zoom: 13,
       sdg: 2,
       capital: '$85 Million Private Equity Facility',
       highlight: 'Solar-powered cold storage hubs connected via IoT micro-telemetry slashed post-harvest crop loss from 34% to 4.2%.',
-      audioTranscript: 'Flying west into Kigali, Rwanda. This IFC-backed smart agricultural corridor utilizes solar-powered cold storage aggregation hubs to link smallholders directly to regional and international markets, increasing household incomes by 28%.'
+      audioTranscript: 'Flying west into Kigali, Rwanda. This PoW Indicators-backed smart agricultural corridor utilizes solar-powered cold storage aggregation hubs to link smallholders directly to regional and international markets, increasing household incomes by 28%.'
     },
     {
       step: 3,
       title: 'Mombasa Blue Carbon Coastal Ecosystem',
       subtitle: 'Restoring 14,500 Hectares of Mangrove & Marine Reserves',
       country: 'Kenya',
-      programmeId: 'IFC-KE-051',
+      programmeId: 'POW-KE-051',
       coords: [-4.0435, 39.6682],
       zoom: 12,
       sdg: 14,
       capital: '$75 Million Blue Bond Issue',
       highlight: '120,000 tonnes of verified blue carbon sequestered annually, with direct carbon dividend payouts to coastal fishing communities.',
-      audioTranscript: 'Over the Indian Ocean coastline in Mombasa, IFC innovative Blue Bonds finance the reforestation of mangrove wetlands. Marine drones and IoT sensors monitor canopy growth, generating verified carbon credits that fund local schools and clinics.'
+      audioTranscript: 'Over the Indian Ocean coastline in Mombasa, innovative Blue Bonds finance the reforestation of mangrove wetlands. Marine drones and IoT sensors monitor canopy growth, generating verified carbon credits that fund local schools and clinics.'
     },
     {
       step: 4,
       title: 'Accra Green Tech & Solar Industrial Park',
       subtitle: 'EDGE-Certified Green Warehousing & 42MWp Rooftop Solar',
       country: 'Ghana',
-      programmeId: 'IFC-GH-012',
+      programmeId: 'POW-GH-012',
       coords: [5.6037, -0.1870],
       zoom: 12,
       sdg: 9,
       capital: '$115 Million Green Bond',
       highlight: '100% renewable industrial hub creating over 4,200 high-skill green manufacturing jobs.',
-      audioTranscript: 'Crossing into West Africa, the Tema Industrial Park stands as a model for low-carbon manufacturing. Built under IFC EDGE green building standards, this facility runs entirely on commercial rooftop solar and battery storage.'
+      audioTranscript: 'Crossing into West Africa, the Tema Industrial Park stands as a model for low-carbon manufacturing. Built under EDGE green building standards, this facility runs entirely on commercial rooftop solar and battery storage.'
     },
     {
       step: 5,
@@ -566,7 +566,7 @@ window.GeoData = {
       sdg: 15,
       capital: '$195 Million IDA Concessional Grant',
       highlight: '184,000 hectares of highland watershed reforested; 12 million native trees planted with zero soil erosion.',
-      audioTranscript: 'Concluding in the Ethiopian highlands, where World Bank-supported terracing and watershed restoration have rejuvenated 184,000 hectares of farmland, shielding 2 million residents against climate drought shocks.'
+      audioTranscript: 'Concluding in the Ethiopian highlands, where PoW Indicators-supported terracing and watershed restoration have rejuvenated 184,000 hectares of farmland, shielding 2 million residents against climate drought shocks.'
     }
   ],
 

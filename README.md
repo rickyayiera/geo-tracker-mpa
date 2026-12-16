@@ -1,6 +1,14 @@
 # geo-tracker-mpa
 Indicator_Tracker_Testing
 
+## Impact reporting
+
+The dashboard highlights the five supplied UNEP impact indicators. Their
+definitions did not include baselines, targets, units, methodologies, or
+reported values, so those fields remain explicitly unreported. The other
+framework measures and mapped locations are illustrative demo content, not
+verified UNEP results or programme records.
+
 ## Maps
 
 The map uses Leaflet with the public OpenStreetMap tile service and does not
