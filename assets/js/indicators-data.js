@@ -17,7 +17,7 @@ window.IndicatorData = {
       "id": "I1.1",
       "name": "Projected greenhouse gas emission reductions in supported countries.",
       "cls": "impact",
-      "domain": "Climate mitigation",
+      "domain": "Reduced greenhouse gas emissions",
       "unit": "Million tCO2e/year",
       "method": "Not specified",
       "methodNote": "Reporting unit, baseline, target, estimation method, and verification source were not supplied.",
