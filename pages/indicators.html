@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prototype &amp; Data  &mdash; Results Framework &amp; Indicator Intelligence</title>
-  <meta name="description" content="Interactive results framework: 42 indicators across 24 subprogramme and 18 corporate measures with configurable measurement methodologies." />
+  <title>UNEP &mdash; Impact Indicators &amp; Results Framework</title>
+  <meta name="description" content="Explore five UNEP impact indicators alongside the wider results framework, with transparent reporting gaps and measurement guidance." />
     <!-- Google Sans Flex & JetBrains Mono -->
   <link rel=preconnect href=https://fonts.googleapis.com>
   <link rel=preconnect href=https://fonts.gstatic.com crossorigin>
@@ -30,14 +30,18 @@
       text-transform: uppercase;
       border: none;
     }
-    .class-badge.corporate {
-      background: rgba(107, 33, 168, 0.10);
-      color: #6b21a8;
-      border: none;
-    }
     .class-badge.subprogramme {
       background: rgba(0, 113, 188, 0.10);
       color: #005a9e;
+      border: none;
+    }
+    .class-badge.impact {
+      background: rgba(217, 119, 6, 0.12);
+      color: #9a5b00;
+    }
+    .class-badge.non-subprogramme {
+      background: rgba(107, 33, 168, 0.10);
+      color: #6b21a8;
       border: none;
     }
 
@@ -165,51 +169,51 @@
         <span class="material-symbols-outlined" style="font-size:24px">public</span>
       </div>
       <div>
-        <div class="sidebar-brand-name">World Bank Group</div>
-        <div class="sidebar-brand-sub">IFC Blended Finance</div>
+        <div class="sidebar-brand-name">UNEP</div>
+        <div class="sidebar-brand-sub">Impact Results Framework</div>
       </div>
     </div>
 
     <nav class="sidebar-nav">
-      <div class="nav-section-label">Analytics &amp; Intelligence</div>
+      <div class="nav-section-label">Results &amp; Delivery</div>
       <a href="../index.html" class="nav-link" id="nav-dashboard">
         <span class="nav-link-icon material-symbols-outlined">dashboard</span>
-        <span class="nav-link-label">Executive Command</span>
+        <span class="nav-link-label">Dashboard</span>
       </a>
       <a href="map.html" class="nav-link" id="nav-map">
         <span class="nav-link-icon material-symbols-outlined">map</span>
-        <span class="nav-link-label">Geospatial Telemetry</span>
-      </a>
-      <a href="programmes.html" class="nav-link" id="nav-programmes">
-        <span class="nav-link-icon material-symbols-outlined">view_kanban</span>
-        <span class="nav-link-label">Investment Portfolio (47)</span>
+        <span class="nav-link-label">Map</span>
       </a>
       <a href="indicators.html" class="nav-link active" id="nav-indicators" aria-current="page">
         <span class="nav-link-icon material-symbols-outlined">analytics</span>
-        <span class="nav-link-label">Results Framework (42)</span>
+        <span class="nav-link-label">Indicators</span>
       </a>
-      <a href="performance.html" class="nav-link" id="nav-performance">
-        <span class="nav-link-icon material-symbols-outlined">tune</span>
-        <span class="nav-link-label">Impact Simulator &amp; ESG</span>
+      <a href="initiatives.html" class="nav-link" id="nav-initiatives">
+        <span class="nav-link-icon material-symbols-outlined">view_agenda</span>
+        <span class="nav-link-label">Initiatives</span>
+      </a>
+      <a href="measurement.html" class="nav-link" id="nav-methodology">
+        <span class="nav-link-icon material-symbols-outlined">edit_note</span>
+        <span class="nav-link-label">Methodology Editor</span>
       </a>
 
       <div class="sidebar-expedition-banner" style="margin-top:var(--space-4)">
         <div class="section-label" style="color:var(--wb-blue)">
-          <span class="material-symbols-outlined icon-sm">explore</span> 3D Experience
+          <span class="material-symbols-outlined icon-sm">explore</span> Field View
         </div>
-        <div style="font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--wb-navy); margin:2px 0 6px">Field Expedition Tour</div>
-        <p style="font-size:11px; color:var(--clr-ink-secondary); margin-bottom:10px; line-height:1.4">Fly through key clean energy &amp; water corridors in 3D perspective.</p>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--wb-navy); margin:2px 0 6px">Explore impact sites</div>
+        <p style="font-size:11px; color:var(--clr-ink-secondary); margin-bottom:10px; line-height:1.4">Review illustrative field locations on the monitoring map.</p>
         <a href="map.html?expedition=start" class="btn btn-cyan btn-sm" style="width:100%">
-          <span class="material-symbols-outlined icon-sm">play_arrow</span> Start 3D Tour
+          <span class="material-symbols-outlined icon-sm">map</span> Open impact map
         </a>
       </div>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="sidebar-user-avatar">RA</div>
+      <div class="sidebar-user-avatar">UN</div>
       <div class="sidebar-user-meta">
-        <div style="font-weight:800; font-size:0.85rem; color:var(--wb-navy)">Ricky Ayiera</div>
-        <div style="font-size:0.7rem; color:var(--wb-cyan); font-weight:700">Chief Investment Officer &bull; Africa</div>
+        <div style="font-weight:800; font-size:0.85rem; color:var(--wb-navy)">UNEP Results Team</div>
+        <div style="font-size:0.7rem; color:var(--wb-cyan); font-weight:700">Environmental impact monitoring</div>
       </div>
     </div>
 
@@ -226,9 +230,9 @@
       <span class="material-symbols-outlined" aria-hidden="true">menu</span>
     </button>
     <div class="topbar-breadcrumb">
-      <span>World Bank Group / IFC</span>
+      <span>UNEP</span>
       <span>/</span>
-      <span class="current">Results Framework &amp; Indicator Intelligence</span>
+      <span class="current">Impact Indicators &amp; Results Framework</span>
     </div>
 
     <div class="topbar-search">
@@ -238,7 +242,7 @@
 
     <div class="topbar-actions">
       <span class="badge badge-on-track">
-        <span class="material-symbols-outlined icon-sm" style="font-size:14px">monitoring</span> 42 Indicators Live
+        <span class="material-symbols-outlined icon-sm" style="font-size:14px">monitoring</span> 42 Indicators
       </span>
       <button class="btn btn-secondary btn-sm" onclick="window.print()">
         <span class="material-symbols-outlined icon-sm">download</span> Export Framework
@@ -254,15 +258,20 @@
       <div class="wb-hero-banner" style="padding:var(--space-6) var(--space-8)">
         <div style="position:relative; z-index:2; max-width:900px">
           <div class="section-label" style="color:var(--wb-cyan)">
-            <span class="material-symbols-outlined icon-sm">analytics</span> Corporate Scorecard &bull; Subprogramme Results &bull; Measurement Methods
+            <span class="material-symbols-outlined icon-sm">public</span> UNEP Environmental Impact Indicators
           </div>
           <h1 class="hero-title" style="margin:8px 0 10px; color:#ffffff; font-size:2rem">
-            Results Framework &amp; Indicator Intelligence
+            Impact Indicators &amp; Results Framework
           </h1>
           <p class="hero-subtitle" style="color:#e5e5e5">
-            A unified framework of <strong style="color:#ffffff">42 indicators</strong> &mdash; <strong style="color:#ffffff">24 subprogramme</strong> results measures and <strong style="color:#ffffff">18 corporate</strong> scorecard measures. Each indicator carries its own measurement methodology, collection frequency and verification channel, ready for per-indicator customization.
+            The framework includes <strong style="color:#ffffff">five supplied impact indicators</strong> across climate mitigation, resilience, early warning, ecosystems, and pollution. The other 37 framework measures remain available; their demo performance data is illustrative and should be replaced with verified reporting.
           </p>
         </div>
+      </div>
+
+      <div class="indicator-data-note" role="note">
+        <span class="material-symbols-outlined" aria-hidden="true">info</span>
+        <span>Indicator definitions, reporting values, and statuses are read from the shared indicator data file. Blank fields remain marked as not reported.</span>
       </div>
 
       <!-- Framework KPI Tiles -->
@@ -275,8 +284,9 @@
           <span>INDICATOR CLASS:</span>
         </div>
         <button class="pbi-slicer-item active" data-class="all">All Indicators <span class="pbi-slicer-count" id="count-all">42</span></button>
-        <button class="pbi-slicer-item" data-class="corporate">Corporate Scorecard <span class="pbi-slicer-count" id="count-corporate">18</span></button>
-        <button class="pbi-slicer-item" data-class="subprogramme">Subprogramme Results <span class="pbi-slicer-count" id="count-subprogramme">24</span></button>
+        <button class="pbi-slicer-item" data-class="impact">Impact <span class="pbi-slicer-count" id="count-impact">5</span></button>
+        <button class="pbi-slicer-item" data-class="subprogramme">Subprogramme <span class="pbi-slicer-count" id="count-subprogramme">19</span></button>
+        <button class="pbi-slicer-item" data-class="non-subprogramme">Non-Subprogramme <span class="pbi-slicer-count" id="count-non-subprogramme">18</span></button>
 
         <div style="margin-left:auto; display:flex; gap:8px; align-items:center">
           <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--clr-ink-muted)">
@@ -299,13 +309,14 @@
       <div class="pbi-slicer-bar" style="margin-bottom:var(--space-6)">
         <div style="display:flex; align-items:center; gap:6px; color:var(--wb-blue); font-size:12px; font-weight:700">
           <span class="material-symbols-outlined icon-sm">filter_alt</span>
-          <span>STATUS:</span>
+          <span>REPORTING STATUS:</span>
         </div>
         <button class="chip active" data-status="all">All Status</button>
         <button class="chip" data-status="on-track">On Track</button>
         <button class="chip" data-status="at-risk">At Risk</button>
         <button class="chip" data-status="behind">Behind</button>
         <button class="chip" data-status="completed">Completed</button>
+        <button class="chip" data-status="not-reported">Not reported</button>
 
         <select class="domain-select" id="domain-select" style="margin-left:auto">
           <option value="all">All Domains</option>
@@ -349,16 +360,17 @@
 
 <!-- Scripts -->
 <script src="../assets/js/indicators-data.js"></script>
+<script src="../assets/js/indicator-sync.js"></script>
 
 <script>
-  const STATUS_META = {
-    'on-track':  { label: 'On Track',  badge: 'badge-on-track',  fill: 'success', severity: 2 },
-    'at-risk':   { label: 'At Risk',   badge: 'badge-at-risk',   fill: 'warning', severity: 1 },
-    'behind':    { label: 'Behind',    badge: 'badge-behind',    fill: 'danger',  severity: 0 },
-    'completed': { label: 'Completed', badge: 'badge-completed', fill: 'success', severity: 3 }
-  };
+  const STATUS_META = window.IndicatorDataSync.statusMeta;
 
   const DOMAIN_ICONS = {
+    'Climate mitigation': 'co2',
+    'Adaptation & resilience': 'flood',
+    'Climate risk & early warning': 'crisis_alert',
+    'Ecosystem management': 'park',
+    'Pollution & waste': 'recycling',
     'Capital Mobilization': 'account_balance',
     'Portfolio Quality': 'fact_check',
     'Development Impact': 'diversity_3',
@@ -387,6 +399,26 @@
   const cardTabState = {};
 
   const allIndicators = () => window.IndicatorData.indicators;
+  const CLASS_LABELS = {
+    impact: 'Impact Indicator',
+    subprogramme: 'Subprogramme Indicator',
+    'non-subprogramme': 'Non-Subprogramme Indicator'
+  };
+
+  function compareIndicatorIds(a, b) {
+    const key = id => {
+      const impact = id.match(/^I(\d+)\.(\d+)$/);
+      if (impact) return [0, Number(impact[1]), Number(impact[2])];
+      const nonSubprogramme = id.match(/^NS(\d+)$/);
+      if (nonSubprogramme) return [2, Number(nonSubprogramme[1]), 0];
+      const subprogramme = id.match(/^(\d+)\.(\d+)$/);
+      if (subprogramme) return [1, Number(subprogramme[1]), Number(subprogramme[2])];
+      return [3, 0, 0];
+    };
+    const left = key(a.id);
+    const right = key(b.id);
+    return left[0] - right[0] || left[1] - right[1] || left[2] - right[2];
+  }
 
   function sparklineSvg(trend, color) {
     const max = Math.max(...trend), min = Math.min(...trend);
@@ -409,10 +441,13 @@
   function renderKpis() {
     const list = allIndicators();
     const subs = list.filter(i => i.cls === 'subprogramme').length;
-    const corps = list.filter(i => i.cls === 'corporate').length;
-    const onTrack = list.filter(i => i.status === 'on-track' || i.status === 'completed').length;
-    const attention = list.filter(i => i.status === 'at-risk' || i.status === 'behind').length;
-    const pct = Math.round((onTrack / list.length) * 100);
+    const impact = list.filter(i => i.cls === 'impact').length;
+    const nonSubprogramme = list.filter(i => i.cls === 'non-subprogramme').length;
+    const impactWithStatus = list.filter(i => i.cls === 'impact' && i.status !== 'not-reported').length;
+    const reported = list.filter(i => Number.isFinite(i.progress));
+    const onTrack = reported.filter(i => i.status === 'on-track' || i.status === 'completed').length;
+    const attention = reported.filter(i => i.status === 'at-risk' || i.status === 'behind').length;
+    const pct = reported.length ? Math.round((onTrack / reported.length) * 100) : 0;
 
     document.getElementById('framework-kpis').innerHTML = `
       <div class="kpi-card accent-navy">
@@ -422,47 +457,47 @@
         </div>
         <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
           <span style="font-size:0.75rem; color:var(--clr-ink-muted); font-weight:700">Unified Results Framework</span>
-          <span class="badge badge-completed">FY26 Cycle</span>
+          <span class="badge badge-not-reported">Reporting cycle not specified</span>
         </div>
       </div>
       <div class="kpi-card accent-cyan">
         <div>
-          <div class="section-label"><span class="material-symbols-outlined icon-sm">layers</span> Subprogramme Measures</div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">public</span> Impact Indicators</div>
+          <div class="metric-hero">${impact}</div>
+        </div>
+        <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
+          <span style="font-size:0.75rem; color:var(--wb-blue); font-weight:700">Environmental outcomes</span>
+          <span class="badge badge-not-reported">${impactWithStatus} of ${impact} statuses recorded</span>
+        </div>
+      </div>
+      <div class="kpi-card accent-cyan">
+        <div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">layers</span> Subprogramme Indicators</div>
           <div class="metric-hero">${subs}</div>
         </div>
         <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
-          <span style="font-size:0.75rem; color:var(--wb-blue); font-weight:700">Field-Level Delivery Results</span>
+          <span style="font-size:0.75rem; color:var(--wb-blue); font-weight:700">Subprogramme results</span>
           <span class="badge badge-on-track">${Math.round((subs / list.length) * 100)}% of Framework</span>
         </div>
       </div>
       <div class="kpi-card accent-purple">
         <div>
-          <div class="section-label"><span class="material-symbols-outlined icon-sm">account_balance</span> Corporate Measures</div>
-          <div class="metric-hero">${corps}</div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">account_balance</span> Non-Subprogramme Indicators</div>
+          <div class="metric-hero">${nonSubprogramme}</div>
         </div>
         <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
-          <span style="font-size:0.75rem; color:var(--ifc-purple); font-weight:700">Institutional Scorecard</span>
-          <span class="badge badge-completed">${Math.round((corps / list.length) * 100)}% of Framework</span>
+          <span style="font-size:0.75rem; color:var(--pow-purple); font-weight:700">UNEP institutional measures</span>
+          <span class="badge badge-completed">${Math.round((nonSubprogramme / list.length) * 100)}% of Framework</span>
         </div>
       </div>
       <div class="kpi-card accent-green">
         <div>
-          <div class="section-label"><span class="material-symbols-outlined icon-sm">task_alt</span> On Track or Achieved</div>
+          <div class="section-label"><span class="material-symbols-outlined icon-sm">task_alt</span> Illustrative Measures On Track</div>
           <div class="metric-hero">${pct}<span style="font-size:1.4rem; font-weight:600">%</span></div>
         </div>
         <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
-          <span style="font-size:0.75rem; color:var(--clr-success); font-weight:700">${onTrack} of ${list.length} Indicators</span>
-          <span class="badge badge-on-track">Healthy</span>
-        </div>
-      </div>
-      <div class="kpi-card accent-amber">
-        <div>
-          <div class="section-label"><span class="material-symbols-outlined icon-sm">warning</span> Needs Attention</div>
-          <div class="metric-hero">${attention}</div>
-        </div>
-        <div style="margin-top:var(--space-4); display:flex; justify-content:space-between; align-items:center">
-          <span style="font-size:0.75rem; color:var(--ifc-amber); font-weight:700">At-Risk or Behind Schedule</span>
-          <span class="badge badge-at-risk">Escalate</span>
+          <span style="font-size:0.75rem; color:var(--clr-success); font-weight:700">${onTrack} of ${reported.length} measures with demo values</span>
+          <span class="badge badge-not-reported">${attention} reported demo measures need attention</span>
         </div>
       </div>`;
   }
@@ -488,8 +523,8 @@
       return matchClass && matchStatus && matchDomain && matchQ;
     });
 
-    if (state.sort === 'id') list.sort((a, b) => a.id.localeCompare(b.id));
-    if (state.sort === 'progress-desc') list.sort((a, b) => b.progress - a.progress);
+    if (state.sort === 'id') list.sort(compareIndicatorIds);
+    if (state.sort === 'progress-desc') list.sort((a, b) => (Number.isFinite(b.progress) ? b.progress : -1) - (Number.isFinite(a.progress) ? a.progress : -1));
     if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
     if (state.sort === 'severity') list.sort((a, b) => STATUS_META[a.status].severity - STATUS_META[b.status].severity || a.id.localeCompare(b.id));
     return list;
@@ -497,6 +532,7 @@
 
   function overviewTabHtml(ind) {
     const fill = progressFillClass(ind.status);
+    const hasProgress = Number.isFinite(ind.progress);
     return `
       <div>
         <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:6px">
@@ -505,18 +541,18 @@
             <span style="font-size:0.78rem; color:var(--clr-ink-muted); font-weight:600; margin-left:4px">${ind.unit}</span>
           </div>
           <span class="badge ${STATUS_META[ind.status].badge}">
-            <span class="material-symbols-outlined" style="font-size:12px">${ind.status === 'completed' ? 'check_circle' : (ind.status === 'on-track' ? 'trending_up' : (ind.status === 'behind' ? 'trending_down' : 'error'))}</span>
+            <span class="material-symbols-outlined" style="font-size:12px">${ind.status === 'not-reported' ? 'hourglass_empty' : (ind.status === 'completed' ? 'check_circle' : (ind.status === 'on-track' ? 'trending_up' : (ind.status === 'behind' ? 'trending_down' : 'error')))}</span>
             ${STATUS_META[ind.status].label}
           </span>
         </div>
 
         <div style="display:flex; justify-content:space-between; font-weight:700; font-size:11px; margin-bottom:2px">
-          <span style="color:var(--clr-ink-muted)">Attainment vs Target</span>
-          <span style="font-family:var(--font-mono); color:var(--wb-navy)">${ind.progress}%</span>
+          <span style="color:var(--clr-ink-muted)">${hasProgress ? 'Attainment vs Target' : 'Reporting values'}</span>
+          <span style="font-family:var(--font-mono); color:var(--wb-navy)">${hasProgress ? `${ind.progress}%` : 'Not reported'}</span>
         </div>
-        <div class="pbi-bullet-bar">
-          <div class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></div>
-        </div>
+        ${hasProgress
+          ? `<div class="pbi-bullet-bar"><div class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></div></div>`
+          : `<div class="indicator-data-placeholder">Baseline, target and latest result have not been supplied.</div>`}
 
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin:10px 0">
           <div class="pbi-kpi-block" style="text-align:center; background:#f1f5f9">
@@ -533,13 +569,13 @@
           </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--clr-ink-muted); font-weight:700; text-transform:uppercase; margin-bottom:2px">
-          <span>Performance Trajectory</span>
-          <span style="color:${ind.direction === 'higher' ? 'var(--clr-success)' : 'var(--wb-cyan)'}">
-            ${ind.direction === 'higher' ? '&#8593; Higher is better' : '&#8595; Lower is better'}
-          </span>
-        </div>
-        ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#dc2626' : (ind.status === 'at-risk' ? '#d97706' : '#0071bc'))}
+        ${hasProgress && ind.trend.length > 1
+          ? `<div style="display:flex; justify-content:space-between; font-size:10px; color:var(--clr-ink-muted); font-weight:700; text-transform:uppercase; margin-bottom:2px">
+              <span>Performance Trajectory</span>
+              <span style="color:${ind.direction === 'higher' ? 'var(--clr-success)' : 'var(--wb-cyan)'}">${ind.direction === 'higher' ? '&#8593; Higher is better' : '&#8595; Lower is better'}</span>
+            </div>
+            ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#dc2626' : (ind.status === 'at-risk' ? '#d97706' : '#0071bc'))}`
+          : ''}
       </div>`;
   }
 
@@ -548,8 +584,8 @@
       <div style="display:flex; flex-direction:column; gap:10px">
         <div class="method-panel">
           <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
-            <span class="material-symbols-outlined icon-md" style="color:var(--ifc-purple)">science</span>
-            <span style="font-family:var(--font-display); font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ifc-purple)">Measurement Method</span>
+            <span class="material-symbols-outlined icon-md" style="color:var(--pow-purple)">science</span>
+            <span style="font-family:var(--font-display); font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--pow-purple)">Measurement Method</span>
           </div>
           <div style="font-family:var(--font-display); font-weight:800; font-size:14px; color:var(--wb-navy)">${ind.method}</div>
         </div>
@@ -603,7 +639,7 @@
             <div>
               <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
                 <span style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--wb-blue)">${ind.id}</span>
-                <span class="class-badge ${ind.cls}">${ind.cls === 'corporate' ? 'Corporate' : 'Subprogramme'}</span>
+                <span class="class-badge ${ind.cls}">${CLASS_LABELS[ind.cls]}</span>
               </div>
               <h3 style="font-family:var(--font-display); font-size:1.08rem; font-weight:800; color:var(--wb-navy); line-height:1.25; margin:2px 0">${ind.name}</h3>
               <div style="font-size:11px; color:var(--clr-ink-muted); display:flex; align-items:center; gap:4px">
@@ -649,19 +685,21 @@
 
     tbody.innerHTML = list.map(ind => {
       const fill = progressFillClass(ind.status);
+      const hasProgress = Number.isFinite(ind.progress);
       return `
         <tr onclick="openFocusModal('${ind.id}')">
           <td style="font-family:var(--font-mono); font-weight:800; color:var(--wb-blue); white-space:nowrap">${ind.id}</td>
           <td style="font-weight:700; color:var(--wb-navy)">${ind.name}</td>
-          <td><span class="class-badge ${ind.cls}">${ind.cls === 'corporate' ? 'Corporate' : 'Subprog.'}</span></td>
+          <td><span class="class-badge ${ind.cls}">${CLASS_LABELS[ind.cls]}</span></td>
           <td style="color:var(--clr-ink-secondary)">${ind.domain}</td>
           <td style="color:var(--clr-ink-muted); font-size:0.78rem">${ind.unit}</td>
           <td style="font-family:var(--font-mono)">${ind.baseline}</td>
           <td style="font-family:var(--font-mono); color:var(--wb-blue); font-weight:700">${ind.target}</td>
           <td style="font-family:var(--font-mono); font-weight:800; color:var(--wb-navy)">${ind.current}</td>
           <td>
-            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; margin-right:6px">${ind.progress}%</span>
-            <span class="mini-bar"><span class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></span></span>
+            ${hasProgress
+              ? `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; margin-right:6px">${ind.progress}%</span><span class="mini-bar"><span class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></span></span>`
+              : '—'}
           </td>
           <td><span class="badge ${STATUS_META[ind.status].badge}" style="font-size:9.5px">${STATUS_META[ind.status].label}</span></td>
           <td style="color:var(--clr-ink-muted); font-size:0.78rem; white-space:nowrap">${ind.frequency}</td>
@@ -688,12 +726,13 @@
 
     const sdgPills = (ind.sdgs || []).map(s => `<span class="sdg-pill sdg-${s}" style="font-size:11px; padding:3px 8px">SDG ${s}</span>`).join(' ');
     const fill = progressFillClass(ind.status);
+    const hasProgress = Number.isFinite(ind.progress);
 
     document.getElementById('focus-modal-body').innerHTML = `
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6)">
         <div>
           <div style="display:flex; gap:6px; margin-bottom:8px">
-            <span class="class-badge ${ind.cls}" style="font-size:11px; padding:4px 10px">${ind.cls === 'corporate' ? 'Corporate Scorecard' : 'Subprogramme Result'}</span>
+            <span class="class-badge ${ind.cls}" style="font-size:11px; padding:4px 10px">${CLASS_LABELS[ind.cls]}</span>
             <span class="badge ${STATUS_META[ind.status].badge}">${STATUS_META[ind.status].label}</span>
           </div>
           <div class="section-label">${ind.domain}</div>
@@ -701,11 +740,13 @@
           <p style="font-size:13px; color:var(--clr-ink-secondary); line-height:1.6; margin-bottom:16px">${ind.definition}</p>
 
           <div style="background:var(--clr-surface-subtle); padding:14px; border-radius:var(--radius-sm); margin-bottom:14px">
-            <div class="section-label">Performance vs Target</div>
-            <div style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:var(--wb-navy); margin:4px 0 2px">${ind.current} <span style="font-size:0.9rem; font-weight:600; color:var(--clr-ink-muted)">${ind.unit}</span></div>
-            <div style="font-family:var(--font-mono); font-size:12px; color:var(--wb-blue); font-weight:700; margin-bottom:8px">${ind.progress}% of target (${ind.target}) &bull; baseline ${ind.baseline}</div>
-            <div class="pbi-bullet-bar"><div class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></div></div>
-            ${sparklineSvg(ind.trend, ind.status === 'behind' ? '#dc2626' : (ind.status === 'at-risk' ? '#d97706' : '#0071bc'))}
+            <div class="section-label">${hasProgress ? 'Performance vs Target' : 'Reporting status'}</div>
+            ${hasProgress
+              ? `<div style="font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:var(--wb-navy); margin:4px 0 2px">${ind.current} <span style="font-size:0.9rem; font-weight:600; color:var(--clr-ink-muted)">${ind.unit}</span></div>
+                 <div style="font-family:var(--font-mono); font-size:12px; color:var(--wb-blue); font-weight:700; margin-bottom:8px">${ind.progress}% of target (${ind.target}) &bull; baseline ${ind.baseline}</div>
+                 <div class="pbi-bullet-bar"><div class="pbi-bullet-fill ${fill}" style="width:${Math.min(ind.progress, 100)}%"></div></div>
+                 ${ind.trend.length > 1 ? sparklineSvg(ind.trend, ind.status === 'behind' ? '#dc2626' : (ind.status === 'at-risk' ? '#d97706' : '#0071bc')) : ''}`
+              : `<div class="indicator-data-placeholder">No baseline, target, current value, or reporting method was provided for this indicator.</div>`}
           </div>
 
           <div style="display:flex; gap:6px; flex-wrap:wrap">${sdgPills}</div>
@@ -714,8 +755,8 @@
         <div>
           <div class="method-panel" style="margin-bottom:14px">
             <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px">
-              <span class="material-symbols-outlined icon-md" style="color:var(--ifc-purple)">science</span>
-              <span style="font-family:var(--font-display); font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ifc-purple)">Measurement Methodology</span>
+              <span class="material-symbols-outlined icon-md" style="color:var(--pow-purple)">science</span>
+              <span style="font-family:var(--font-display); font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--pow-purple)">Measurement Methodology</span>
             </div>
             <div style="font-family:var(--font-display); font-weight:800; font-size:15px; color:var(--wb-navy); margin-bottom:6px">${ind.method}</div>
             <div style="background:rgba(217,119,6,0.08); border:none; border-radius:var(--radius-xs); padding:8px 10px; font-size:11px; color:var(--clr-warning); font-weight:600; line-height:1.45">
@@ -742,9 +783,9 @@
             <button class="btn btn-primary btn-sm" style="flex:1" onclick="window.print()">
               <span class="material-symbols-outlined icon-sm">download</span> Export Dossier
             </button>
-            <button class="btn btn-secondary btn-sm" style="flex:1" onclick="showToast('Methodology editor for ${ind.id} arrives with the customization phase.'); closeFocusModal();">
+            <a class="btn btn-secondary btn-sm" style="flex:1" href="measurement.html?indicator=${encodeURIComponent(ind.id)}">
               <span class="material-symbols-outlined icon-sm">edit_note</span> Customize Method
-            </button>
+            </a>
           </div>
         </div>
       </div>`;
@@ -767,13 +808,45 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const data = window.IndicatorData;
-    document.getElementById('count-all').textContent = data.meta.total;
-    document.getElementById('count-corporate').textContent = data.meta.corporate;
-    document.getElementById('count-subprogramme').textContent = data.meta.subprogramme;
+    const renderCounts = () => {
+      const currentData = window.IndicatorData;
+      document.getElementById('count-all').textContent = currentData.meta.total;
+      document.getElementById('count-impact').textContent = currentData.meta.impact;
+      document.getElementById('count-subprogramme').textContent = currentData.meta.subprogramme;
+      document.getElementById('count-non-subprogramme').textContent = currentData.meta.nonSubprogramme;
+    };
+    renderCounts();
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedIndicator = params.get('indicator');
+    const requestedIndicatorData = data.indicators.find(ind => ind.id === requestedIndicator);
+    if (params.get('class') === 'impact' || requestedIndicatorData?.cls === 'impact') {
+      state.cls = 'impact';
+      document.querySelectorAll('[data-class]').forEach(button => {
+        button.classList.toggle('active', button.getAttribute('data-class') === 'impact');
+      });
+    }
+    if (requestedIndicator) {
+      document.getElementById('indicator-search').value = requestedIndicator;
+      state.q = requestedIndicator.toLowerCase();
+    }
 
     renderKpis();
     populateDomains();
     render();
+    document.addEventListener('indicator-data-updated', () => {
+      renderCounts();
+      renderKpis();
+
+      const domainSelect = document.getElementById('domain-select');
+      domainSelect.replaceChildren(new Option('All Domains', 'all'));
+      populateDomains();
+      if (state.domain !== 'all' && ![...domainSelect.options].some(option => option.value === state.domain)) {
+        state.domain = 'all';
+      }
+      domainSelect.value = state.domain;
+      render();
+    });
 
     document.querySelectorAll('[data-class]').forEach(btn => {
       btn.addEventListener('click', () => {

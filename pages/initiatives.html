@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Initiative Overview | UNEP Impact Results</title>
+  <meta name="description" content="View the reporting scope for UNEP's five environmental impact indicators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&family=JetBrains+Mono:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true"><span class="material-symbols-outlined">public</span></div>
+        <div>
+          <div class="sidebar-brand-name">UNEP Impact Results</div>
+          <div class="sidebar-brand-sub">Environmental outcomes</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Results &amp; Reporting</div>
+        <a href="../index.html" class="nav-link"><span class="nav-link-icon material-symbols-outlined">dashboard</span><span class="nav-link-label">Dashboard</span></a>
+        <a href="map.html" class="nav-link"><span class="nav-link-icon material-symbols-outlined">map</span><span class="nav-link-label">Map</span></a>
+        <a href="indicators.html" class="nav-link"><span class="nav-link-icon material-symbols-outlined">analytics</span><span class="nav-link-label">Indicators</span></a>
+        <a href="initiatives.html" class="nav-link active" aria-current="page"><span class="nav-link-icon material-symbols-outlined">view_agenda</span><span class="nav-link-label">Initiatives</span></a>
+        <a href="measurement.html" class="nav-link"><span class="nav-link-icon material-symbols-outlined">edit_note</span><span class="nav-link-label">Methodology Editor</span></a>
+      </nav>
+      <div class="sidebar-toggle">
+        <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+          <span class="material-symbols-outlined icon-sm">chevron_left</span>
+        </button>
+      </div>
+    </aside>
+
+    <header class="topbar" role="banner">
+      <button class="topbar-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+      <div class="topbar-breadcrumb"><span>UNEP Impact Results</span><span>/</span><span class="current">Initiative overview</span></div>
+      <div class="topbar-actions"><a href="indicators.html?class=impact" class="btn btn-primary btn-sm">Explore impact indicators <span aria-hidden="true">&rarr;</span></a></div>
+    </header>
+
+    <main class="app-main" id="main-content" role="main">
+      <div class="page-content">
+        <section class="page-hero">
+          <div class="section-label">Portfolio reporting scope</div>
+          <h1 class="hero-title">Initiative overview</h1>
+          <p class="hero-description">The five impact indicators define the environmental outcomes this site is prepared to report. Initiative-level results and a verified portfolio dataset have not been supplied.</p>
+        </section>
+
+        <div class="indicator-data-note" role="note">
+          <strong>Reporting limitation:</strong> The cards below are indicator categories, not confirmed projects or achievements. No initiative names, locations, beneficiaries, emissions reductions, or measured results are represented here.
+        </div>
+
+        <section>
+          <div class="section-label">Five environmental impact areas</div>
+          <div class="impact-overview-grid" id="initiative-indicators" aria-live="polite"></div>
+        </section>
+
+        <section class="pbi-card" style="padding:var(--space-6)">
+          <div class="section-label">Portfolio information required</div>
+          <h2 class="hero-title" style="font-size:1.35rem">What is needed to report initiative results</h2>
+          <p style="max-width:760px; color:var(--clr-ink-secondary); line-height:1.65">To connect initiatives to these outcomes, add an approved project register and documented indicator data. Each result should be traceable to a source and reporting period; sample map markers are not a substitute.</p>
+          <div class="readiness-list">
+            <div><span>Approved initiative and country register</span><strong>Not supplied</strong></div>
+            <div><span>Indicator-level baselines and targets</span><strong>Not supplied</strong></div>
+            <div><span>Reported results with source evidence</span><strong class="badge badge-not-reported">Not reported</strong></div>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="measurement.html" style="margin-top:var(--space-5)">Open measurement plan <span aria-hidden="true">&rarr;</span></a>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/indicators-data.js"></script>
+  <script src="../assets/js/indicator-sync.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const renderIndicators = () => {
+        const indicators = window.IndicatorData.indicators.filter(indicator => indicator.cls === 'impact');
+        document.getElementById('initiative-indicators').innerHTML = indicators.map(indicator => {
+          const status = window.IndicatorDataSync.statusFor(indicator.status);
+          const current = indicator.current === '' || indicator.current == null ? 'Not reported' : indicator.current;
+          const target = indicator.target === '' || indicator.target == null ? 'Not reported' : indicator.target;
+          return `
+            <article class="impact-card">
+              <div class="impact-card-top">
+                <span class="impact-code">${indicator.id}</span>
+                <span class="badge ${status.badge}">${status.label}</span>
+              </div>
+              <span class="material-symbols-outlined impact-card-icon" aria-hidden="true">eco</span>
+              <h2>${indicator.name}</h2>
+              <p>${indicator.domain}</p>
+              <p style="font-size:0.78rem">Current: <strong>${current}</strong> ${indicator.unit}<br>Target: <strong>${target}</strong></p>
+              <a href="indicators.html?indicator=${encodeURIComponent(indicator.id)}">View indicator definition <span aria-hidden="true">&rarr;</span></a>
+            </article>`;
+        }).join('');
+      };
+
+      renderIndicators();
+      document.addEventListener('indicator-data-updated', renderIndicators);
+    });
+  </script>
+  <script src="../assets/js/navigation.js"></script>
+</body>
+</html>

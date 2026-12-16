@@ -1,5 +1,5 @@
 /* ============================================================
-   WORLD BANK GROUP & IFC — GLOBAL DEVELOPMENT INTELLIGENCE
+   POW INDICATORS GROUP — GLOBAL DEVELOPMENT INTELLIGENCE
    Design System: Archival Paper & Official Diplomatic Folio.
    Warm unbleached rag paper canvas (#f5f2eb / #fcfbf8),
    printer's carbon & iron-gall inks (#1e1d1b / #524d45 / #847d72),
@@ -12,18 +12,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&family=JetBrains+Mono:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 
 :root {
-  /* — World Bank & IFC Vibrant Institutional Palette — */
+  /* — PoW Indicators Vibrant Institutional Palette — */
   --wb-navy:            #0c2340;      /* Deep Atlantic Navy */
   --wb-navy-dark:       #07162b;
-  --wb-blue:            #0071bc;      /* World Bank Cobalt */
-  --wb-cyan:            #009fe3;      /* IFC Vivid Cyan */
+  --wb-blue:            #0071bc;      /* PoW Indicators Cobalt */
+  --wb-cyan:            #009fe3;      /* PoW Indicators Vivid Cyan */
   --pbi-royal:          #1d4ed8;      /* Royal Blue */
   --pbi-orange:         #ea580c;      /* Vibrant Terracotta */
   --pbi-gold:           #d97706;      /* Warm Amber Gold */
   --pbi-red:            #dc2626;      /* Crimson Alert */
-  --ifc-teal:           #0d9488;      /* Climate Teal */
-  --ifc-amber:          #d97706;      /* Warm Amber */
-  --ifc-purple:         #7c3aed;      /* Blended Finance Violet */
+  --pow-teal:           #0d9488;      /* Climate Teal */
+  --pow-amber:          #d97706;      /* Warm Amber */
+  --pow-purple:         #7c3aed;      /* Blended Finance Violet */
 
   /* — Clean Cool-Alabaster Surfaces (Layered depth with NO borders) — */
   --clr-bg:             #f2f5fa;      /* Soft cool sky-alabaster canvas */
@@ -193,7 +193,7 @@ a:hover {
 }
 
 /* ============================================================
-   WORLD BANK & IFC TYPOGRAPHY (DIPLOMATIC FOLIO & PRINT)
+   POW INDICATORS TYPOGRAPHY (DIPLOMATIC FOLIO & PRINT)
    ============================================================ */
 
 .font-display { font-family: var(--font-display); }
@@ -303,7 +303,7 @@ a:hover {
 }
 
 /* ============================================================
-   SIDEBAR (POWER BI / WORLD BANK BLEND)
+   SIDEBAR (POWER BI / POW INDICATORS BLEND)
    ============================================================ */
 
 .sidebar {
@@ -1147,7 +1147,7 @@ a:hover {
 .kpi-card.accent-cyan::before  { background: var(--wb-blue); }
 .kpi-card.accent-amber::before { background: var(--pbi-orange); }
 .kpi-card.accent-green::before { background: var(--clr-success); }
-.kpi-card.accent-purple::before{ background: var(--ifc-purple); }
+.kpi-card.accent-purple::before{ background: var(--pow-purple); }
 
 /* Leaflet container */
 .map-panel {
@@ -1178,7 +1178,7 @@ a:hover {
 .progress-bar-fill.at-risk { background: #ffb900; }
 .progress-bar-fill.behind  { background: var(--pbi-red); }
 
-/* World Bank & IFC Glowing Pulse Markers */
+/* PoW Indicators Glowing Pulse Markers */
 .wb-marker {
   position: relative;
   width: 30px;
@@ -1378,7 +1378,11 @@ a:hover {
 }
 
 @media (max-width: 768px) {
-  .app-shell { grid-template-columns: 1fr; }
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--topbar-h) 1fr;
+    grid-template-areas: "topbar" "main";
+  }
   .sidebar { position: fixed; inset: 0 auto 0 0; transform: translateX(-100%); width: min(86vw, 320px); }
   .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-xl); }
   .topbar { gap: var(--space-3); padding: 0 var(--space-4); }
@@ -2332,7 +2336,7 @@ body, .app-shell, .app-main {
   box-shadow: 0 3px 12px rgba(0, 113, 188, 0.14) !important;
 }
 
-/* Hero Banner: Rich World Bank Cobalt -> Ocean Teal Executive Gradient */
+/* Hero Banner: Rich PoW Indicators Cobalt -> Ocean Teal Executive Gradient */
 .wb-hero-banner {
   background: linear-gradient(135deg, #081c38 0%, #0d3b6e 52%, #0a6b82 100%) !important;
   color: #ffffff !important;
@@ -2895,4 +2899,295 @@ input:focus, select:focus, textarea:focus, .domain-select:focus {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+/* UNEP impact dashboard */
+.page-hero {
+  margin-bottom: var(--space-5);
+}
+
+.hero-description {
+  max-width: 760px;
+  margin: 0;
+  color: var(--clr-ink-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.methodology-editor-card {
+  padding: var(--space-6);
+}
+
+.methodology-editor-heading,
+.methodology-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.methodology-editor-heading { margin-bottom: var(--space-5); }
+
+.methodology-version {
+  display: grid;
+  gap: 4px;
+  color: var(--clr-ink-muted);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.methodology-version code {
+  color: var(--wb-blue);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.editor-field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  color: var(--clr-ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.editor-field input,
+.editor-field select,
+.editor-field textarea {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--clr-border);
+  background: #ffffff !important;
+}
+
+.editor-field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.editor-indicator-select { margin-bottom: var(--space-4); }
+
+.methodology-editor-status {
+  margin: 0 0 var(--space-5);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--clr-surface-subtle);
+  color: var(--clr-ink-secondary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.methodology-editor-status[data-state="success"] {
+  background: var(--clr-success-bg);
+  color: var(--clr-success);
+}
+
+.methodology-editor-status[data-state="error"] {
+  background: var(--clr-danger-bg);
+  color: var(--clr-danger);
+}
+
+#methodology-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#methodology-form fieldset:disabled { opacity: 0.65; }
+
+#methodology-form legend {
+  margin-bottom: var(--space-4);
+  color: var(--wb-navy);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.methodology-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.editor-field-wide { grid-column: 1 / -1; }
+
+.editor-reporting-fields {
+  margin-top: var(--space-6) !important;
+  padding-top: var(--space-5) !important;
+  border-top: 1px solid var(--clr-border) !important;
+}
+
+.methodology-form-actions {
+  justify-content: flex-end;
+  margin-top: var(--space-6);
+}
+
+.methodology-form-actions .btn { min-height: 42px; }
+
+@keyframes save-confirmation-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  32% { transform: translateY(-4px) scale(1.04); }
+  58% { transform: translateY(0) scale(0.98); }
+  82% { transform: translateY(-2px) scale(1.02); }
+}
+
+#save-indicator.save-confirmed {
+  animation: save-confirmation-bounce 650ms ease-out;
+}
+
+.impact-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.impact-card {
+  position: relative;
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-5);
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  background: var(--clr-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.impact-card-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.impact-code {
+  color: var(--wb-blue);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.impact-card-icon {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--wb-cyan);
+  font-size: 30px;
+}
+
+.impact-card h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--wb-navy);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.impact-card p {
+  margin: 0 0 var(--space-4);
+  color: var(--clr-ink-muted);
+  font-size: 0.8rem;
+}
+
+.impact-card a {
+  margin-top: auto;
+  color: var(--wb-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.impact-register-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.impact-register-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.impact-register-link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  background: var(--clr-surface);
+  color: var(--clr-ink-primary);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.impact-register-link:hover {
+  border-color: var(--wb-blue);
+  background: var(--clr-surface-subtle);
+}
+
+.readiness-list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.readiness-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--clr-border);
+  color: var(--clr-ink-secondary);
+  font-size: 0.82rem;
+}
+
+.readiness-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.badge-not-reported {
+  border: 1px solid #f3d9a1;
+  background: #fff7e6;
+  color: #825500;
+}
+
+.indicator-data-note {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border-left: 4px solid #d59a23;
+  border-radius: var(--radius-sm);
+  background: #fff8e9;
+  color: #563e12;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .methodology-editor-card { padding: var(--space-4); }
+  .methodology-editor-heading { align-items: flex-start; }
+  .methodology-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .editor-field-wide { grid-column: auto; }
+  .methodology-form-actions { align-items: stretch; flex-direction: column-reverse; }
+  .methodology-form-actions .btn { justify-content: center; }
+
+  .impact-register-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .impact-register-link {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
 }

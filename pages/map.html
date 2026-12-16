@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Bank &amp; IFC &mdash; Power BI Geospatial Command &amp; Expedition</title>
-  <meta name="description" content="Power BI interactive geospatial command console, SDG telemetry layers, and 3D field expedition." />
+  <title>Impact Monitoring Map | UNEP Environmental Impact Results</title>
+  <meta name="description" content="Explore illustrative map locations. Verified initiative geography and impact results have not been supplied." />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
     <!-- Google Sans Flex & JetBrains Mono -->
   <link rel=preconnect href=https://fonts.googleapis.com>
@@ -48,6 +48,34 @@
       gap: var(--space-3);
     }
 
+    .map-impact-status-list {
+      display: grid;
+      max-height: 38vh;
+      gap: var(--space-3);
+      overflow-y: auto;
+    }
+
+    .map-impact-status-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-2);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .map-impact-status-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .map-impact-status-item p {
+      margin: 3px 0 0;
+      color: var(--clr-ink-muted);
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+
     @media (max-width: 768px) {
       .map-telemetry-panel { display: none; }
       .map-command-header { left: 8px; right: 8px; top: 8px; padding: 10px; }
@@ -67,52 +95,52 @@
         <span class="material-symbols-outlined" style="font-size:24px">public</span>
       </div>
       <div>
-        <div class="sidebar-brand-name">World Bank Group</div>
-        <div class="sidebar-brand-sub">IFC Blended Finance</div>
+        <div class="sidebar-brand-name">UNEP</div>
+        <div class="sidebar-brand-sub">Environmental Impact Results</div>
       </div>
     </div>
 
     <nav class="sidebar-nav">
-      <div class="nav-section-label">Analytics &amp; Intelligence</div>
+      <div class="nav-section-label">Results &amp; Delivery</div>
       <a href="../index.html" class="nav-link" id="nav-dashboard">
         <span class="nav-link-icon material-symbols-outlined">dashboard</span>
-        <span class="nav-link-label">Executive Command</span>
+        <span class="nav-link-label">Dashboard</span>
       </a>
       <a href="map.html" class="nav-link active" id="nav-map" aria-current="page">
         <span class="nav-link-icon material-symbols-outlined">map</span>
-        <span class="nav-link-label">Geospatial Telemetry</span>
+        <span class="nav-link-label">Map</span>
       </a>
       <a href="indicators.html" class="nav-link" id="nav-indicators">
         <span class="nav-link-icon material-symbols-outlined">analytics</span>
-        <span class="nav-link-label">Results Framework (42)</span>
+        <span class="nav-link-label">Indicators</span>
       </a>
-      <a href="programmes.html" class="nav-link" id="nav-programmes">
+      <a href="initiatives.html" class="nav-link" id="nav-programmes">
         <span class="nav-link-icon material-symbols-outlined">view_kanban</span>
-        <span class="nav-link-label">Investment Portfolio (47)</span>
+        <span class="nav-link-label">Initiatives</span>
       </a>
-      <a href="performance.html" class="nav-link" id="nav-performance">
+      <a href="measurement.html" class="nav-link" id="nav-performance">
         <span class="nav-link-icon material-symbols-outlined">tune</span>
-        <span class="nav-link-label">Impact Simulator &amp; ESG</span>
+        <span class="nav-link-label">Methodology Editor</span>
       </a>
 
       <!-- Expedition Quick Launch Card -->
       <div class="sidebar-expedition-banner" style="margin-top:var(--space-4)">
         <div class="section-label" style="color:var(--wb-blue)">
-          <span class="material-symbols-outlined icon-sm">explore</span> Live Experience
+          <span class="material-symbols-outlined icon-sm">explore</span> Map demo
         </div>
-        <div style="font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--wb-navy); margin:2px 0 6px">Cinematic Expedition</div>
-        <p style="font-size:11px; color:var(--clr-ink-secondary); margin-bottom:10px; line-height:1.4">Auto-pilot camera flyover through key sustainable corridors.</p>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--wb-navy); margin:2px 0 6px">Sample locations only</div>
+        <p style="font-size:11px; color:var(--clr-ink-secondary); margin-bottom:10px; line-height:1.4">No verified initiative locations or impact results were supplied.</p>
         <button class="btn btn-amber btn-sm" style="width:100%" onclick="window.geoMap.startExpedition()">
-          <span class="material-symbols-outlined icon-sm">play_arrow</span> Launch 3D Tour
+          <span class="material-symbols-outlined icon-sm">play_arrow</span> Explore sample map
         </button>
       </div>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="sidebar-user-avatar">RA</div>
+      <div class="sidebar-user-avatar">UN</div>
       <div class="sidebar-user-meta">
-        <div style="font-weight:800; font-size:0.85rem; color:var(--wb-navy)">Ricky Ayiera</div>
-        <div style="font-size:0.7rem; color:var(--wb-cyan); font-weight:700">Chief Investment Officer &bull; Africa</div>
+        <div style="font-weight:800; font-size:0.85rem; color:var(--wb-navy)">UNEP Results Team</div>
+        <div style="font-size:0.7rem; color:var(--wb-cyan); font-weight:700">Environmental impact monitoring</div>
       </div>
     </div>
 
@@ -129,17 +157,17 @@
       <span class="material-symbols-outlined" aria-hidden="true">menu</span>
     </button>
     <div class="topbar-breadcrumb">
-      <span>World Bank Group / IFC</span>
+      <span>UNEP Impact Results</span>
       <span>/</span>
-      <span class="current">Geospatial Telemetry &amp; Climate Corridors</span>
+      <span class="current">Impact Monitoring Map</span>
     </div>
 
     <div class="topbar-actions" style="margin-left:auto">
-      <span class="badge badge-on-track">
-        <span class="material-symbols-outlined icon-sm" style="font-size:14px">sensors</span> 47 Field Operations Active
+      <span class="badge badge-not-reported">
+        <span class="material-symbols-outlined icon-sm" style="font-size:14px">info</span> Illustrative data only
       </span>
       <a href="../index.html" class="btn btn-secondary btn-sm">
-        <span class="material-symbols-outlined icon-sm">arrow_back</span> Return to Command
+        <span class="material-symbols-outlined icon-sm">arrow_back</span> Return to dashboard
       </a>
     </div>
   </header>
@@ -151,14 +179,17 @@
 
     <!-- Floating Command Header -->
     <div class="map-command-header">
+      <span role="note" style="flex-basis:100%; color:var(--clr-ink-secondary); font-size:11px; font-weight:700">
+        Mock locations only; no verified UNEP programme geography or results supplied.
+      </span>
       <div style="display:flex; align-items:center; gap:var(--space-2)">
         <button class="btn btn-amber btn-sm" id="map-start-tour-btn" onclick="window.geoMap.startExpedition()">
-          <span class="material-symbols-outlined icon-sm">explore</span> Start Guided Tour
+          <span class="material-symbols-outlined icon-sm">explore</span> Explore sample map
         </button>
       </div>
 
       <div style="display:flex; align-items:center; gap:var(--space-2); padding-left:var(--space-2)">
-        <span class="section-label" style="margin:0">Status:</span>
+        <span class="section-label" style="margin:0">Sample category:</span>
         <button class="chip active" data-status="all">All</button>
         <button class="chip" data-status="on-track">On Track</button>
         <button class="chip" data-status="at-risk">At Risk</button>
@@ -166,7 +197,7 @@
       </div>
 
       <div style="display:flex; align-items:center; gap:var(--space-2); padding-left:var(--space-2)">
-        <span class="section-label" style="margin:0">Corridor:</span>
+        <span class="section-label" style="margin:0">Sample region:</span>
         <select id="map-region-select" style="padding:6px 12px; border:none; border-radius:var(--radius-pill); font-size:12px; font-family:var(--font-sans); font-weight:600; background:#ffffff; box-shadow:0 1px 3px rgba(0,0,0,0.05); color:#0c2340">
           <option value="all">Pan-Africa (All Corridors)</option>
           <option value="east-africa">East Africa Community (EAC)</option>
@@ -177,62 +208,23 @@
       </div>
 
       <div style="display:flex; align-items:center; gap:12px; font-size:12px; color:var(--clr-ink-secondary); padding-left:var(--space-2)">
-        <label style="cursor:pointer; display:flex; align-items:center; gap:5px; font-weight:700"><input type="checkbox" id="layer-regions" checked/> Sector Polygons</label>
-        <label style="cursor:pointer; display:flex; align-items:center; gap:5px; font-weight:700"><input type="checkbox" id="layer-corridors" checked/> Flow Corridors</label>
+        <label style="cursor:pointer; display:flex; align-items:center; gap:5px; font-weight:700"><input type="checkbox" id="layer-regions" checked/> Sample region outlines</label>
+        <label style="cursor:pointer; display:flex; align-items:center; gap:5px; font-weight:700"><input type="checkbox" id="layer-corridors" checked/> Sample corridors</label>
       </div>
     </div>
 
-    <!-- Floating Telemetry Radar Sidebar (Power BI Slicer Cards) -->
+    <!-- Map context panel -->
     <div class="map-telemetry-panel">
-      
-      <!-- Live Telemetry KPI Tile -->
       <div class="pbi-card" style="padding:var(--space-4); background:var(--clr-surface)">
-        <div class="section-label">
-          <span class="material-symbols-outlined icon-sm">sensors</span> Live Sensor Telemetry
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px">
-          <div style="background:var(--clr-surface-subtle); padding:10px; border-radius:var(--radius-sm)">
-            <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:var(--wb-navy)">47</div>
-            <div style="font-size:10px; color:var(--clr-ink-muted); text-transform:uppercase; font-weight:700">IoT Operations</div>
-          </div>
-          <div style="background:var(--clr-success-bg); padding:10px; border-radius:var(--radius-sm)">
-            <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:var(--clr-success)">94.2%</div>
-            <div style="font-size:10px; color:var(--clr-success); text-transform:uppercase; font-weight:700">Sensor Uptime</div>
-          </div>
-        </div>
+        <div class="section-label"><span class="material-symbols-outlined icon-sm">info</span> Map data status</div>
+        <h2 style="font-family:var(--font-display); font-size:1.05rem; font-weight:800; color:var(--wb-navy); margin:4px 0">Illustrative demonstration</h2>
+        <p style="font-size:12px; color:var(--clr-ink-secondary); line-height:1.55">Marker locations, names, categories, regions, and descriptions are mock examples for interface demonstration. They are not verified UNEP programme records or reported outcomes.</p>
+        <a class="btn btn-secondary btn-sm" href="indicators.html?class=impact" style="width:100%; margin-top:var(--space-3)">Review reported indicators &rarr;</a>
       </div>
-
-      <!-- Live Priority Deal Spotlight -->
       <div class="pbi-card" style="padding:var(--space-4); background:var(--clr-surface)">
-        <div style="display:flex; justify-content:space-between; align-items:center">
-          <span class="section-label" style="color:var(--wb-cyan)">
-            <span class="material-symbols-outlined icon-sm">bolt</span> Signature Operation
-          </span>
-          <span class="sdg-pill sdg-7" style="font-size:9px">SDG 7 Energy</span>
-        </div>
-        <h4 style="font-family:var(--font-display); font-size:14px; font-weight:800; color:var(--wb-navy); margin-top:4px">WB-KE-042 Olkaria Geothermal</h4>
-        <p style="font-size:11.5px; color:var(--clr-ink-secondary); margin:4px 0 10px; line-height:1.4">
-          Generating 348.5 MW clean baseload; displaced 540k tonnes of CO2e. $420M blended capital facility.
-        </p>
-        <button class="btn btn-primary btn-sm" style="width:100%" onclick="window.geoMap.flyToProgramme('WB-KE-042'); window.geoMap.openDrawer('WB-KE-042');">
-          <span class="material-symbols-outlined icon-sm">visibility</span> Inspect Deal Dossier &rarr;
-        </button>
+        <div class="section-label">Indicator reporting status</div>
+        <div id="map-impact-status" class="map-impact-status-list" aria-live="polite"></div>
       </div>
-
-      <!-- Escalated Variance Alert -->
-      <div class="pbi-card" style="padding:var(--space-4); background:var(--clr-surface)">
-        <div class="section-label" style="color:var(--clr-danger)">
-          <span class="material-symbols-outlined icon-sm">warning</span> Audit Risk Escalation
-        </div>
-        <h4 style="font-family:var(--font-display); font-size:13.5px; font-weight:800; color:var(--clr-danger); margin-top:4px">WB-TZ-031 Dar es Salaam WASH</h4>
-        <p style="font-size:11px; color:var(--clr-ink-muted); margin:4px 0 10px; line-height:1.35">
-          Budget utilization exceeded 89% due to coastal subsoil adjustments.
-        </p>
-        <button class="btn btn-secondary btn-sm" style="width:100%" onclick="window.geoMap.flyToProgramme('WB-TZ-031'); window.geoMap.openDrawer('WB-TZ-031');">
-          <span class="material-symbols-outlined icon-sm">assignment</span> View Audit Details
-        </button>
-      </div>
-
     </div>
 
   </main>
@@ -241,15 +233,37 @@
 <!-- Scripts -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="../assets/js/geo-data.js"></script>
+<script src="../assets/js/indicators-data.js"></script>
+<script src="../assets/js/indicator-sync.js"></script>
 <script src="../assets/js/map-manager.js"></script>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    const renderImpactStatus = () => {
+      const indicators = window.IndicatorData.indicators.filter(indicator => indicator.cls === 'impact');
+      document.getElementById('map-impact-status').innerHTML = indicators.map(indicator => {
+        const status = window.IndicatorDataSync.statusFor(indicator.status);
+        const current = indicator.current === '' || indicator.current == null ? 'Not reported' : indicator.current;
+        const target = indicator.target === '' || indicator.target == null ? 'Not reported' : indicator.target;
+        return `
+          <div class="map-impact-status-item">
+            <div>
+              <strong>${indicator.id}</strong> · ${indicator.name}
+              <p>Current: ${current} ${indicator.unit} · Target: ${target}</p>
+            </div>
+            <span class="badge ${status.badge}">${status.label}</span>
+          </div>`;
+      }).join('');
+    };
+
+    renderImpactStatus();
+    document.addEventListener('indicator-data-updated', renderImpactStatus);
+
     window.geoMap = new GeoMapManager({
       containerId: 'fullscreen-leaflet-map',
       center: [2.0, 32.0],
       zoom: 5,
-      enableSimulation: true
+      enableSimulation: false
     });
 
     document.getElementById('layer-regions').addEventListener('change', (e) => {

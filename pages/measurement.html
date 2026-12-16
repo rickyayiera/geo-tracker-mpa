@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology Editor | UNEP Impact Results</title>
+  <meta name="description" content="Edit UNEP indicator definitions and measurement methods, then save them to the local JavaScript data file." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&family=JetBrains+Mono:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body>
+  <div class="toast-container" id="toast-root" aria-live="polite"></div>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" aria-hidden="true"><span class="material-symbols-outlined">public</span></div>
+        <div>
+          <div class="sidebar-brand-name">UNEP</div>
+          <div class="sidebar-brand-sub">Environmental Impact Results</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Results &amp; Reporting</div>
+        <a href="../index.html" class="nav-link" id="nav-dashboard"><span class="nav-link-icon material-symbols-outlined">dashboard</span><span class="nav-link-label">Dashboard</span></a>
+        <a href="map.html" class="nav-link" id="nav-map"><span class="nav-link-icon material-symbols-outlined">map</span><span class="nav-link-label">Map</span></a>
+        <a href="indicators.html" class="nav-link" id="nav-indicators"><span class="nav-link-icon material-symbols-outlined">analytics</span><span class="nav-link-label">Indicators</span></a>
+        <a href="initiatives.html" class="nav-link" id="nav-initiatives"><span class="nav-link-icon material-symbols-outlined">view_agenda</span><span class="nav-link-label">Initiatives</span></a>
+        <a href="measurement.html" class="nav-link active" id="nav-methodology" aria-current="page"><span class="nav-link-icon material-symbols-outlined">edit_note</span><span class="nav-link-label">Methodology Editor</span></a>
+      </nav>
+      <div class="sidebar-toggle">
+        <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+          <span class="material-symbols-outlined icon-sm">chevron_left</span>
+        </button>
+      </div>
+    </aside>
+
+    <header class="topbar" role="banner">
+      <button class="topbar-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+      <div class="topbar-breadcrumb"><span>UNEP Impact Results</span><span>/</span><span class="current">Methodology Editor</span></div>
+      <div class="topbar-actions"><a href="indicators.html" class="btn btn-secondary btn-sm">View indicators <span aria-hidden="true">&rarr;</span></a></div>
+    </header>
+
+    <main class="app-main" id="main-content" role="main">
+      <div class="page-content">
+        <section class="page-hero">
+          <div class="section-label">Indicator configuration</div>
+          <h1 class="hero-title">Methodology Editor</h1>
+          <p class="hero-description">Edit indicator definitions, measurement methods, reporting details, and values. Saving updates <code>assets/js/indicators-data.js</code> on this machine; other open pages show the new data automatically.</p>
+        </section>
+
+        <div class="indicator-data-note" role="note">
+          <strong>Local editing:</strong> Start the site with <code>python3 server.py</code>. The save button writes directly to the indicator JavaScript file. A static server or <code>file://</code> page cannot save changes.
+        </div>
+
+        <section class="pbi-card methodology-editor-card" aria-labelledby="editor-heading">
+          <div class="methodology-editor-heading">
+            <div>
+              <div class="section-label">Select an indicator to edit</div>
+              <h2 class="hero-title" id="editor-heading" style="font-size:1.35rem">Indicator details</h2>
+            </div>
+            <div class="methodology-version">
+              <span>Data version</span>
+              <code id="data-version">Connecting…</code>
+            </div>
+          </div>
+
+          <label class="editor-field editor-indicator-select" for="indicator-select">
+            <span>Indicator</span>
+            <select id="indicator-select" required disabled>
+              <option>Loading indicator data…</option>
+            </select>
+          </label>
+
+          <p class="methodology-editor-status" id="editor-status" role="status" aria-live="polite">Connecting to the local save service…</p>
+
+          <form id="methodology-form">
+            <fieldset id="editor-fields" disabled>
+              <legend>Indicator definition and methodology</legend>
+              <div class="methodology-form-grid">
+                <label class="editor-field editor-field-wide" for="field-name">
+                  <span>Indicator name</span>
+                  <input id="field-name" data-field="name" maxlength="300" required />
+                </label>
+                <label class="editor-field" for="field-domain">
+                  <span>Domain</span>
+                  <input id="field-domain" data-field="domain" maxlength="160" required />
+                </label>
+                <label class="editor-field" for="field-unit">
+                  <span>Reporting unit</span>
+                  <input id="field-unit" data-field="unit" maxlength="120" required />
+                </label>
+                <label class="editor-field editor-field-wide" for="field-definition">
+                  <span>Definition</span>
+                  <textarea id="field-definition" data-field="definition" maxlength="2000" rows="3" required></textarea>
+                </label>
+                <label class="editor-field editor-field-wide" for="field-method">
+                  <span>Measurement method</span>
+                  <textarea id="field-method" data-field="method" maxlength="500" rows="2" required></textarea>
+                </label>
+                <label class="editor-field editor-field-wide" for="field-methodNote">
+                  <span>Method notes and verification source</span>
+                  <textarea id="field-methodNote" data-field="methodNote" maxlength="2000" rows="3"></textarea>
+                </label>
+                <label class="editor-field" for="field-frequency">
+                  <span>Reporting frequency</span>
+                  <input id="field-frequency" data-field="frequency" maxlength="120" required />
+                </label>
+                <label class="editor-field" for="field-owner">
+                  <span>Data owner</span>
+                  <input id="field-owner" data-field="owner" maxlength="200" required />
+                </label>
+                <label class="editor-field" for="field-direction">
+                  <span>Desired direction</span>
+                  <select id="field-direction" data-field="direction">
+                    <option value="higher">Higher is better</option>
+                    <option value="lower">Lower is better</option>
+                  </select>
+                </label>
+              </div>
+
+              <fieldset class="editor-reporting-fields">
+                <legend>Reporting values (optional)</legend>
+                <div class="methodology-form-grid">
+                  <label class="editor-field" for="field-baseline">
+                    <span>Baseline</span>
+                    <input id="field-baseline" data-field="baseline" maxlength="160" />
+                  </label>
+                  <label class="editor-field" for="field-target">
+                    <span>Target</span>
+                    <input id="field-target" data-field="target" maxlength="160" />
+                  </label>
+                  <label class="editor-field" for="field-current">
+                    <span>Current value</span>
+                    <input id="field-current" data-field="current" maxlength="160" />
+                  </label>
+                  <label class="editor-field" for="field-progress">
+                    <span>Progress toward target (%)</span>
+                    <input id="field-progress" data-field="progress" type="number" min="0" max="1000" step="any" />
+                  </label>
+                  <label class="editor-field" for="field-status">
+                    <span>Reporting status</span>
+                    <select id="field-status" data-field="status">
+                      <option value="not-reported">Not reported</option>
+                      <option value="behind">Behind</option>
+                      <option value="at-risk">At risk</option>
+                      <option value="on-track">On track</option>
+                      <option value="completed">Completed</option>
+                    </select>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="methodology-form-actions">
+                <a class="btn btn-secondary btn-sm" id="view-indicator-link" href="indicators.html">View this indicator</a>
+                <button class="btn btn-primary" id="save-indicator" type="submit">
+                  <span class="material-symbols-outlined icon-sm" id="save-indicator-icon" aria-hidden="true">save</span>
+                  <span id="save-indicator-label">Save</span>
+                </button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/indicators-data.js"></script>
+  <script src="../assets/js/indicator-sync.js"></script>
+  <script src="../assets/js/methodology-editor.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+</body>
+</html>
